@@ -1,0 +1,641 @@
+================================================================================
+                    MODUL 1: HTML5 & CSS3 MODERN - LATIHAN
+                    (Hari 1-2 dari Roadmap)
+================================================================================
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                           LATIHAN MANDIRI                                     │
+│                                                                               │
+│  Tujuan: Memperkuat pemahaman konsep melalui praktik langsung.               │
+│  Cara:   Kerjakan tanpa lihat solusi dulu. Bandingkan setelah selesai.       │
+│  Waktu:  ± 2-3 jam total                                                      │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+================================================================================
+BAGIAN A: HTML SEMANTIC & ACCESSIBILITY (45 menit)
+================================================================================
+
+LATIHAN A1: Semantic Structure
+------------------------------
+Buat file `latihan-a1.html` dengan struktur halaman blog article:
+
+REQUIREMENTS:
+□ Gunakan DOCTYPE html dan lang="id"
+□ <header> berisi: site title, tagline, nav dengan 3 link (Home, Artikel, Kontak)
+□ <main> berisi:
+   - <article> untuk blog post dengan:
+     * <header> artikel: <h1> judul, <time> tanggal publish, <span> author
+     * <figure> dengan <img> (placeholder) dan <figcaption>
+     * 3 <section> dengan heading h2: "Pendahuluan", "Isi Utama", "Kesimpulan"
+     * <footer> artikel: tags (gunakan <ul>), share buttons
+   - <aside> sidebar: "Artikel Terkait" (list 3 link), "Tentang Penulis"
+□ <footer> site: copyright, social links (GitHub, Twitter, LinkedIn)
+
+ACCESSIBILITY CHECKLIST (wajib):
+□ Semua <img> punya alt yang deskriptif (bukan "image" atau kosong)
+□ Navigasi pakai <nav aria-label="Navigasi utama">
+□ Heading hierarchy benar: h1 → h2 → h3 (no skipping)
+□ Form label pakai <label for="id"> (bukan wrapping)
+□ Focus indicator visible (tidak di-remove)
+□ Color contrast cukup (test dengan tools)
+
+HINT: Gunakan placeholder image: https://via.placeholder.com/800x400
+
+
+LATIHAN A2: Form Accessible
+---------------------------
+Buat file `latihan-a2.html` - Form pendaftaran workshop:
+
+FIELDS YANG DIPERLUKAN:
+□ Nama Lengkap (text, required)
+□ Email (email, required, autocomplete="email")
+□ Nomor WhatsApp (tel, required, pattern Indonesia)
+□ Pilih Workshop (select, required): "Frontend", "Backend", "Fullstack"
+□ Tingkat Skill (radio, required): "Pemula", "Menengah", "Advanced"
+□ Topik Minat (checkbox, min 1): "React", "Node.js", "Database", "DevOps", "Testing"
+□ Pesan/Tanya (textarea, optional, max 500 char)
+□ Setuju Syarat (checkbox, required)
+□ Submit button
+
+VALIDASI HTML5 (tanpa JS):
+□ required attribute
+□ type="email", type="tel"
+□ pattern untuk WhatsApp: ^(\+62|62|0)8[1-9][0-9]{7,10}$
+□ minlength/maxlength
+□ aria-describedby untuk hint/error
+□ <fieldset> + <legend> untuk grup radio/checkbox
+□ <output> untuk character count textarea
+
+STYLING MINIMAL (inline style atau style tag):
+□ Error state: border merah, error message merah
+□ Valid state: border hijau
+□ Focus: outline biru, background sedikit biru muda
+□ Disabled submit jika form invalid (pakai :invalid pseudo-class)
+
+
+LATIHAN A3: Meta Tags & SEO
+---------------------------
+Lengkapi `<head>` pada file `latihan-a3.html`:
+
+□ charset UTF-8
+□ viewport responsive
+□ title: "Belajar Web Development | WebDev Learning"
+□ meta description (150-160 karakter)
+□ meta keywords (5-10 kata kunci)
+□ Open Graph: og:title, og:description, og:image, og:url, og:type
+□ Twitter Card: twitter:card, twitter:title, twitter:description, twitter:image
+□ Canonical URL
+□ Preconnect ke fonts.googleapis.com & fonts.gstatic.com
+□ Link stylesheet
+□ Favicon (png & ico)
+□ Theme color untuk mobile browser
+
+
+================================================================================
+BAGIAN B: CSS BOX MODEL & VARIABLES (45 menit)
+================================================================================
+
+LATIHAN B1: Box Model Visualization
+-----------------------------------
+Buat file `latihan-b1.html` + `latihan-b1.css`:
+
+BUAT 4 BOX BERURUTAN (vertical stack) yang demonstrasikan:
+1. Box default (tanpa box-sizing)
+2. Box dengan box-sizing: border-box
+3. Box dengan padding besar, border tebal, margin
+4. Box dengan negative margin (overlap)
+
+SETIAP BOX HARUS MEMILIKI:
+□ Label nama box (position absolute di pojok)
+□ Anotasi visual: content area (bg putih), padding (bg biru muda), border (garis hitam), margin (bg merah transparan)
+□ Ukuran content: 200x100px
+□ Padding: 20px
+□ Border: 5px solid
+□ Margin: 30px
+
+GUNAKAN CSS VARIABLES untuk:
+□ --box-size, --padding-size, --border-size, --margin-size
+□ --color-content, --color-padding, --color-border, --color-margin
+
+TAMBAHKAN HOVER EFFECT:
+□ Hover box → tampilkan tooltip dengan breakdown ukuran (content, padding, border, margin, total)
+
+
+LATIHAN B2: Design System Variables
+-----------------------------------
+Buat file `latihan-b2.css` yang mendefinisikan design system lengkap:
+
+COLOR PALETTE (minimal):
+□ Primary: 50-950 scale (10 shades) - biru
+□ Neutral: 50-950 scale (10 shades) - abu-abu
+□ Success: 500, 600 - hijau
+□ Error: 500, 600 - merah
+□ Warning: 500, 600 - kuning
+
+SPACING SCALE:
+□ 0, 1, 2, 3, 4, 5, 6, 8, 10, 12, 16, 20, 24 (rem based, base 0.25rem = 4px)
+
+TYPOGRAPHY:
+□ Font families: sans, serif, mono
+□ Font sizes: xs, sm, base, lg, xl, 2xl, 3xl, 4xl, 5xl, 6xl
+□ Font weights: normal, medium, semibold, bold
+□ Line heights: tight, normal, relaxed
+□ Letter spacing: tight, normal, wide
+
+BORDER RADIUS:
+□ none, sm, md, lg, xl, 2xl, full
+
+SHADOWS:
+□ sm, md, lg, xl, 2xl, inner
+
+TRANSITIONS:
+□ fast, normal, slow
+
+Z-INDEX:
+□ dropdown, sticky, fixed, modal-backdrop, modal, popover, tooltip
+
+BREAKPOINTS (sebagai comment/documentation):
+□ sm: 640px, md: 768px, lg: 1024px, xl: 1280px, 2xl: 1536px
+
+CONTAINER:
+□ max-width, padding
+
+DARK MODE VARIANTS:
+□ Semua color pakai @media (prefers-color-scheme: dark)
+
+
+LATIHAN B3: Card Component dengan Variables
+-------------------------------------------
+Buat file `latihan-b3.html` + `latihan-b3.css` menggunakan variables dari B2:
+
+BUAT 3 VARIAN CARD:
+1. Card Default (elevated, padding normal)
+2. Card Outlined (border, no shadow)
+3. Card Filled (bg secondary, no border)
+
+SETIAP CARD PUNYA:
+□ Image/thumbnail (aspect-ratio 16:9)
+□ Category badge (primary color)
+□ Title (h3)
+□ Description (text-muted)
+□ Meta: author avatar + name + date
+□ Footer: 2 action buttons (primary + ghost)
+
+REQUIREMENTS:
+□ Semua pakai CSS Variables (tidak hardcode nilai)
+□ Responsive: stack vertical < 640px, horizontal > 640px
+□ Hover: elevate shadow, slight transform
+□ Focus-visible pada buttons
+□ Dark mode support otomatis
+
+
+================================================================================
+BAGIAN C: FLEXBOX (45 menit)
+================================================================================
+
+LATIHAN C1: Flexbox Playground
+------------------------------
+Buat file `latihan-c1.html` + `latihan-c1.css`:
+
+BUAT 6 CONTAINER FLEXBOX yang mendemonstrasikan:
+
+1. **Center Center** - Item di tengah horizontal & vertical
+   - Container: 300x200px, border dashed
+   - 1 item: "Centered"
+
+2. **Space Between** - 3 item: kiri, tengah, kanan
+   - Container: full width, padding
+   - Items: "Start", "Center", "End"
+
+3. **Navbar Pattern** - Logo kiri, links kanan
+   - Logo: "Brand"
+   - Links: Home, About, Services, Contact
+   - Mobile: hamburger (CSS only, pakai checkbox hack)
+
+4. **Card Grid** - Responsive dengan flex-wrap
+   - Min 280px per card, max 1fr
+   - Gap 1.5rem
+   - 6 cards dummy
+
+5. **Media Object** - Image kiri, content kanan
+   - Image: 80px fixed
+   - Content: flex: 1, min-width 0 (untuk text-overflow)
+   - Vertical align: center
+
+6. **Sticky Footer** - Layout halaman
+   - Header (fixed height)
+   - Main (flex: 1)
+   - Footer (auto height)
+   - Min-height: 100vh
+
+SETIAP CONTAINER:
+□ Background beda-beda agar jelas boundary
+□ Label nama pattern di atas container
+□ Comment di CSS jelaskan property yang dipakai
+
+
+LATIHAN C2: Navbar Responsive (Real Project)
+--------------------------------------------
+Buat file `latihan-c2.html` + `latihan-c2.css`:
+
+NAVBAR LENGKAP DENGAN:
+□ Logo (svg + text)
+□ Navigation links: Beranda, Fitur, Harga, Blog, Kontak
+□ CTA Button: "Mulai Gratis" (primary)
+□ Mobile hamburger menu (CSS-only dengan checkbox hack)
+□ Active state pada link current page
+□ Hover/focus states
+□ Dropdown pada "Fitur" (CSS-only hover/focus)
+□ Smooth transition
+
+BREAKPOINTS:
+□ < 768px: Hamburger menu, dropdown jadi accordion
+□ ≥ 768px: Horizontal nav, dropdown hover
+
+ACCESSIBILITY:
+□ aria-label pada nav
+□ aria-expanded pada hamburger
+□ aria-haspopup pada dropdown trigger
+□ Keyboard navigable (Tab, Enter, Escape)
+□ Focus visible semua interactive element
+
+
+LATIHAN C3: Holy Grail Layout dengan Flexbox
+--------------------------------------------
+Buat file `latihan-c3.html` + `latihan-c3.css`:
+
+LAYOUT:
+┌─────────────────────────────────────────────┐
+│ Header (full width, 60px)                   │
+├──────────┬────────────────────┬─────────────┤
+│ Sidebar  │ Main Content       │ Aside       │
+│ (250px)  │ (flex: 1, min 0)   │ (250px)     │
+│          │                    │             │
+│          │                    │             │
+├──────────┴────────────────────┴─────────────┤
+│ Footer (full width, auto)                   │
+└─────────────────────────────────────────────┘
+
+REQUIREMENTS:
+□ Min-height: 100vh
+□ Sidebar & Aside: fixed width 250px
+□ Main: flex-grow, overflow-auto
+□ Mobile (< 768px): stack vertical, sidebar jadi drawer
+□ Sticky sidebar (position: sticky, top: 60px)
+□ Semantic HTML: header, nav, main, aside, footer
+
+
+================================================================================
+BAGIAN D: GRID LAYOUT (45 menit)
+================================================================================
+
+LATIHAN D1: Grid Playground
+---------------------------
+Buat file `latihan-d1.html` + `latihan-d1.css`:
+
+BUAT 6 GRID CONTAINER:
+
+1. **Explicit Grid** - 3 kolom 1fr, 3 baris auto
+   - 6 items, nomor 1-6
+   - Gap 1rem
+
+2. **Repeat & Minmax** - Auto-fit responsive
+   - repeat(auto-fit, minmax(200px, 1fr))
+   - 8 items
+
+3. **Grid Template Areas** - Named areas
+   - Layout: header/header, sidebar/main, footer/footer
+   - Semantic class names
+
+4. **Spanning Items** - Item menempati multiple cell
+   - Item 1: span 2 kolom
+   - Item 3: span 2 baris
+   - Item 5: span 2 kolom + 2 baris
+
+5. **Auto-placement Dense** - Masonry-like
+   - grid-auto-flow: dense
+   - Items random height, gap kecil
+
+6. **Alignment** - justify/align items & content
+   - 3x3 grid, demonstrate start/center/end/stretch
+
+SETIAP CONTAINER:
+□ Border visualisasi grid lines (gunakan background gradient)
+□ Numbered items
+□ Label pattern name
+
+
+LATIHAN D2: Responsive Dashboard Layout
+---------------------------------------
+Buat file `latihan-d2.html` + `latihan-d2.css`:
+
+DASHBOARD DENGAN GRID:
+┌─────────────────────────────────────────────────────────────┐
+│ Header (full, 64px) - Logo | Search | User Menu            │
+├─────────────┬───────────────────────────────────────────────┤
+│ Sidebar     │ Main Content                                  │
+│ (260px)     │ ┌─────────┬─────────┬─────────┐              │
+│ - Nav       │ │ Stat 1  │ Stat 2  │ Stat 3  │  ← Grid 3col │
+│ - Collapse  │ ├─────────┼─────────┼─────────┤              │
+│             │ │ Chart   │ Chart   │ Table   │  ← Grid areas│
+│             │ │ (span 2)│ (span 1)│ (full)  │              │
+│             │ └─────────┴─────────┴─────────┘              │
+└─────────────┴───────────────────────────────────────────────┘
+
+REQUIREMENTS:
+□ CSS Grid untuk overall layout (header, sidebar, main)
+□ CSS Grid untuk stats (3 kolom, auto-fit minmax 200px)
+□ CSS Grid untuk content area (named areas: chart1, chart2, table)
+□ Sidebar collapsible (CSS-only dengan checkbox, width 260px → 72px)
+□ Responsive:
+   - < 640px: Sidebar drawer, stats 1 kolom, chart stack
+   - 640-1023px: Sidebar collapsed, stats 2 kolom
+   - ≥ 1024px: Full layout
+□ Dark mode support
+□ Print stylesheet (hide sidebar, header)
+
+
+LATIHAN D3: Card Grid dengan Container Queries
+----------------------------------------------
+Buat file `latihan-d3.html` + `latihan-d3.css`:
+
+BUAT CARD COMPONENT yang responsif berdasarkan **container width** (bukan viewport):
+
+CARD STRUCTURE:
+┌─────────────────────────────────┐
+│ [Image] Title                   │
+│        Description              │
+│        Meta • Action            │
+└─────────────────────────────────┘
+
+CONTAINER QUERIES:
+□ @container card (min-width: 300px): Horizontal layout (image kiri 120px, content kanan)
+□ @container card (min-width: 500px): Image larger (160px), 2 kolom meta
+□ @container card (min-width: 700px): Grid 2x2 untuk multiple cards
+
+TEST CONTAINERS:
+1. Sidebar narrow (200px) → card vertical
+2. Main content medium (500px) → card horizontal
+3. Full width (800px) → grid 2 kolom
+
+REQUIREMENTS:
+□ container-type: inline-size pada parent
+□ container-name: card
+□ Fallback untuk browser tidak support container queries
+□ Aspect-ratio pada image (16:9)
+
+
+================================================================================
+BAGIAN E: RESPONSIVE DESIGN (45 menit)
+================================================================================
+
+LATIHAN E1: Mobile-First Breakpoints
+------------------------------------
+Buat file `latihan-e1.html` + `latihan-e1.css`:
+
+BUAT KOMPONEN **Hero Section** yang berubah di setiap breakpoint:
+
+MOBILE (< 640px):
+□ Stack vertical: text di atas, image di bawah
+□ Padding: 1.5rem
+□ Title: 2.5rem, center
+□ Button: full width, stacked
+
+TABLET (640px - 1023px):
+□ Grid 2 kolom: text kiri, image kanan
+□ Padding: 3rem
+□ Title: 3rem, left align
+□ Buttons: side by side
+
+DESKTOP (1024px - 1279px):
+□ Max-width container 1024px
+□ Title: 4rem
+□ Image: larger, subtle parallax (CSS only)
+
+LARGE DESKTOP (≥ 1280px):
+□ Max-width 1280px
+□ Title: 4.5rem
+□ Generous whitespace
+
+REQUIREMENTS:
+□ Mobile-first (base styles mobile, min-width media queries)
+□ Gunakan clamp() untuk fluid typography pada title
+□ Container query untuk card di dalam hero (bonus)
+□ Dark mode
+□ Reduced motion support
+
+
+LATIHAN E2: Fluid Typography & Spacing
+--------------------------------------
+Buat file `latihan-e2.css` (hanya CSS, pakai di HTML dummy):
+
+FLUID TYPE SCALE (clamp):
+□ --text-xs: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem)
+□ --text-sm: clamp(0.875rem, 0.8rem + 0.375vw, 1rem)
+□ --text-base: clamp(1rem, 0.9rem + 0.5vw, 1.125rem)
+□ --text-lg: clamp(1.125rem, 1rem + 0.625vw, 1.25rem)
+□ --text-xl: clamp(1.25rem, 1.1rem + 0.75vw, 1.5rem)
+□ --text-2xl: clamp(1.5rem, 1.25rem + 1.25vw, 2rem)
+□ --text-3xl: clamp(1.875rem, 1.5rem + 1.875vw, 2.5rem)
+□ --text-4xl: clamp(2.25rem, 1.75rem + 2.5vw, 3.5rem)
+
+FLUID SPACING:
+□ --space-section: clamp(3rem, 2rem + 5vw, 6rem)
+□ --space-component: clamp(1.5rem, 1rem + 2.5vw, 3rem)
+
+TEST HTML:
+□ Buat page dengan semua heading h1-h6
+□ Paragraph dengan fluid base
+□ Section dengan fluid padding
+□ Resize browser, amati smooth scaling
+
+
+LATIHAN E3: Responsive Images
+-----------------------------
+Buat file `latihan-e3.html`:
+
+GUNAKAN <picture> UNTUK:
+1. **Art Direction** - Image berbeda per breakpoint:
+   - Mobile: square crop (1:1), fokus wajah
+   - Tablet: landscape (4:3), full body
+   - Desktop: wide (16:9), environmental
+
+2. **Format Selection** - Modern formats:
+   - AVIF (type="image/avif")
+   - WebP (type="image/webp")
+   - Fallback JPEG
+
+3. **Density Switching** - srcset dengan w descriptor:
+   - 400w, 800w, 1200w, 1600w
+   - sizes: "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+
+4. **Loading Optimization**:
+   - loading="lazy" untuk below-fold
+   - fetchpriority="high" untuk hero/Largest Contentful Paint
+   - width/height attributes (prevent CLS)
+
+5. **Placeholder**: LQIP (Low Quality Image Placeholder) atau blur-up technique
+
+
+================================================================================
+BAGIAN F: ANIMATIONS & TRANSITIONS (30 menit)
+================================================================================
+
+LATIHAN F1: Transition Practice
+-------------------------------
+Buat file `latihan-f1.html` + `latihan-f1.css`:
+
+BUAT 5 INTERACTIVE ELEMENTS:
+
+1. **Button** - Hover: bg darker, transform translateY(-2px), box-shadow larger
+   - Active: translateY(0), shadow smaller
+   - Transition: all 150ms ease
+
+2. **Card** - Hover: lift up 8px, shadow XL, border color primary
+   - Image child: scale(1.05)
+   - Transition: 300ms ease-out
+
+3. **Input** - Focus: border primary, ring 3px primary-light, label move up
+   - Transition: 200ms ease
+
+4. **Nav Link** - Underline slide from center
+   - ::after pseudo-element, width 0 → 100%
+   - Transition: 250ms ease
+
+5. **Tooltip** - Show on hover/focus
+   - Opacity 0 → 1, transform translateY(-4px)
+   - Transition: 150ms ease-out
+   - Position: absolute, z-index tooltip
+
+REQUIREMENTS:
+□ Semua pakai CSS Variables untuk timing & easing
+□ Reduced motion: disable semua transform & opacity animation
+□ Will-change pada element yang di-animate (performance)
+
+
+LATIHAN F2: Keyframe Animations
+-------------------------------
+Buat file `latihan-f2.html` + `latihan-f2.css`:
+
+BUAT ANIMASI BERIKUT:
+
+1. **Loading Spinner** - spin 1s linear infinite
+   - SVG circle, stroke-dasharray, stroke-dashoffset animate
+
+2. **Pulse** - scale 1 → 1.05 → 1, opacity 1 → 0.7 → 1
+   - 2s ease-in-out infinite
+   - Digunakan untuk "Live" badge, notification dot
+
+3. **Fade In Up** - dari bawah, opacity 0 → 1
+   - 500ms ease-out forwards
+   - Stagger delay untuk list items (nth-child * 100ms)
+
+4. **Slide In Left/Right** - untuk sidebar, modal, toast
+   - 300ms ease-out
+
+5. **Skeleton Loading** - shimmer effect
+   - Background gradient moving left to right
+   - 1.5s ease-in-out infinite
+
+6. **Number Counter** - count dari 0 ke target (CSS only pakai @property, bonus)
+   - Atau pakai JavaScript simple
+
+REQUIREMENTS:
+□ @keyframes dengan nama semantic
+□ Animation-fill-mode: forwards حيث perlu
+□ Reduced motion: animation-duration 0.01ms, iteration-count 1
+□ prefers-reduced-motion media query
+
+
+LATIHAN F3: Page Transition (Bonus)
+-----------------------------------
+Buat file `latihan-f3.html` + `latihan-f3.css` (multi-page simulation):
+
+SIMULASI 2 HALAMAN (pakai radio tabs atau anchor):
+□ Halaman 1: List artikel
+□ Halaman 2: Detail artikel
+
+TRANSISI ANTAR HALAMAN:
+□ View Transition API (modern, @view-transition)
+□ Atau CSS-only: opacity + transform pada container
+□ Shared element transition (image/article title)
+
+REQUIREMENTS:
+□ Smooth 300ms
+□ Back button works (history API atau CSS :target)
+□ Loading state selama transisi
+
+
+================================================================================
+BAGIAN G: PROJECT AKHIR MODUL 1 (2-3 jam)
+================================================================================
+
+PROJECT: Landing Page "WebDev Learning"
+---------------------------------------
+
+Buat landing page lengkap responsive berdasarkan desain di PRAKTIKUM.txt,
+TAPI dengan requirement tambahan berikut:
+
+STRUKTUR HALAMAN:
+1. **Header** - Fixed, backdrop blur, logo, nav, CTA, mobile hamburger
+2. **Hero** - Headline, subheadline, 2 CTA, stats, code preview animation
+3. **Features** - 6 fitur, grid responsive, icon + title + desc
+4. **Curriculum** - Tab 3 minggu, accordion mobile, detail per hari
+5. **Testimonials** - Slider 3 card, auto-play, dots, keyboard nav
+6. **Pricing** - 3 tier, toggle bulanan/tahunan, popular badge
+7. **CTA Section** - Email capture form, validation
+8. **Footer** - 4 kolom nav, social, copyright
+
+TECHNICAL REQUIREMENTS:
+□ HTML5 Semantic (header, nav, main, section, article, aside, footer)
+□ CSS Variables design system (colors, spacing, typography, shadows)
+□ Flexbox untuk navbar, hero stats, card internal layout
+□ CSS Grid untuk features, curriculum, pricing, footer
+□ Container Queries untuk card components (bonus)
+□ Mobile-first responsive: 640, 768, 1024, 1280, 1536 breakpoints
+□ Dark mode otomatis (prefers-color-scheme)
+□ Reduced motion support
+□ Accessible: ARIA labels, focus-visible, heading hierarchy, form labels
+□ Smooth animations: hover, focus, transitions, keyframes (fadeInUp, slideIn)
+□ Print stylesheet
+□ No JavaScript required (CSS-only untuk interaktivitas: tabs, slider, hamburger)
+□ Deploy-ready: meta tags, Open Graph, Twitter Card, favicon
+
+FILE STRUCTURE:
+landing-page/
+├── index.html
+├── styles.css
+├── assets/
+│   ├── fonts/ (optional, self-host)
+│   ├── images/ (optimized, WebP/AVIF)
+│   └── icons/ (SVG sprites)
+└── README.md (dokumentasi singkat)
+
+DEPLOY CHECKLIST:
+□ Push ke GitHub repository
+□ Connect ke Vercel/Netlify/Cloudflare Pages
+□ Custom domain (optional)
+□ Verify HTTPS, headers, performance (Lighthouse > 90)
+
+SUBMISSION:
+□ Link GitHub repo
+□ Link live deployment
+□ Screenshot Lighthouse score
+□ Catatan tantangan & solusi (simpan untuk CATATAN.txt)
+
+
+================================================================================
+                        SELESAI LATIHAN MODUL 1
+================================================================================
+
+SETELAH SELESAI:
+1. Bandingkan jawaban Anda dengan SOLUSI.txt
+2. Catat kesulitan di CATATAN.txt
+3. Lanjut ke MODUL 2: JavaScript Modern (02_JavaScript_Modern)
+
+TIPS:
+- Jangan copy-paste solusi. Ketik manual untuk muscle memory.
+- Gunakan DevTools (F12) untuk inspect element & debug CSS.
+- Komentar kode Anda: kenapa pilih property ini?
+- Commit tiap latihan ke git: git add . && git commit -m "latihan-a1: semantic html"
+- Push ke GitHub untuk portfolio & backup.

@@ -1,0 +1,278 @@
+REACT FUNDAMENTALS — PRAKTIKUM (Vite + React 18)
+
+PROYEK: "TASK MANAGER" — CRUD + Auth + Routing
+
+====================================================================
+STEP 1: INIT PROJECT
+====================================================================
+npm create vite@latest task-manager -- --template react
+cd task-manager && npm install
+npm install react-router-dom uuid
+npm run dev
+
+====================================================================
+STEP 2: FOLDER STRUCTURE
+====================================================================
+src/
+├── components/  (Navbar, ProtectedRoute, TaskForm, TaskItem, TaskList)
+├── pages/       (Home, Login, Dashboard)
+├── context/     (AuthContext)
+├── hooks/       (useLocalStorage)
+├── App.jsx, main.jsx, index.css
+
+Hapus: src/App.css, src/assets/react.svg
+
+====================================================================
+STEP 3: HOOK — useLocalStorage
+====================================================================
+// src/hooks/useLocalStorage.js
+import { useState, useEffect } from 'react';
+export function useLocalStorage(key, initial) {
+  const [val, setVal] = useState(() => {
+    try { return JSON.parse(localStorage.getItem(key)) ?? initial; } catch { return initial; }
+  });
+  useEffect(() => { localStorage.setItem(key, JSON.stringify(val)); }, [key, val]);
+  return [val, setVal];
+}
+
+====================================================================
+STEP 4: CONTEXT — AuthContext
+====================================================================
+// src/context/AuthContext.jsx
+import { createContext, useContext, useState, useEffect } from 'react';
+import { useLocalStorage } from '../hooks/useLocalStorage';
+
+const Ctx = createContext(null);
+export function AuthProvider({ children }) {
+  const [user, setUser] = useLocalStorage('auth_user', null);
+  const [loading, setLoading] = useState(true);
+  useEffect(() => setLoading(false), []);
+  return <Ctx.Provider value={{ user, login: setUser, logout: () => setUser(null), loading }}>{children}</Ctx.Provider>;
+}
+export function useAuth() { const c = useContext(Ctx); if (!c) throw Error('useAuth in AuthProvider'); return c; }
+
+====================================================================
+STEP 5: Navbar (Props, Conditional, Router Link)
+====================================================================
+// src/components/Navbar.jsx
+import { Link, useLocation } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
+export default function Navbar() {
+  const { user, logout } = useAuth();
+  const loc = useLocation();
+  return (
+    <nav style={{display:'flex',justifyContent:'space-between',alignItems:'center',padding:'1rem 2rem',bg:'#1e293b',color:'#fff'}}>
+      <Link to="/" style={{fontSize:'1.5rem',fontWeight:'bold',textDecoration:'none',color:'#fff' }}>TaskManager</Link>
+      <ul style={{display:'flex',gap:'1.5rem',listStyle:'none'}}>
+        {['/','/dashboard'].map(p => <li key={p}><Link to={p} style={{textDecoration:'none',color:loc.pathname===p?'#38bdf8':'#94a3b8'}}>{p==='/'?'Home':'Dashboard'}</Link></li>)}
+      </ul>
+      {user ? <div style={{display:'flex',gap:'1rem',alignItems:'center'}}><span>Halo, {user.username}</span><button onClick={logout} style={{padding:'0.5rem 1rem',bg:'#3b82f6',color:'#fff',border:'none',borderRadius:4,cursor:'pointer'}}>Logout</button></div> : <Link to="/login" style={{padding:'0.5rem 1rem',bg:'#3b82f6',color:'#fff',textDecoration:'none',borderRadius:4}}>Login</Link>}
+    </nav>
+  );
+}
+
+====================================================================
+STEP 6: ProtectedRoute (Conditional, Navigate)
+====================================================================
+// src/components/ProtectedRoute.jsx
+import { Navigate, useLocation } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
+export default function ProtectedRoute({ children }) {
+  const { user, loading } = useAuth();
+  const loc = useLocation();
+  if (loading) return <div style={{padding:'2rem',textAlign:'center' }}>Memuat...</div>;
+  return user ? children : <Navigate to="/login" state={{from:loc}} replace />;
+}
+
+====================================================================
+STEP 7: Login Page (Controlled Form, useNavigate, useLocation)
+====================================================================
+// src/pages/Login.jsx
+import { useState } from 'react';
+import { useNavigate, useLocation } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
+export default function Login() {
+  const [u, setU] = useState('');
+  const { login } = useAuth();
+  const nav = useNavigate();
+  const from = useLocation().state?.from?.pathname || '/dashboard';
+  const submit = e => { e.preventDefault(); if(u.trim()){ login({username:u.trim()}); nav(from,{replace:true}); }};
+  return (
+    <div style={{minHeight:'100vh',display:'flex',justifyContent:'center',alignItems:'center',bg:'#f1f5f9'}}>
+      <form onSubmit={submit} style={{bg:'#fff',padding:'2rem',borderRadius:8,width:'100%',maxWidth:400,boxShadow:'0 4px 6px -1px #0001'}}>
+        <h2>Login</h2>
+        <input value={u} onChange={e=>setU(e.target.value)} placeholder="Username" required style={{width:'100%',padding:'0.75rem',marginBottom:'1rem',border:'1px solid #cbd5e1',borderRadius:4}} />
+        <button style={{width:'100%',padding:'0.75rem',bg:'#3b82f6',color:'#fff',border:'none',borderRadius:4,cursor:'pointer'}}>Masuk</button>
+      </form>
+    </div>
+  );
+}
+
+====================================================================
+STEP 8: TaskForm (Controlled Form, Props, Conditional Edit Mode)
+====================================================================
+// src/components/TaskForm.jsx
+import { useState } from 'react';
+export default function TaskForm({ onAdd, initialEdit }) {
+  const [t, setT] = useState(initialEdit?.title || '');
+  const [d, setD] = useState(initialEdit?.desc || '');
+  const edit = !!initialEdit;
+  return (
+    <form onSubmit={e=>{e.preventDefault();if(t.trim()){onAdd({title:t.trim(),desc:d.trim()},edit?initialEdit.id:null);setT('');setD('');}}} style={{bg:'#fff',padding:'1.5rem',borderRadius:8,boxShadow:'0 1px 3px #0001',marginBottom:'1.5rem'}}>
+      <h3>{edit?'Edit':'Tambah'} Task</h3>
+      <input value={t} onChange={e=>setT(e.target.value)} placeholder="Judul" required style={{width:'100%',padding:'0.75rem',marginBottom:'1rem',border:'1px solid #cbd5e1',borderRadius:4}} />
+      <textarea value={d} onChange={e=>setD(e.target.value)} placeholder="Deskripsi" rows={3} style={{width:'100%',padding:'0.75rem',marginBottom:'1rem',border:'1px solid #cbd5e1',borderRadius:4,fontFamily:'inherit'}} />
+      <div style={{display:'flex',gap:'0.5rem'}}>
+        <button style={{padding:'0.5rem 1rem',bg:'#3b82f6',color:'#fff',border:'none',borderRadius:4,cursor:'pointer'}}>{edit?'Update':'Tambah'}</button>
+        {edit && <button type="button" onClick={()=>onAdd(null,null)} style={{padding:'0.5rem 1rem',bg:'#64748b',color:'#fff',border:'none',borderRadius:4,cursor:'pointer'}}>Batal</button>}
+      </div>
+    </form>
+  );
+}
+
+====================================================================
+STEP 9: TaskItem (Props, Conditional Styling)
+====================================================================
+// src/components/TaskItem.jsx
+export default function TaskItem({ task, onEdit, onDelete, onToggle }) {
+  return (
+    <li style={{display:'flex',justifyContent:'space-between',alignItems:'center',padding:'1rem',bg:'#fff',borderRadius:8,boxShadow:'0 1px 3px #0001',marginBottom:'0.75rem'}}>
+      <div style={{display:'flex',gap:'1rem',flex:1}}>
+        <input type="checkbox" checked={task.done} onChange={()=>onToggle(task.id)} style={{width:'1.25rem',height:'1.25rem',cursor:'pointer'}} />
+        <div><h4 style={{margin:0,textDecoration:task.done?'line-through':'none',color:task.done?'#94a3b8':'#1e293b'}}>{task.title}</h4>{task.desc && <p style={{margin:'0.25rem 0 0',color:'#64748b',fontSize:'0.9rem'}}>{task.desc}</p>}</div>
+      </div>
+      <div style={{display:'flex',gap:'0.5rem'}}>
+        <button onClick={()=>onEdit(task)} style={{padding:'0.4rem 0.75rem',bg:'#f59e0b',color:'#fff',border:'none',borderRadius:4,cursor:'pointer'}}>Edit</button>
+        <button onClick={()=>onDelete(task.id)} style={{padding:'0.4rem 0.75rem',bg:'#ef4444',color:'#fff',border:'none',borderRadius:4,cursor:'pointer'}}>Hapus</button>
+      </div>
+    </li>
+  );
+}
+
+====================================================================
+STEP 10: TaskList (Lists & Keys, Conditional Empty, Lift State)
+====================================================================
+// src/components/TaskList.jsx
+import { useState } from 'react';
+import TaskItem from './TaskItem';
+import TaskForm from './TaskForm';
+export default function TaskList({ tasks, onAdd, onEdit, onDelete, onToggle }) {
+  const [editId, setEditId] = useState(null);
+  if (!tasks.length) return <p style={{textAlign:'center',color:'#94a3b8',padding:'2rem'}}>Belum ada task.</p>;
+  return (
+    <div>
+      <TaskForm onAdd={(data,id)=>{if(id){onEdit(data,id);setEditId(null);}else onAdd(data);}} initialEdit={editId?tasks.find(t=>t.id===editId):null} />
+      <ul style={{listStyle:'none',padding:0,margin:0}}>{tasks.map(t=><TaskItem key={t.id} task={t} onEdit={t=>{setEditId(t.id);onEdit(t);}} onDelete={onDelete} onToggle={onToggle} />)}</ul>
+    </div>
+  );
+}
+
+====================================================================
+STEP 11: Home Page (Public, Link)
+====================================================================
+// src/pages/Home.jsx
+import { Link } from 'react-router-dom';
+export default function Home() {
+  return (
+    <div style={{minHeight:'100vh',display:'flex',justifyContent:'center',alignItems:'center',bg:'linear-gradient(135deg,#667eea,#764ba2)'}}>
+      <div style={{bg:'#fff',padding:'3rem',borderRadius:16,boxShadow:'0 20px 25px -5px #0001',textAlign:'center',maxWidth:400}}>
+        <h1>Task Manager</h1>
+        <p>Kelola tugas harianmu sederhana & cepat.</p>
+        <Link to="/login" style={{display:'inline-block',marginTop:'1.5rem',padding:'0.75rem 2rem',bg:'#3b82f6',color:'#fff',textDecoration:'none',borderRadius:8,fontWeight:'bold'}}>Mulai</Link>
+      </div>
+    </div>
+  );
+}
+
+====================================================================
+STEP 12: Dashboard (useState, useEffect, localStorage per user, Lists)
+====================================================================
+// src/pages/Dashboard.jsx
+import { useState, useEffect } from 'react';
+import { v4 as uuid } from 'uuid';
+import TaskList from '../components/TaskList';
+import { useAuth } from '../context/AuthContext';
+export default function Dashboard() {
+  const { user } = useAuth();
+  const [tasks, setTasks] = useState(() => { const s=localStorage.getItem(`tasks_${user?.username}`); return s?JSON.parse(s):[]; });
+  useEffect(() => { if(user) localStorage.setItem(`tasks_${user.username}`,JSON.stringify(tasks)); }, [tasks,user]);
+  const add = t => setTasks(p=>[...p,{...t,id:uuid(),done:false,createdAt:Date.now()}]);
+  const upd = (d,id) => setTasks(p=>p.map(t=>t.id===id?{...t,...d}:t));
+  const del = id => setTasks(p=>p.filter(t=>t.id!==id));
+  const tog = id => setTasks(p=>p.map(t=>t.id===id?{...t,done:!t.done}:t));
+  const stats = {total:tasks.length,done:tasks.filter(t=>t.done).length,pending:tasks.filter(t=>!t.done).length};
+  return (
+    <div style={{padding:'2rem',maxWidth:'800px',margin:'0 auto'}}>
+      <header style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:'2rem',flexWrap:'wrap',gap:'1rem'}}>
+        <h1>Dashboard</h1>
+        <div style={{display:'flex',gap:'1.5rem',color:'#64748b',fontSize:'0.9rem'}}><span>Total: {stats.total}</span><span>Selesai: {stats.done}</span><span>Pending: {stats.pending}</span></div>
+      </header>
+      <TaskList tasks={tasks} onAdd={add} onEdit={upd} onDelete={del} onToggle={tog} />
+    </div>
+  );
+}
+
+====================================================================
+STEP 13: App (Routing, Provider, Layout)
+====================================================================
+// src/App.jsx
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { AuthProvider } from './context/AuthContext';
+import Navbar from './components/Navbar';
+import ProtectedRoute from './components/ProtectedRoute';
+import Home from './pages/Home';
+import Login from './pages/Login';
+import Dashboard from './pages/Dashboard';
+export default function App() {
+  return (
+    <AuthProvider>
+      <BrowserRouter>
+        <div style={{minHeight:'100vh',bg:'#f8fafc'}}>
+          <Navbar />
+          <main style={{padding:'0 2rem 2rem'}}>
+            <Routes>
+              <Route path="/" element={<Home />} />
+              <Route path="/login" element={<Login />} />
+              <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
+              <Route path="*" element={<Navigate to="/" replace />} />
+            </Routes>
+          </main>
+        </div>
+      </BrowserRouter>
+    </AuthProvider>
+  );
+}
+
+====================================================================
+STEP 14: main.jsx & index.css
+====================================================================
+// src/main.jsx
+import React from 'react'; import ReactDOM from 'react-dom/client'; import App from './App'; import './index.css';
+ReactDOM.createRoot(document.getElementById('root')).render(<React.StrictMode><App /></React.StrictMode>);
+
+/* src/index.css */
+*,*::before,*::after{box-sizing:border-box}*{margin:0;padding:0}html{font-size:16px}body{font-family:system-ui,sans-serif;line-height:1.5;color:#1e293b;bg:#f8fafc}a{color:inherit}button,input,textarea,select{font-family:inherit;font-size:1rem}ul,ol{list-style:none}img{max-width:100%;display:block}
+
+====================================================================
+STEP 15: RUN & TEST
+====================================================================
+npm run dev
+
+Flow:
+1. / → Home → "Mulai" → /login
+2. Isi username → Login → /dashboard
+3. Tambah task (title+desc) → list update
+4. Checkbox → done++, strikethrough
+5. Edit → form switch mode, prefill
+6. Hapus → remove
+7. Logout → /login, data persist localStorage
+8. Login same user → tasks restored
+9. Diff user → isolated storage
+
+====================================================================
+KONSEP TERCOVER
+====================================================================
+✅ Vite+React 18  ✅ JSX & Components  ✅ Props  ✅ useState  ✅ useEffect
+✅ Conditional Rendering  ✅ Lists & Keys  ✅ Controlled Forms
+✅ React Router v6 (Link, Routes, Navigate, useNavigate, useLocation, Protected Route)
+✅ Context API  ✅ Custom Hook  ✅ Component Composition

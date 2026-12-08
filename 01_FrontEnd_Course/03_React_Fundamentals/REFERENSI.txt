@@ -1,0 +1,212 @@
+REFERENSI - REACT FUNDAMENTALS
+==============================
+
+DOKUMENTASI RESMI REACT (REACT.DEV)
+-----------------------------------
+https://react.dev/                          # Portal utama (v18+)
+https://react.dev/learn                     # Tutorial interaktif "Learn React"
+https://react.dev/reference/react           # API Reference lengkap
+
+Konsep Inti:
+https://react.dev/learn/your-first-component         # Komponen & JSX
+https://react.dev/learn/passing-props-to-a-component # Props
+https://react.dev/learn/state-a-components-memory    # useState
+https://react.dev/learn/render-and-commit            # Render cycle
+https://react.dev/learn/state-as-a-snapshot          # State snapshot
+https://react.dev/learn/queueing-a-series-of-state-updates  # Batch updates
+https://react.dev/learn/updating-objects-in-state    # Immutable update objects
+https://react.dev/learn/updating-arrays-in-state     # Immutable update arrays
+
+Hooks:
+https://react.dev/reference/react/useState           # useState API
+https://react.dev/reference/react/useEffect          # useEffect API
+https://react.dev/reference/react/useContext         # useContext API
+https://react.dev/reference/react/useRef             # useRef API
+https://react.dev/reference/react/useMemo            # useMemo API
+https://react.dev/reference/react/useCallback        # useCallback API
+https://react.dev/reference/react/useReducer         # useReducer API
+https://react.dev/reference/react/useId              # useId API
+https://react.dev/learn/reusing-logic-with-custom-hooks  # Custom Hooks
+
+Forms & Events:
+https://react.dev/learn/responding-to-events         # Event handling
+https://react.dev/learn/sharing-state-between-components # Lifting state
+https://react.dev/learn/controlled-and-uncontrolled-components  # Controlled forms
+
+Performance:
+https://react.dev/learn/optimizing-performance       # Memo, useMemo, useCallback
+https://react.dev/reference/react/memo               # React.memo API
+https://react.dev/reference/react/lazy               # React.lazy code splitting
+https://react.dev/reference/react/Suspense           # Suspense boundary
+
+Advanced:
+https://react.dev/learn/context                      # Context API
+https://react.dev/reference/react/createContext      # createContext API
+https://react.dev/learn/scaling-up-with-reducer-and-context  # Reducer + Context
+https://react.dev/reference/react/Component#component-lifecycle  # Lifecycle (class)
+
+
+VITE (BUILD TOOL RESMI REACT)
+-----------------------------
+https://vitejs.dev/                          # Dokumentasi Vite
+https://vitejs.dev/guide/                    # Panduan memulai
+https://vitejs.dev/config/                   # Konfigurasi vite.config.js
+https://vitejs.dev/guide/features.html       # Fitur: HMR, Env, CSS, Assets
+https://vitejs.dev/guide/build.html          # Production build
+https://vitejs.dev/guide/dep-pre-bundling.html  # Dependency pre-bundling
+https://vitejs.dev/plugins/                  # Plugin ecosystem
+
+React + Vite Starter:
+https://vitejs.dev/guide/#scaffolding-your-first-vite-project
+npm create vite@latest my-app -- --template react
+
+
+REACT ROUTER V6 (ROUTING RESMI)
+-------------------------------
+https://reactrouter.com/                     # Dokumentasi React Router
+https://reactrouter.com/en/main              # v6 Main docs
+https://reactrouter.com/en/main/start/tutorial  # Tutorial step-by-step
+
+Core Concepts:
+https://reactrouter.com/en/main/routers/picking-a-router  # BrowserRouter vs HashRouter
+https://reactrouter.com/en/main/route/route               # Route config
+https://reactrouter.com/en/main/route/index-route         # Index route
+https://reactrouter.com/en/main/route/nested-routes       # Nested routes + Outlet
+
+Hooks:
+https://reactrouter.com/en/main/hooks/use-routes          # useRoutes (data router)
+https://reactrouter.com/en/main/hooks/use-params          # useParams
+https://reactrouter.com/en/main/hooks/use-navigate        # useNavigate
+https://reactrouter.com/en/main/hooks/use-location        # useLocation
+https://reactrouter.com/en/main/hooks/use-match           # useMatch
+https://reactrouter.com/en/main/hooks/use-resolved-path   # useResolvedPath
+
+Components:
+https://reactrouter.com/en/main/components/link           # Link
+https://reactrouter.com/en/main/components/nav-link       # NavLink (active style)
+https://reactrouter.com/en/main/components/outlet         # Outlet (nested)
+https://reactrouter.com/en/main/components/navigate       # Navigate (redirect)
+https://reactrouter.com/en/main/components/routes         # Routes container
+
+Advanced:
+https://reactrouter.com/en/main/route/loader              # Loader (data fetching)
+https://reactrouter.com/en/main/route/action              # Action (form submit)
+https://reactrouter.com/en/main/start/data                # Data router pattern
+https://reactrouter.com/en/main/utils/deferred            # Deferred data
+https://reactrouter.com/en/main/start/migration           # Migrasi v5 ke v6
+
+
+ESLINT & PRETTIER UNTUK REACT
+-----------------------------
+https://eslint.org/docs/latest/use/getting-started
+https://prettier.io/docs/en/index.html
+https://github.com/jsx-eslint/eslint-plugin-react         # Plugin React
+https://github.com/reactjs/eslint-plugin-react-hooks      # Hooks rules
+https://github.com/prettier/eslint-config-prettier        # Disable conflicting rules
+
+Config recomendado (eslint.config.js / .eslintrc.json):
+{
+  "extends": [
+    "eslint:recommended",
+    "plugin:react/recommended",
+    "plugin:react-hooks/recommended",
+    "prettier"
+  ],
+  "parserOptions": { "ecmaVersion": "latest", "sourceType": "module", "ecmaFeatures": { "jsx": true } },
+  "settings": { "react": { "version": "18.2" } },
+  "rules": { "react/react-in-jsx-scope": "off" }
+}
+
+
+TYPESCRIPT + REACT (OPSIONAL)
+-----------------------------
+https://www.typescriptlang.org/docs/                    # TypeScript docs
+https://react.dev/learn/typescript                      # React + TS guide
+https://github.com/typescript-cheatsheets/react         # React TS Cheatsheet
+
+Interface Props Pattern:
+interface Props {
+  name: string;
+  age?: number;           // optional
+  onClick: () => void;    // function
+  children: React.ReactNode;
+}
+
+Hooks dengan Generic:
+const [state, setState] = useState<string>('');
+const ref = useRef<HTMLInputElement>(null);
+
+
+TESTING (OPSIONAL)
+------------------
+https://testing-library.com/docs/react-testing-library/intro/  # RTL
+https://vitest.dev/                                           # Vitest (Vite native)
+https://jestjs.io/                                            # Jest (legacy)
+
+Query Priority (RTL):
+1. getByRole / findByRole       # Aksesibel (button, heading, link)
+2. getByLabelText / findByLabelText  # Form input
+3. getByPlaceholderText         # Placeholder
+4. getByText / findByText       # Text content
+5. getByTestId                  # Last resort (data-testid)
+
+
+DEPLOYMENT GRATIS
+-----------------
+https://vercel.com/docs           # Vercel (recommended untuk Vite/React)
+https://netlify.com/docs          # Netlify
+https://pages.github.com/         # GitHub Pages
+https://firebase.google.com/docs/hosting  # Firebase Hosting
+https://www.cloudflare.com/pages/       # Cloudflare Pages
+
+Vite Build untuk Deployment:
+npm run build         # Output di folder dist/
+# Upload folder dist ke hosting statis
+
+
+KOMUNITAS & BELAJAR LANJUTAN
+----------------------------
+https://react.dev/community           # Official community links
+https://discord.gg/react              # React Discord
+https://github.com/facebook/react     # GitHub repo (issues, discussions)
+https://reactiflux.com/               # Reactiflux Discord
+https://www.reddit.com/r/reactjs/     # Reddit community
+
+Newsletter:
+https://react.statuscode.com/         # React Status (weekly)
+https://bytes.dev/                    # Bytes.dev (React/JS weekly)
+
+YouTube Channels:
+- Web Dev Simplified
+- Jack Herrington
+- Theo - t3.gg
+- Kent C. Dodds
+- React Conf (official)
+
+
+CHECKLIST VERSI (NOV 2026)
+--------------------------
+React: 18.3.x (latest stable)
+React Router: 6.26.x
+Vite: 5.4.x
+Node.js: 20.x LTS (recommended)
+npm: 10.x (bundled with Node 20)
+
+Cek versi:
+node --version
+npm --version
+npx react --version  # atau cek package.json
+
+Update:
+npm install react@latest react-dom@latest
+npm install react-router-dom@latest
+npm install -D vite@latest
+
+
+CATATAN TAMBAHAN
+----------------
+- Semua link di atas akses tanggal: November 2026
+- React.dev sudah migrasi dari legacy reactjs.org (v17 docs)
+- React Router v6 breaking changes dari v5: Switch→Routes, useHistory→useNavigate
+- Vite 5 require Node 18+ (Node 20 recommended)
+- Gunakan Node Version Manager (nvm/fnm) untuk switch versi Node

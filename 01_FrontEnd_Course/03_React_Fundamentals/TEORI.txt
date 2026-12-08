@@ -1,0 +1,170 @@
+REACT FUNDAMENTALS — TEORI (Vite + React 18)
+
+1. VITE + REACT SETUP
+------------------------------
+npm create vite@latest nama-app -- --template react
+cd nama-app && npm install && npm run dev
+
+Struktur utama:
+src/
+  main.jsx       // Entry point, render <App />
+  App.jsx        // Root component
+  index.css      // Global styles
+
+2. JSX (JavaScript XML)
+------------------------------
+- Syntax mirip HTML di dalam JS
+- Ekspresi JS di curly braces: {variable}, {fn()}
+- Self-closing tags: <img />, <input />
+- className bukan class, htmlFor bukan for
+- Komentar: {/* komentar */}
+
+3. KOMPONEN
+------------------------------
+Function Component (modern):
+function Greeting({ name }) {
+  return <h1>Halo, {name}!</h1>;
+}
+export default Greeting;
+
+Penggunaan:
+import Greeting from './Greeting';
+<Greeting name="Budi" />
+
+4. PROPS (Properties)
+------------------------------
+- Data flow: parent → child (one-way)
+- Destructuring: function Child({ title, count }) {}
+- Default props: function Child({ title = "Default" }) {}
+- Children: <Parent><Child /></Parent> → {props.children}
+- Props immutable (read-only)
+
+5. USE STATE (State Hook)
+------------------------------
+import { useState } from 'react';
+
+function Counter() {
+  const [count, setCount] = useState(0);
+  // count: nilai saat ini
+  // setCount: fungsi update (async, batched)
+  return (
+    <button onClick={() => setCount(c => c + 1)}>
+      Count: {count}
+    </button>
+  );
+}
+
+Lazy init: useState(() => expensiveComputation())
+
+6. USE EFFECT (Side Effects)
+------------------------------
+import { useEffect } from 'react';
+
+useEffect(() => {
+  // cleanup return fn (optional)
+  return () => { /* cleanup */ };
+}, [dep1, dep2]); // dependency array
+
+Pola umum:
+- []           → mount only (seperti componentDidMount)
+- [state]      → run when state changes
+- no array     → every render
+- return fn    → cleanup (unmount / before next effect)
+
+Contoh fetch:
+useEffect(() => {
+  let cancelled = false;
+  fetch(url).then(r => r.json()).then(data => {
+    if (!cancelled) setData(data);
+  });
+  return () => { cancelled = true; };
+}, [url]);
+
+7. CONDITIONAL RENDERING
+------------------------------
+- Ternary: {isLoggedIn ? <Dashboard /> : <Login />}
+- && (short-circuit): {show && <Modal />}
+- Early return: if (!user) return <Loading />;
+- Null/undefined: renders nothing
+
+8. LISTS & KEYS
+------------------------------
+const items = ['a', 'b', 'c'];
+<ul>{items.map(item => <li key={item}>{item}</li>)}</ul>
+
+- Key: string unik per item (id dari DB, bukan index)
+- Key hanya untuk React, tidak di-pass ke child
+- Index sebagai key hanya jika list static, tidak reorder/delete
+
+9. CONTROLLED FORMS
+------------------------------
+- Input value dikontrol React state
+- onChange update state → re-render → value update
+
+function Form() {
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    console.log({ name, email });
+  };
+
+  return (
+    <form onSubmit={handleSubmit}>
+      <input value={name} onChange={e => setName(e.target.value)} />
+      <input value={email} onChange={e => setEmail(e.target.value)} />
+      <button type="submit">Kirim</button>
+    </form>
+  );
+}
+
+Checkbox/radio: checked={bool} onChange={e => setVal(e.target.checked)}
+Select: value={val} onChange={e => setVal(e.target.value)}
+
+10. REACT ROUTER v6
+------------------------------
+npm install react-router-dom
+
+Setup:
+import { BrowserRouter, Routes, Route, Link, Navigate } from 'react-router-dom';
+
+function App() {
+  return (
+    <BrowserRouter>
+      <nav>
+        <Link to="/">Home</Link>
+        <Link to="/about">About</Link>
+      </nav>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/about" element={<About />} />
+        <Route path="/user/:id" element={<UserProfile />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </BrowserRouter>
+  );
+}
+
+Hooks:
+- useParams() → { id } dari :id
+- useNavigate() → navigate('/path'), navigate(-1)
+- useLocation() → location object
+- useSearchParams() → [searchParams, setSearchParams]
+
+Nested routes:
+<Route path="dashboard" element={<Dashboard />}>
+  <Route path="settings" element={<Settings />} />
+  <Route path="profile" element={<Profile />} />
+</Route>
+// Di Dashboard: <Outlet /> untuk render child
+
+Protected route:
+<Route path="/admin" element={
+  <RequireAuth><AdminPanel /></RequireAuth>
+} />
+
+function RequireAuth({ children }) {
+  const auth = useAuth();
+  return auth ? children : <Navigate to="/login" />;
+}

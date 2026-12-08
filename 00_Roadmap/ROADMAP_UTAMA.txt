@@ -1,0 +1,410 @@
+================================================================================
+                    ROADMAP BELAJAR WEB DEVELOPMENT: DARI NOL HINGGA SIAP JUAL JASA
+================================================================================
+
+TARGET: 2-3 MINGGU (14-21 HARI) | INTENSITAS: 4-6 JAM/HARI
+--------------------------------------------------------------------------------
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                           3 LANGKAH BESAR UTAMA                               │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+    LANGKAH 1: FRONTEND FUNDAMENTALS (Minggu 1, Hari 1-7)
+    ─────────────────────────────────────────────────────────
+    Target: Bisa membuat tampilan website modern, responsive, interaktif
+
+    Hari 1-2: HTML5 + CSS3 Modern
+       ├── Semantic HTML5, Form, Accessibility
+       ├── CSS Box Model, Flexbox, Grid Layout
+       ├── CSS Variables, Media Queries (Responsive)
+       └── Animations & Transitions
+
+    Hari 3-4: JavaScript Modern (ES6+)
+       ├── Variables, Functions, Arrow Functions
+       ├── DOM Manipulation, Events
+       ├── Async/Await, Fetch API, Promise
+       ├── Modules (import/export)
+       └── LocalStorage, SessionStorage
+
+    Hari 5-6: React.js (Library Terpopuler)
+       ├── Components, Props, State (useState)
+       ├── useEffect, Hooks Custom
+       ├── Conditional Rendering, Lists & Keys
+       ├── Forms Handling (Controlled Components)
+       └── React Router (SPA Navigation)
+
+    Hari 7: Build Tools & Deployment Prep
+       ├── Vite (Build Tool Cepat)
+       ├── ESLint + Prettier (Code Quality)
+       ├── Git & GitHub Basics
+       └── Deploy ke Vercel/Netlify (GRATIS)
+
+
+    LANGKAH 2: BACKEND FUNDAMENTALS (Minggu 2, Hari 8-14)
+    ─────────────────────────────────────────────────────────
+    Target: Bisa membuat API, Database, Authentication, Server Logic
+
+    Hari 8-9: Node.js + Express.js
+       ├── HTTP Methods (GET, POST, PUT, DELETE)
+       ├── Routing, Middleware, Error Handling
+       ├── Environment Variables (.env)
+       ├── CORS, Helmet (Security)
+       └── Input Validation (Zod/Joi)
+
+    Hari 10-11: Database (PostgreSQL + Prisma ORM)
+       ├── Relational Database Concepts
+       ├── Prisma Schema, Migration, Seeding
+       ├── CRUD Operations, Relations (1-N, N-M)
+       ├── Query Optimization, Indexing
+       └── Connection Pooling
+
+    Hari 12: Authentication & Authorization
+       ├── JWT (JSON Web Tokens)
+       ├── bcrypt (Password Hashing)
+       ├── Access Token + Refresh Token
+       ├── Role-based Access Control (RBAC)
+       └── Protected Routes (Frontend + Backend)
+
+    Hari 13: API Design & Best Practices
+       ├── RESTful API Design
+       ├── Pagination, Filtering, Sorting
+       ├── API Versioning
+       ├── Rate Limiting
+       ├── Logging (Winston/Pino)
+       └── API Documentation (Swagger/OpenAPI)
+
+    Hari 14: Fullstack Integration
+       ├── Connect Frontend ↔ Backend
+       ├── State Management (TanStack Query / React Query)
+       ├── Error Boundaries, Loading States
+       ├── Environment Config (Dev/Prod)
+       └── End-to-End Testing
+
+
+    LANGKAH 3: DEPLOYMENT & PRODUCTION (Minggu 3, Hari 15-21)
+    ─────────────────────────────────────────────────────────
+    Target: Website live di internet, production-ready, bisa dijual ke klien
+
+    Hari 15: Container & Server Prep
+       ├── Docker Basics (Dockerfile, docker-compose)
+       ├── Multi-stage Builds
+       ├── Health Checks
+       └── .dockerignore
+
+    Hari 16: Cloud Platform (GRATIS/Free Tier)
+       ├── Database: Neon (PostgreSQL), Supabase, PlanetScale
+       ├── Backend: Railway, Render, Fly.io, Koyeb
+       ├── Frontend: Vercel, Netlify, Cloudflare Pages
+       └── Domain: Freenom (.tk, .ml), Cloudflare (custom domain)
+
+    Hari 17: CI/CD Pipeline
+       ├── GitHub Actions (Free for public repos)
+       ├── Auto-test, Auto-build, Auto-deploy
+       ├── Preview Deployments (PR deployments)
+       └── Environment Secrets Management
+
+    Hari 18: Production Hardening
+       ├── HTTPS/SSL (Let's Encrypt / Cloudflare)
+       ├── Security Headers (CSP, HSTS)
+       ├── Rate Limiting, DDoS Protection
+       ├── Backup Strategy (Database)
+       ├── Monitoring (UptimeRobot, Sentry)
+       └── Logging & Error Tracking
+
+    Hari 19-20: Real Project - Portfolio Client Project
+       ├── Project 1: Landing Page + CMS Sederhana
+       ├── Project 2: E-commerce Mini (Cart, Checkout)
+       ├── Project 3: Dashboard Admin + Auth
+       └── Documentasi Project untuk Portfolio
+
+    Hari 21: Business & Freelance Prep
+       ├── Proposal & Contract Template
+       ├── Pricing Strategy (Project vs Retainer)
+       ├── Client Communication Workflow
+       ├── Maintenance & Support Packages
+       └── Portfolio Website Sendiri (Live!)
+
+
+================================================================================
+                    DATABASE & PLATFORM GRATIS UNTUK LATIHAN
+================================================================================
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                           DATABASE (PostgreSQL - Recommended)                 │
+├──────────────────────────────────────────────────────────────────────────────┤
+│                                                                              │
+│  1. NEON (★★★★★ - BEST FOR LEARNING)                                        │
+│     └── https://neon.tech                                                    │
+│     ├── Free Tier: 3 GB storage, 1 project, 10 branches                    │
+│     ├── Serverless PostgreSQL (auto-scale to zero)                          │
+│     ├── Branching (seperti git untuk database!)                             │
+│     ├── SQL Editor di browser                                               │
+│     └── Connect via Prisma/Drizzle/pg                                       │
+│                                                                              │
+│  2. SUPABASE (★★★★★ - Firebase Alternative)                                 │
+│     └── https://supabase.com                                                 │
+│     ├── Free Tier: 500 MB DB, 1 GB file storage, 2 GB bandwidth            │
+│     ├── PostgreSQL + Auth + Realtime + Storage + Edge Functions             │
+│     ├── Dashboard UI yang bagus                                             │
+│     └── Cocok untuk fullstack tanpa setup backend kompleks                  │
+│                                                                              │
+│  3. PLANETSCALE (★★★★☆ - MySQL)                                             │
+│     └── https://planetscale.com                                              │
+│     ├── Free Tier: 5 GB storage, 1 billion reads/bulan                      │
+│     ├── MySQL compatible, Vitess-powered                                    │
+│     ├── Branching & Deploy Requests                                         │
+│     └── Tidak support foreign key (trade-off)                               │
+│                                                                              │
+│  4. RAILWAY (★★★★☆ - All-in-One)                                            │
+│     └── https://railway.app                                                  │
+│     ├── $5 credit bulanan (cukup untuk hobby)                               │
+│     ├── PostgreSQL, MySQL, Redis, MongoDB                                   │
+│     ├── Deploy backend + database di satu tempat                            │
+│     └── GitHub integration native                                           │
+│                                                                              │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                            BACKEND HOSTING (Free Tier)                       │
+├──────────────────────────────────────────────────────────────────────────────┤
+│                                                                              │
+│  1. RENDER (★★★★★)                                                           │
+│     └── https://render.com                                                   │
+│     ├── Free: 750 jam/bulan (cukup 1 service 24/7)                          │
+│     ├── Auto-deploy dari GitHub                                             │
+│     ├── Custom domain gratis                                                │
+│     ├── Sleep setelah 15 menit idle (cold start ~30s)                       │
+│     └── PostgreSQL gratis 90 hari (lalu $7/bln)                             │
+│                                                                              │
+│  2. RAILWAY (★★★★★)                                                          │
+│     └── https://railway.app                                                  │
+│     ├── $5 credit/bulan gratis                                              │
+│     ├── Tidak sleep (always on)                                             │
+│     ├── Deploy dari GitHub / Dockerfile                                     │
+│     └── Database included                                                   │
+│                                                                              │
+│  3. FLY.IO (★★★★☆)                                                           │
+│     └── https://fly.io                                                       │
+│     ├── Free allowance: 3 shared-cpu VMs, 160 GB bandwidth                 │
+│     ├── Deploy via Docker                                                   │
+│     ├── Global edge network                                                 │
+│     └── Butuh credit card untuk verifikasi                                  │
+│                                                                              │
+│  4. KOYEB (★★★★☆)                                                            │
+│     └── https://koyeb.com                                                    │
+│     ├── Free: 1 service, 512 MB RAM, 1 vCPU                                 │
+│     ├── No cold start, global edge                                          │
+│     ├── Native PostgreSQL                                                   │
+│     └── GitHub/GitLab deploy                                                │
+│                                                                              │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                           FRONTEND HOSTING (Free Tier)                       │
+├──────────────────────────────────────────────────────────────────────────────┤
+│                                                                              │
+│  1. VERCEL (★★★★★ - BEST FOR REACT/NEXT.JS)                                 │
+│     └── https://vercel.com                                                   │
+│     ├── Unlimited personal projects                                         │
+│     ├── Automatic HTTPS, Global CDN                                         │
+│     ├── Preview deployments per PR                                          │
+│     ├── Edge Functions, Serverless Functions                                │
+│     └── Custom domain gratis                                                │
+│                                                                              │
+│  2. NETLIFY (★★★★★)                                                          │
+│     └── https://netlify.com                                                  │
+│     ├── Free: 100 GB bandwidth, 300 build minutes/bulan                     │
+│     ├── Form handling, Edge Functions                                       │
+│     ├── Split testing, Branch deployments                                   │
+│     └── Custom domain gratis                                                │
+│                                                                              │
+│  3. CLOUDFLARE PAGES (★★★★★)                                                │
+│     └── https://pages.cloudflare.com                                         │
+│     ├── Unlimited sites, unlimited bandwidth                                │
+│     ├── Workers integration (backend di edge)                               │
+│     ├── D1 (SQLite), KV, R2 storage                                         │
+│     └── Custom domain gratis                                                │
+│                                                                              │
+│  4. GITHUB PAGES (★★★☆☆)                                                     │
+│     └── Built-in GitHub                                                      │
+│     ├── Free untuk public repos                                             │
+│     ├── Static sites only (no serverless)                                   │
+│     └── Custom domain support                                               │
+│                                                                              │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                            DOMAIN GRATIS                                      │
+├──────────────────────────────────────────────────────────────────────────────┤
+│                                                                              │
+│  1. CLOUDFLARE (★★★★★) - Beli domain murah ($0.99-3/thn), DNS gratis       │
+│  2. FREENOM (★★★☆☆) - .tk, .ml, .ga, .cf, .gratis (gratis 1 tahun)         │
+│  3. EU.ORG (★★★★☆) - Subdomain gratis permanen (eu.org)                    │
+│  4. PP.UA (★★★★☆) - .pp.ua gratis (butuh verifikasi SMS Ukraine)           │
+│                                                                              │
+│  REKOMENDASI: Beli domain .com/.id di Cloudflare/Namecheap (~$10-15/thn)   │
+│  untuk professionalism. Untuk latihan: pakai subdomain Vercel/Netlify.     │
+│                                                                              │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+
+================================================================================
+                         TECH STACK REKOMENDASI (2024/2025)
+================================================================================
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│  FRONTEND                                                                    │
+├──────────────────────────────────────────────────────────────────────────────┤
+│  • React 18+ (Vite) / Next.js 14+ (App Router)                              │
+│  • TypeScript (WAJIB - industry standard)                                   │
+│  • Tailwind CSS (Utility-first, cepat, modern)                              │
+│  • Shadcn/UI (Component library - copy paste, bukan dependency)             │
+│  • TanStack Query (Server state management)                                 │
+│  • React Hook Form + Zod (Form validation)                                  │
+│  • Lucide React / Tabler Icons (Icons)                                      │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│  BACKEND                                                                     │
+├──────────────────────────────────────────────────────────────────────────────┤
+│  • Node.js 20+ (LTS)                                                        │
+│  • Fastify / Express / Hono (Hono untuk edge, cepat)                        │
+│  • TypeScript                                                                │
+│  • Prisma ORM (Type-safe database access)                                   │
+│  • PostgreSQL (Neon/Supabase/Railway)                                       │
+│  • JWT (jose library) + bcryptjs                                            │
+│  • Zod (Validation - shared dengan frontend!)                               │
+│  • Pino (Logging)                                                            │
+│  • Vitest (Testing)                                                          │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│  TOOLING & WORKFLOW                                                          │
+├──────────────────────────────────────────────────────────────────────────────┤
+│  • Git + GitHub (Version control)                                           │
+│  • VS Code + Extensions (ESLint, Prettier, Tailwind CSS IntelliSense)      │
+│  • pnpm (Package manager - cepat, disk efficient)                           │
+│  • Turbo / Nx (Monorepo - optional, untuk project besar)                    │
+│  • GitHub Actions (CI/CD)                                                    │
+│  • Docker (Containerization)                                                 │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+
+================================================================================
+                        STRUKTUR FOLDER YANG TELAH DIBUAT
+================================================================================
+
+Learning_Path/
+├── 00_Roadmap/
+│   └── ROADMAP_UTAMA.txt          ← FILE INI
+├── 01_FrontEnd_Course/
+│   ├── 01_HTML_CSS_Basics/
+│   ├── 02_JavaScript_Modern/
+│   ├── 03_React_Fundamentals/
+│   ├── 04_React_Advanced/
+│   ├── 05_State_Management/
+│   ├── 06_Styling_Tailwind/
+│   ├── 07_Testing_Frontend/
+│   └── 08_Build_Deploy_Frontend/
+├── 02_BackEnd_Course/
+│   ├── 01_Node_Express_Basics/
+│   ├── 02_TypeScript_Backend/
+│   ├── 03_Database_Prisma/
+│   ├── 04_Auth_JWT/
+│   ├── 05_API_Design/
+│   ├── 06_Testing_Backend/
+│   ├── 07_Docker_Backend/
+│   └── 08_Deploy_Backend/
+├── 03_Deployment_Course/
+│   ├── 01_Docker_Fullstack/
+│   ├── 02_CI_CD_GitHub_Actions/
+│   ├── 03_Cloud_Platforms/
+│   ├── 04_Domain_SSL/
+│   ├── 05_Monitoring_Logging/
+│   └── 06_Production_Checklist/
+├── 04_Practice_Projects/
+│   ├── Project_01_Landing_Page/
+│   ├── Project_02_Blog_CMS/
+│   ├── Project_03_Ecommerce_Mini/
+│   ├── Project_04_Dashboard_Admin/
+│   └── Project_05_Fullstack_SaaS/
+├── 05_Free_Resources/
+│   ├── Database_Free_Tiers.txt
+│   ├── Hosting_Free_Tiers.txt
+│   ├── Learning_Resources.txt
+│   └── Tools_Cheatsheets/
+└── 06_Portfolio_Guide/
+    ├── Portfolio_Website_Guide.txt
+    ├── Proposal_Template.txt
+    ├── Contract_Template.txt
+    ├── Pricing_Guide.txt
+    └── Client_Workflow.txt
+
+
+================================================================================
+                         CARA MENGGUNAKAN ROADMAP INI
+================================================================================
+
+1. BUKA folder sesuai hari yang sedang dipelajari
+2. BACA file .txt di dalamnya (teori + praktik)
+3. IKUTI langkah-langkah coding di file PRAKTIKUM.txt
+4. KERJAKAN latihan di file LATIHAN.txt
+5. CEK jawaban di file SOLUSI.txt
+6. BUAT project mini di folder 04_Practice_Projects/
+
+SETIAP FOLDER MATERI AKAN BERISI:
+├── TEORI.txt          ← Penjelasan konsep (baca dulu)
+├── PRAKTIKUM.txt      ← Step-by-step coding (ikuti sambil coding)
+├── LATIHAN.txt        ← Soal latihan mandiri (kerjakan sendiri)
+├── SOLUSI.txt         ← Jawaban latihan (cek setelah selesai)
+├── CATATAN.txt        ← Tips, common mistakes, best practices
+└── REFERENSI.txt      ← Link dokumentasi, video, artikel terkait
+
+
+================================================================================
+                              TIPS SUKSES 2-3 MINGGU
+================================================================================
+
+✅ KONSENSI HARIAN: Minimal 4 jam coding aktif (bukan cuma baca)
+✅ JANGAN SKIP: TypeScript - wajib dipelajari paralel dengan JS/React
+✅ PAKAI AI: Gunakan Claude/ChatGPT untuk:
+   - Penjelasan konsep yang bingung
+   - Debug error (paste error message)
+   - Code review & best practices
+   - Generate boilerplate code
+✅ COMMIT SETIAP HARI: Git commit minimal 1x/hari ke GitHub
+✅ BANGUN PORTFOLIO: Simpan SEMUA project latihan di GitHub
+✅ DEPLOY SEGERA: Deploy setiap project ke Vercel/Netlify (gratis)
+✅ DOCUMENTASI: Tulis README.md untuk setiap project
+
+⚠️  JANGAN:
+   - Belajar terlalu banyak teknologi sekaligus (fokus stack di atas)
+   - Copy-paste tanpa paham (ketik manual, pahami tiap baris)
+   - Menunggu "siap" baru deploy (deploy hari pertama!)
+   - Skip testing (tulis test minimal happy path)
+
+
+================================================================================
+                            ESTIMASI WAKTU PER MINGGU
+================================================================================
+
+MINGGU 1 (Frontend):     ~35-42 jam  (5-6 jam/hari x 7 hari)
+MINGGU 2 (Backend):      ~35-42 jam  (5-6 jam/hari x 7 hari)
+MINGGU 3 (Deploy+Proj):  ~35-42 jam  (5-6 jam/hari x 7 hari)
+──────────────────────────────────────────────
+TOTAL:                   ~105-126 jam
+
+Jika hanya 2 jam/hari (working professional): ~7-9 minggu
+Jika 8 jam/hari (full-time learning):         ~2 minggu
+
+
+================================================================================
+                              SELAMAT BELAJAR! 🚀
+================================================================================
+
+Ingat: "The best way to learn is by building."
+Mulai hari ini, setiap hari buat sesuatu - meski kecil.
+Dalam 3 minggu, kamu akan punya 3-5 project live di portfolio.
+
+File ini: Learning_Path/00_Roadmap/ROADMAP_UTAMA.txt
+Update terakhir: 2026-11-29

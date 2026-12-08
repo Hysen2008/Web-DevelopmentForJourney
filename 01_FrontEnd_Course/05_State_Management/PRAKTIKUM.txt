@@ -1,0 +1,173 @@
+================================================================================
+                    MODUL 5: STATE MANAGEMENT - PRAKTIKUM
+                    (Fitur: Todo App dengan Server State + Client State)
+================================================================================
+
+STACK: React + Vite + TS + TanStack Query + Zustand + json-server (mock API)
+
+STEP 1 - SETUP
+  npm create vite@latest todo-app -- --template react-ts
+  cd todo-app
+  npm i @tanstack/react-query @tanstack/react-query-devtools zustand axios
+  npm i -D json-server
+  // package.json scripts:
+  "server": "json-server --watch db.json --port 4000"
+
+  // db.json
+  { "todos": [ {"id":"1","title":"Belajar React","done":false} ] }
+
+STEP 2 - API LAYER (src/api/todos.ts)
+  import axios from 'axios'
+  const api = axios.create({ baseURL:'http://localhost:4000' })
+  export const todoApi = {
+    list: () => api.get('/todos').then(r=>r.data),
+    create: (t:{title:string}) => api.post('/todos', {...t,done:false}).then(r=>r.data),
+    toggle: (id:string,done:boolean) => api.patch(`/todos/${id}`,{done}).then(r=>r.data),
+    remove: (id:string) => api.delete(`/todos/${id}`),
+  }
+
+STEP 3 - QUERY KEYS (src/lib/queryKeys.ts)
+  export const qk = {
+    todos: ['todos'] as const,
+    todo: (id:string) => ['todos', id] as const,
+  }
+
+STEP 4 - ZUSTAND UI STORE (src/store/uiStore.ts)
+  import { create } from 'zustand'
+  import { persist } from 'zustand/middleware'
+  interface UI { theme:'light'|'dark'; filter:'all'|'active'|'done'; modalOpen:boolean }
+  export const useUI = create<UI & {
+    setTheme:(t:UI['theme'])=>void; setFilter:(f:UI['filter'])=>void; toggleModal:()=>void
+  }>()(persist((set)=>({
+    theme:'light', filter:'all', modalOpen:false,
+    setTheme:t=>set({theme:t}),
+    setFilter:f=>set({filter:f}),
+    toggleModal:()=>set(s=>({modalOpen:!s.modalOpen})),
+  }), {name:'ui-storage'}))
+
+STEP 5 - QUERY CLIENT (src/main.tsx)
+  import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+  import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
+  const qc = new QueryClient({ defaultOptions:{ queries:{ staleTime:30_000, retry:1 } } })
+  ReactDOM.createRoot(root).render(
+    <QueryClientProvider client={qc}>
+      <App/>
+      <ReactQueryDevtools initialIsOpen={false}/>
+    </QueryClientProvider>
+  )
+
+STEP 6 - LIST + MUTATION (src/components/TodoList.tsx)
+  import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
+  import { todoApi } from '../api/todos'
+  import { qk } from '../lib/queryKeys'
+  import { useUI } from '../store/uiStore'
+
+  export function TodoList(){
+    const qc = useQueryClient()
+    const filter = useUI(s=>s.filter)
+    const {data:todos=[],isLoading,isError} = useQuery({
+      queryKey: qk.todos, queryFn: todoApi.list,
+    })
+
+    const createM = useMutation({
+      mutationFn: todoApi.create,
+      onSuccess: () => qc.invalidateQueries({queryKey: qk.todos}),
+    })
+
+    const toggleM = useMutation({
+      mutationFn: ({id,done}:{id:string;done:boolean}) => todoApi.toggle(id,done),
+      // optimistic
+      onMutate: async ({id,done}) => {
+        await qc.cancelQueries({queryKey:qk.todos})
+        const prev = qc.getQueryData(qk.todos)
+        qc.setQueryData(qk.todos, (old:any[]) =>
+          old.map(t => t.id===id ? {...t,done} : t))
+        return {prev}
+      },
+      onError: (_e,_v,ctx) => qc.setQueryData(qk.todos, ctx?.prev),
+      onSettled: () => qc.invalidateQueries({queryKey:qk.todos}),
+    })
+
+    const delM = useMutation({
+      mutationFn: todoApi.remove,
+      onSuccess: () => qc.invalidateQueries({queryKey:qk.todos}),
+    })
+
+    const visible = todos.filter((t:any) =>
+      filter==='all' ? true : filter==='active' ? !t.done : t.done)
+
+    if (isLoading) return <p>Loading...</p>
+    if (isError) return <p>Error load todos</p>
+
+    return (
+      <div>
+        <form onSubmit={e=>{e.preventDefault(); const f=e.currentTarget; const v=(f.elements.namedItem('title') as HTMLInputElement).value;
+          if(v) createM.mutate({title:v}); f.reset()}}>
+          <input name="title" placeholder="Todo baru" required/>
+          <button disabled={createM.isPending}>{createM.isPending?'...':'Tambah'}</button>
+        </form>
+        <ul>
+          {visible.map((t:any)=>(
+            <li key={t.id}>
+              <input type="checkbox" checked={t.done}
+                onChange={e=>toggleM.mutate({id:t.id,done:e.target.checked})}/>
+              <span style={{textDecoration:t.done?'line-through':'none'}}>{t.title}</span>
+              <button onClick={()=>delM.mutate(t.id)} disabled={delM.isPending}>Hapus</button>
+            </li>
+          ))}
+        </ul>
+        <p>{todos.filter((t:any)=>!t.done).length} tersisa</p>
+      </div>
+    )
+  }
+
+STEP 7 - FILTER UI (Zustand) (src/components/FilterBar.tsx)
+  import { useUI } from '../store/uiStore'
+  const filters = ['all','active','done'] as const
+  export function FilterBar(){
+    const filter = useUI(s=>s.filter)
+    const setFilter = useUI(s=>s.setFilter)
+    return (
+      <div>
+        {filters.map(f=>(
+          <button key={f} onClick={()=>setFilter(f)}
+            style={{fontWeight: filter===f?'bold':'normal'}}>{f}</button>
+        ))}
+      </div>
+    )
+  }
+
+STEP 8 - THEME TOGGLE (Zustand persist) (src/components/ThemeToggle.tsx)
+  export function ThemeToggle(){
+    const theme = useUI(s=>s.theme)
+    const setTheme = useUI(s=>s.setTheme)
+    return <button onClick={()=>setTheme(theme==='light'?'dark':'light')}>
+      {theme==='light'?'🌙':'☀️'}
+    </button>
+  }
+  // apply di App: document.documentElement.dataset.theme = theme
+
+STEP 9 - PREFETCH ON HOVER (src/components/TodoItemLink.tsx)
+  const qc = useQueryClient()
+  <Link to={`/todo/${id}`}
+    onMouseEnter={()=>qc.prefetchQuery({queryKey:qk.todo(id),queryFn:()=>todoApi.get(id)})}>
+    Detail
+  </Link>
+
+STEP 10 - JALANKAN
+  Terminal 1: npm run server
+  Terminal 2: npm run dev
+  Buka Devtools React Query (kanan bawah) untuk lihat cache/stale.
+
+LATIHAN LANJUT (opsional):
+  - Tambah pagination dengan useInfiniteQuery
+  - Tambah auth store (Zustand) + token di axios interceptor
+  - Tambah optimistic create dengan temp id + rollback
+
+TROUBLESHOOT:
+  - CORS: json-server default allow; cek baseURL
+  - Cache tidak update: pastikan queryKey sama persis
+  - Re-render berlebih: gunakan selector granular di Zustand
+  - Stale terlalu cepat: naikkan staleTime
+================================================================================
+(End of file)

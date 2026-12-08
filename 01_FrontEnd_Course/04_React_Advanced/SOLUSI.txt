@@ -1,0 +1,142 @@
+SOLUSI - React Advanced: Custom Hooks, Context/Reducer, Performance
+===================================================================
+
+SOAL 1: useFetch Custom Hook
+-----------------------------
+// hooks/useFetch.js
+import { useState, useEffect, useRef, useCallback } from 'react';
+const cache = new Map();
+
+export function useFetch(url, options = {}) {
+  const { immediate = true, ...fetchOptions } = options;
+  const [data, setData] = useState(null);
+  const [loading, setLoading] = useState(immediate);
+  const [error, setError] = useState(null);
+  const abortRef = useRef(null);
+
+  const fetchData = useCallback(async (retry = false) => {
+    if (!url) return;
+    if (cache.has(url) && !retry) { setData(cache.get(url)); setLoading(false); return; }
+    try { setLoading(true); setError(null);
+      abortRef.current = new AbortController();
+      const res = await fetch(url, { ...fetchOptions, signal: abortRef.current.signal });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const result = await res.json(); cache.set(url, result); setData(result);
+    } catch (e) { if (e.name !== 'AbortError') setError(e.message); }
+    finally { setLoading(false); }
+  }, [url, fetchOptions]);
+
+  const refetch = useCallback(() => fetchData(true), [fetchData]);
+  useEffect(() => { if (immediate) fetchData(); return () => abortRef.current?.abort(); }, [immediate, fetchData]);
+  return { data, loading, error, refetch };
+}
+
+// components/UserProfile.jsx
+import { useFetch } from '../hooks/useFetch';
+export function UserProfile() {
+  const { data: user, loading, error, refetch } = useFetch('https://jsonplaceholder.typicode.com/users/1');
+  if (loading) return <div>Loading...</div>;
+  if (error) return <div>Error: {error} <button onClick={refetch}>Retry</button></div>;
+  if (!user) return null;
+  return (
+    <div><h2>{user.name}</h2><p>{user.email}</p><p>{user.phone}</p>
+    <button onClick={refetch}>Refresh</button></div>
+  );
+}
+
+
+SOAL 2: Cart Context + Reducer
+------------------------------
+// context/CartContext.jsx
+import { createContext, useContext, useReducer, useMemo } from 'react';
+const CartContext = createContext(null);
+const initialState = { items: [], totalItems: 0, totalPrice: 0 };
+
+function cartReducer(state, action) {
+  let items = state.items;
+  switch (action.type) {
+    case 'ADD_ITEM': {
+      const ex = items.find(i => i.id === action.payload.id);
+      items = ex ? items.map(i => i.id === action.payload.id ? { ...i, quantity: i.quantity + 1 } : i)
+                 : [...items, { ...action.payload, quantity: 1 }]; break;
+    }
+    case 'REMOVE_ITEM': items = items.filter(i => i.id !== action.payload); break;
+    case 'UPDATE_QUANTITY': {
+      const { id, qty } = action.payload;
+      items = qty <= 0 ? items.filter(i => i.id !== id) : items.map(i => i.id === id ? { ...i, quantity: qty } : i); break;
+    }
+    case 'CLEAR_CART': items = []; break;
+    default: return state;
+  }
+  return { items, totalItems: items.reduce((s,i)=>s+i.quantity,0), totalPrice: items.reduce((s,i)=>s+i.price*i.quantity,0) };
+}
+
+export function CartProvider({ children }) {
+  const [state, dispatch] = useReducer(cartReducer, initialState);
+  const actions = useMemo(() => ({
+    addItem: (item) => dispatch({ type: 'ADD_ITEM', payload: item }),
+    removeItem: (id) => dispatch({ type: 'REMOVE_ITEM', payload: id }),
+    updateQuantity: (id, qty) => dispatch({ type: 'UPDATE_QUANTITY', payload: { id, quantity: qty } }),
+    clearCart: () => dispatch({ type: 'CLEAR_CART' }),
+  }), []);
+  return <CartContext.Provider value={{ ...state, ...actions }}>{children}</CartContext.Provider>;
+}
+export function useCart() { const ctx = useContext(CartContext); if (!ctx) throw new Error('useCart outside Provider'); return ctx; }
+
+// components/ProductList.jsx
+const PRODUCTS = [{id:1,name:'Laptop',price:15e6},{id:2,name:'Mouse',price:250e3},{id:3,name:'Keyboard',price:750e3}];
+export function ProductList() { const {addItem}=useCart(); return <div>{PRODUCTS.map(p=><div key={p.id}><span>{p.name} - Rp{p.price.toLocaleString()}</span><button onClick={()=>addItem(p)}>Tambah</button></div>)}</div>; }
+
+// components/CartSidebar.jsx
+export function CartSidebar() {
+  const {items,totalItems,totalPrice,updateQuantity,removeItem,clearCart}=useCart();
+  if (!items.length) return <div>Keranjang kosong</div>;
+  return <div><h3>Keranjang ({totalItems})</h3>{items.map(i=><div key={i.id}><span>{i.name}x{i.quantity}</span><button onClick={()=>updateQuantity(i.id,i.quantity-1)}>-</button><span>Rp{(i.price*i.quantity).toLocaleString()}</span><button onClick={()=>updateQuantity(i.id,i.quantity+1)}>+</button><button onClick={()=>removeItem(i.id)}>Hapus</button></div>)}<div>Total: Rp{totalPrice.toLocaleString()}</div><button onClick={clearCart}>Kosongkan</button></div>;
+}
+
+// components/CartIcon.jsx
+export function CartIcon() { const {totalItems}=useCart(); return <div>🛒 {totalItems>0 && <span className="badge">{totalItems}</span>}</div>; }
+
+// App.jsx
+import { CartProvider } from './context/CartContext';
+import { ProductList } from './components/ProductList';
+import { CartSidebar } from './components/CartSidebar';
+import { CartIcon } from './components/CartIcon';
+export default function App() { return <CartProvider><header><CartIcon/></header><main><ProductList/><CartSidebar/></main></CartProvider>; }
+
+
+SOAL 3: OptimizedHeavyList
+---------------------------
+// components/ListItem.jsx
+import { memo } from 'react';
+export const ListItem = memo(({item,onClick})=><li onClick={()=>onClick(item.id)}>{item.name} - {item.description}</li>);
+
+// components/OptimizedHeavyList.jsx
+import { useState, useCallback, useMemo } from 'react';
+import { ListItem } from './ListItem';
+import { Profiler } from 'react';
+
+export function OptimizedHeavyList({ items, onItemClick, filter }) {
+  const [scrollTop, setScrollTop] = useState(0);
+  const ITEM_H = 50, VISIBLE = 12, BUF = 3;
+  const filtered = useMemo(() => items.filter(i => i.name.toLowerCase().includes(filter.toLowerCase())), [items, filter]);
+  const handleClick = useCallback(id => onItemClick?.(id), [onItemClick]);
+  const start = useMemo(() => Math.max(0, Math.floor(scrollTop/ITEM_H)-BUF), [scrollTop]);
+  const end = useMemo(() => Math.min(filtered.length, start+VISIBLE+BUF*2), [start, filtered.length]);
+  const visible = useMemo(() => filtered.slice(start,end), [filtered,start,end]);
+  const offsetY = start * ITEM_H;
+  const onScroll = useCallback(e => setScrollTop(e.target.scrollTop), []);
+
+  return <Profiler id="List" onRender={(id,ph,d)=>console.log(`${id} ${ph}: ${d.toFixed(2)}ms`)}>
+    <div onScroll={onScroll} style={{height:'600px',overflow:'auto'}}>
+      <div style={{height:`${filtered.length*ITEM_H}px`,position:'relative'}}>
+        <div style={{transform:`translateY(${offsetY}px)`}}>{visible.map(i=><ListItem key={i.id} item={i} onClick={handleClick}/>)}</div>
+      </div>
+    </div>
+  </Profiler>;
+}
+
+// App.jsx
+import { useState } from 'react'; import { OptimizedHeavyList } from './components/OptimizedHeavyList';
+const MOCK = Array.from({length:10000},(_,i)=>({id:i,name:`Item ${i}`,description:`Desc ${i}`.repeat(3)}));
+export default function App() { const [f,setF]=useState(''); const [c,setC]=useState(0); return <><input placeholder="Filter..." value={f} onChange={e=>setF(e.target.value)}/><p>Clicks: {c}</p><OptimizedHeavyList items={MOCK} onItemClick={()=>setC(x=>x+1)} filter={f}/></>; }

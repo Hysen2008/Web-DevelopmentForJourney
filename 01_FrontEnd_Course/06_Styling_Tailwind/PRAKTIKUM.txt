@@ -1,0 +1,182 @@
+====================================================================
+PRAKTIKUM: TAILWIND + RESPONSIVE + DARK MODE + SHADCN/UI + LUCIDE
+====================================================================
+Tujuan: membangun halaman "Dashboard Produk" dengan navbar, grid produk responsif, dark mode toggle, modal detail, icon.
+
+--------------------------------------------------------------------
+0. SETUP PROYEK
+--------------------------------------------------------------------
+  npm create vite@latest tailwind-dash -- --template react
+  cd tailwind-dash
+  npm install
+  npm install -D tailwindcss postcss autoprefixer
+  npx tailwindcss init -p
+  npm install lucide-react clsx tailwind-merge
+  npx shadcn@latest init   # pilih Default, slate, css variables yes
+  npx shadcn@latest add button card input dialog badge
+
+Konfigurasi tailwind.config.js:
+  export default {
+    darkMode: "class",
+    content: ["./index.html", "./src/**/*.{js,jsx,ts,tsx}"],
+    theme: { extend: {} },
+    plugins: [],
+  }
+
+src/index.css:
+  @tailwind base;
+  @tailwind components;
+  @tailwind utilities;
+
+src/lib/utils.js (cn helper):
+  import { clsx } from "clsx";
+  import { twMerge } from "tailwind-merge";
+  export function cn(...inputs) { return twMerge(clsx(inputs)); }
+
+--------------------------------------------------------------------
+1. NAVBAR + DARK MODE TOGGLE
+--------------------------------------------------------------------
+src/components/Navbar.jsx:
+  import { Moon, Sun, ShoppingCart } from "lucide-react";
+  import { Button } from "@/components/ui/button";
+
+  export default function Navbar({ dark, setDark }) {
+    return (
+      <header className="sticky top-0 z-10 border-b bg-white/80 backdrop-blur dark:bg-gray-900/80 dark:border-gray-700">
+        <div className="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
+          <h1 className="text-xl font-bold">TokoKu</h1>
+          <div className="flex items-center gap-3">
+            <Button variant="ghost" size="icon"><ShoppingCart className="w-5 h-5"/></Button>
+            <Button variant="ghost" size="icon" onClick={() => setDark(!dark)}>
+              {dark ? <Sun className="w-5 h-5"/> : <Moon className="w-5 h-5"/>}
+            </Button>
+          </div>
+        </div>
+      </header>
+    );
+  }
+
+--------------------------------------------------------------------
+2. GRID PRODUK RESPONSIF
+--------------------------------------------------------------------
+src/components/ProductCard.jsx:
+  import { Card, CardContent } from "@/components/ui/card";
+  import { Badge } from "@/components/ui/badge";
+  import { Star } from "lucide-react";
+
+  export default function ProductCard({ p, onDetail }) {
+    return (
+      <Card className="overflow-hidden hover:shadow-lg transition">
+        <img src={p.img} alt={p.name} className="w-full h-48 object-cover"/>
+        <CardContent className="p-4 space-y-2">
+          <div className="flex items-center justify-between">
+            <h3 className="font-semibold truncate">{p.name}</h3>
+            <Badge>{p.category}</Badge>
+          </div>
+          <div className="flex items-center gap-1 text-sm text-yellow-500">
+            <Star className="w-4 h-4 fill-current"/> {p.rating}
+          </div>
+          <p className="text-lg font-bold text-blue-600 dark:text-blue-400">
+            Rp{p.price.toLocaleString("id-ID")}
+          </p>
+          <button onClick={() => onDetail(p)}
+            className="w-full bg-blue-600 hover:bg-blue-700 text-white py-2 rounded-md transition">
+            Detail
+          </button>
+        </CardContent>
+      </Card>
+    );
+  }
+
+src/components/ProductGrid.jsx:
+  import ProductCard from "./ProductCard";
+  export default function ProductGrid({ products, onDetail }) {
+    return (
+      <div className="max-w-7xl mx-auto px-4 py-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        {products.map(p => <ProductCard key={p.id} p={p} onDetail={onDetail}/>)}
+      </div>
+    );
+  }
+
+--------------------------------------------------------------------
+3. MODAL DETAIL (Shadcn Dialog)
+--------------------------------------------------------------------
+src/components/ProductDetail.jsx:
+  import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
+  import { Button } from "@/components/ui/button";
+  import { ShoppingCart } from "lucide-react";
+
+  export default function ProductDetail({ product, open, onOpenChange }) {
+    if (!product) return null;
+    return (
+      <Dialog open={open} onOpenChange={onOpenChange}>
+        <DialogContent className="max-w-md">
+          <DialogHeader>
+            <DialogTitle>{product.name}</DialogTitle>
+            <DialogDescription>{product.category}</DialogDescription>
+          </DialogHeader>
+          <img src={product.img} alt={product.name} className="w-full h-56 object-cover rounded-md"/>
+          <p className="text-gray-600 dark:text-gray-300">{product.desc}</p>
+          <div className="flex items-center justify-between">
+            <span className="text-xl font-bold">Rp{product.price.toLocaleString("id-ID")}</span>
+            <Button><ShoppingCart className="w-4 h-4 mr-2"/>Beli</Button>
+          </div>
+        </DialogContent>
+      </Dialog>
+    );
+  }
+
+--------------------------------------------------------------------
+4. APP UTAMA + DATA + STATE
+--------------------------------------------------------------------
+src/App.jsx:
+  import { useState, useEffect } from "react";
+  import Navbar from "./components/Navbar";
+  import ProductGrid from "./components/ProductGrid";
+  import ProductDetail from "./components/ProductDetail";
+
+  const PRODUCTS = [
+    { id:1, name:"Laptop Pro 14", category:"Elektronik", price:15000000, rating:4.8, img:"https://picsum.photos/seed/laptop/400/300", desc:"Laptop kencang untuk kerja & gaming." },
+    { id:2, name:"Headphone ANC", category:"Audio", price:2500000, rating:4.6, img:"https://picsum.photos/seed/headphone/400/300", desc:"Noise cancelling aktif." },
+    { id:3, name:"Keyboard Mekanik", category:"Aksesoris", price:1200000, rating:4.7, img:"https://picsum.photos/seed/keyboard/400/300", desc:"Switch tactile, RGB." },
+    { id:4, name:"Mouse Wireless", category:"Aksesoris", price:450000, rating:4.5, img:"https://picsum.photos/seed/mouse/400/300", desc:"Ergonomis, baterai tahan lama." },
+  ];
+
+  export default function App() {
+    const [dark, setDark] = useState(false);
+    const [selected, setSelected] = useState(null);
+    const [open, setOpen] = useState(false);
+
+    useEffect(() => {
+      document.documentElement.classList.toggle("dark", dark);
+    }, [dark]);
+
+    const handleDetail = (p) => { setSelected(p); setOpen(true); };
+
+    return (
+      <div className="min-h-screen bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 transition-colors">
+        <Navbar dark={dark} setDark={setDark}/>
+        <ProductGrid products={PRODUCTS} onDetail={handleDetail}/>
+        <ProductDetail product={selected} open={open} onOpenChange={setOpen}/>
+      </div>
+    );
+  }
+
+--------------------------------------------------------------------
+5. JALANKAN & VERIFIKASI
+--------------------------------------------------------------------
+  npm run dev
+Cek:
+  - Grid 1 kolom di mobile, 2/3/4 di layar besar.
+  - Dark mode toggle mengubah tema seluruh halaman.
+  - Klik "Detail" membuka modal Shadcn.
+  - Icon Lucide tampil (cart, moon/sun, star).
+
+--------------------------------------------------------------------
+6. LATIHAN LANJUTAN
+--------------------------------------------------------------------
+1. Tambah search bar (Input shadcn) filter produk by nama.
+2. Tambah filter kategori (Badge clickable).
+3. Persist dark mode ke localStorage.
+4. Tambah toast (shadcn toast) saat klik "Beli".
+====================================================================

@@ -1,0 +1,191 @@
+SOLUSI LATIHAN JAVASCRIPT MODERN
+=================================
+
+SOAL 1: TODO LIST MODULE (ES6+)
+-------------------------------
+// todoStore.js
+const STORAGE_KEY = 'todo_list_v1';
+
+export default class TodoStore {
+  #todos = [];
+
+  constructor() { this.load(); }
+
+  get all() { return [...this.#todos]; }
+  get active() { return this.#todos.filter(t => !t.completed); }
+  get completed() { return this.#todos.filter(t => t.completed); }
+
+  static generateId() {
+    return Date.now().toString(36) + Math.random().toString(36).substr(2);
+  }
+
+  #save() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(this.#todos));
+  }
+
+  load() {
+    try {
+      const data = localStorage.getItem(STORAGE_KEY);
+      this.#todos = data ? JSON.parse(data) : [];
+    } catch { this.#todos = []; }
+    return this;
+  }
+
+  add(text) {
+    const todo = { id: TodoStore.generateId(), text: text.trim(), completed: false, createdAt: Date.now() };
+    this.#todos = [...this.#todos, todo];
+    this.#save();
+    return todo;
+  }
+
+  remove(id) {
+    this.#todos = this.#todos.filter(t => t.id !== id);
+    this.#save();
+  }
+
+  toggleComplete(id) {
+    const idx = this.#todos.findIndex(t => t.id === id);
+    if (idx !== -1) {
+      this.#todos = [...this.#todos.slice(0, idx), { ...this.#todos[idx], completed: !this.#todos[idx].completed }, ...this.#todos.slice(idx + 1)];
+      this.#save();
+    }
+  }
+
+  filterByStatus(status) {
+    if (status === 'active') return this.active;
+    if (status === 'completed') return this.completed;
+    return this.all;
+  }
+}
+
+
+// SOAL 2: DYNAMIC TABLE EDITOR (DOM & EVENT DELEGATION)
+--------------------------------------------------------
+<!-- index.html (ringkas) -->
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><title>Table Editor</title>
+<style>table{border-collapse:collapse;width:100%}th,td{border:1px solid #ddd;padding:.5rem}th{cursor:pointer}.sort-asc::after{content:' ▲'}.sort-desc::after{content:' ▼'}.modal{display:none;position:fixed;inset:0;background:#0008;justify-content:center;align-items:center}.modal.open{display:flex}.modal-content{background:#fff;padding:1.5rem;border-radius:8px;max-width:400px;width:100%}.form-group{margin-bottom:1rem}label{display:block;margin-bottom:.25rem}input,select{width:100%;padding:.5rem;border:1px solid #ccc;border-radius:4px}.btn{padding:.5rem 1rem;border:none;border-radius:4px;cursor:pointer;margin-right:.5rem}.btn-primary{background:#007bff;color:#fff}.btn-danger{background:#dc3545;color:#fff}.btn-secondary{background:#6c757d;color:#fff}.search-box{margin-bottom:1rem;padding:.5rem;width:300px}.error{color:#dc3545;font-size:.875rem;margin-top:.25rem;display:none}.error.show{display:block}</style></head>
+<body><h1>User Manager</h1><input id="searchInput" class="search-box" placeholder="Cari..."><button id="btnAdd" class="btn btn-primary">Tambah</button><table><thead><tr><th data-col="id">ID</th><th data-col="name">Nama</th><th data-col="email">Email</th><th data-col="role">Role</th><th>Aksi</th></tr></thead><tbody id="tableBody"></tbody></table><div id="modal" class="modal"><div class="modal-content"><h3 id="modalTitle">Tambah User</h3><form id="userForm"><input type="hidden" id="userId"><div class="form-group"><label>Nama*</label><input type="text" id="name" required><div class="error" id="nameError">Wajib diisi</div></div><div class="form-group"><label>Email*</label><input type="email" id="email" required><div class="error" id="emailError">Format invalid</div></div><div class="form-group"><label>Role*</label><select id="role" required><option value="">Pilih</option><option value="admin">Admin</option><option value="user">User</option><option value="editor">Editor</option></select><div class="error" id="roleError">Wajib dipilih</div></div><button type="submit" class="btn btn-primary">Simpan</button><button type="button" id="btnCancel" class="btn btn-secondary">Batal</button></form></div></div><script type="module" src="tableEditor.js"></script></body></html>
+
+// tableEditor.js
+const DEBOUNCE_MS = 300;
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+class TableEditor {
+  #users = [];
+  #sortCol = null;
+  #sortDir = 'asc';
+  #editId = null;
+  #debounceTimer = null;
+
+  constructor() {
+    this.$ = {
+      body: document.getElementById('tableBody'),
+      search: document.getElementById('searchInput'),
+      btnAdd: document.getElementById('btnAdd'),
+      modal: document.getElementById('modal'),
+      form: document.getElementById('userForm'),
+      title: document.getElementById('modalTitle'),
+      cancel: document.getElementById('btnCancel'),
+      fields: { id: document.getElementById('userId'), name: document.getElementById('name'), email: document.getElementById('email'), role: document.getElementById('role') },
+      errors: { name: document.getElementById('nameError'), email: document.getElementById('emailError'), role: document.getElementById('roleError') }
+    };
+    this.#bindEvents();
+    this.#render();
+  }
+
+  #bindEvents() {
+    this.$.btnAdd.addEventListener('click', () => this.#openModal());
+    this.$.cancel.addEventListener('click', () => this.#closeModal());
+    this.$.form.addEventListener('submit', e => { e.preventDefault(); this.#handleSubmit(); });
+    this.$.modal.addEventListener('click', e => { if (e.target === this.$.modal) this.#closeModal(); });
+    this.$.search.addEventListener('input', () => this.#debouncedSearch());
+    document.querySelectorAll('th[data-col]').forEach(th => th.addEventListener('click', () => this.#handleSort(th.dataset.col)));
+    this.$.body.addEventListener('click', e => this.#handleAction(e));
+  }
+
+  #debouncedSearch() { clearTimeout(this.#debounceTimer); this.#debounceTimer = setTimeout(() => this.#render(), DEBOUNCE_MS); }
+
+  #handleSort(col) { this.#sortDir = this.#sortCol === col && this.#sortDir === 'asc' ? 'desc' : 'asc'; this.#sortCol = col; document.querySelectorAll('th[data-col]').forEach(th => { th.classList.toggle('sort-asc', th.dataset.col === col && this.#sortDir === 'asc'); th.classList.toggle('sort-desc', th.dataset.col === col && this.#sortDir === 'desc'); }); this.#render(); }
+
+  #handleAction(e) { const btn = e.target.closest('button[data-action]'); if (!btn) return; const id = btn.closest('tr').dataset.id; if (btn.dataset.action === 'edit') this.#openModal(id); if (btn.dataset.action === 'delete') this.#deleteUser(id); }
+
+  #getFilteredSorted() { const term = this.$.search.value.toLowerCase().trim(); let result = this.#users.filter(u => u.name.toLowerCase().includes(term) || u.email.toLowerCase().includes(term) || u.role.toLowerCase().includes(term)); if (this.#sortCol) result.sort((a,b) => { const cmp = a[this.#sortCol] > b[this.#sortCol] ? 1 : -1; return this.#sortDir === 'asc' ? cmp : -cmp; }); return result; }
+
+  #render() { this.$.body.innerHTML = this.#getFilteredSorted().map(u => `<tr data-id="${u.id}"><td>${u.id}</td><td>${this.#esc(u.name)}</td><td>${this.#esc(u.email)}</td><td>${this.#esc(u.role)}</td><td><button class="btn btn-primary" data-action="edit">Edit</button><button class="btn btn-danger" data-action="delete">Hapus</button></td></tr>`).join(''); }
+
+  #esc(s) { return String(s).replace(/[&<>"']/g, m => ({'&':'&','<':'<','>':'>','"':'"',"'":'''}[m])); }
+
+  #validate() { let v = true; const {name,email,role} = this.$.fields; const {name:nE,email:eE,role:rE} = this.$.errors; Object.values(this.$.errors).forEach(el => el.classList.remove('show')); if (!name.value.trim()) { nE.classList.add('show'); v = false; } if (!EMAIL_REGEX.test(email.value.trim())) { eE.classList.add('show'); v = false; } if (!role.value) { rE.classList.add('show'); v = false; } if (v && this.#users.some(u => u.email.toLowerCase() === email.value.trim().toLowerCase() && u.id !== this.$.fields.id.value)) { eE.textContent = 'Email sudah terdaftar'; eE.classList.add('show'); v = false; } return v; }
+
+  #handleSubmit() { if (!this.#validate()) return; const {id,name,email,role} = this.$.fields; const data = {name:name.value.trim(),email:email.value.trim(),role:role.value}; if (this.#editId) { const i = this.#users.findIndex(u => u.id === this.#editId); if (i !== -1) this.#users[i] = {...this.#users[i],...data}; } else { data.id = Date.now().toString(36); this.#users.push(data); } this.#closeModal(); this.#render(); }
+
+  #openModal(id=null) { this.#editId = id; this.$.title.textContent = id ? 'Edit User' : 'Tambah User'; if (id) { const u = this.#users.find(x => x.id === id); Object.assign(this.$.fields, {id:{value:u.id},name:{value:u.name},email:{value:u.email},role:{value:u.role}}); } else this.$.form.reset(); Object.values(this.$.errors).forEach(el => el.classList.remove('show')); this.$.modal.classList.add('open'); }
+
+  #closeModal() { this.$.modal.classList.remove('open'); this.#editId = null; }
+
+  #deleteUser(id) { if (confirm('Yakin hapus?')) { this.#users = this.#users.filter(u => u.id !== id); this.#render(); } }
+}
+
+document.addEventListener('DOMContentLoaded', () => new TableEditor());
+
+
+// SOAL 3: API SERVICE (FETCH, TIMEOUT, RETRY, ERROR HANDLING)
+--------------------------------------------------------------
+/**
+ * @typedef {Object} User - {id,name,username,email,address,phone,website,company}
+ * @typedef {Object} Post - {id,userId,title,body}
+ */
+
+const BASE_URL = 'https://jsonplaceholder.typicode.com';
+const TIMEOUT = 10000;
+const RETRIES = 3;
+const DELAYS = [1000, 2000, 4000];
+const DEV = typeof process !== 'undefined' && process.env.NODE_ENV === 'development';
+
+export class ApiError extends Error {
+  constructor(message, status, data = null) { super(message); this.name = 'ApiError'; this.status = status; this.data = data; }
+}
+
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const log = (...a) => DEV && console.log('[ApiService]', ...a);
+
+export class ApiService {
+  #baseUrl; #timeout;
+  constructor(baseUrl = BASE_URL, timeout = TIMEOUT) { this.#baseUrl = baseUrl; this.#timeout = timeout; }
+
+  #url(endpoint, params = {}) { const u = new URL(`${this.#baseUrl}${endpoint}`); Object.entries(params).forEach(([k,v]) => v!==undefined&&v!==null&&u.searchParams.append(k,v)); return u.toString(); }
+
+  async #fetch(url, opts = {}) {
+    const ctl = new AbortController();
+    const tid = setTimeout(() => ctl.abort(), this.#timeout);
+    try { return await fetch(url, {...opts, signal: ctl.signal}); }
+    catch (e) { clearTimeout(tid); if (e.name==='AbortError') throw new ApiError('Timeout',408); throw new ApiError('Network error',0,e); }
+    finally { clearTimeout(tid); }
+  }
+
+  async #req(method, endpoint, data=null, params={}, attempt=0) {
+    const url = this.#url(endpoint, params);
+    const opts = { method, headers: {'Content-Type':'application/json'}, ...(data?{body:JSON.stringify(data)}:{}) };
+    log(`${method} ${url}`, data||'');
+    try {
+      const res = await this.#fetch(url, opts);
+      const body = await res.json().catch(()=>null);
+      log(`${method} ${url} →`, res.status, body);
+      if (!res.ok) throw new ApiError(body?.message||`HTTP ${res.status}`, res.status, body);
+      return body;
+    } catch (e) {
+      if (e instanceof ApiError) throw e;
+      if (attempt < RETRIES) { const d = DELAYS[attempt]||DELAYS[DELAYS.length-1]; log(`Retry ${attempt+1}/${RETRIES} after ${d}ms`); await sleep(d); return this.#req(method,endpoint,data,params,attempt+1); }
+      throw new ApiError('Max retries exceeded',0,e);
+    }
+  }
+
+  getUsers() { return this.#req('GET','/users'); }
+  getUserPosts(userId) { return this.#req('GET','/posts',null,{userId}); }
+  createPost(data) { return this.#req('POST','/posts',data); }
+  updatePost(id,data) { return this.#req('PUT',`/posts/${id}`,data); }
+  deletePost(id) { return this.#req('DELETE',`/posts/${id}`); }
+}
+
+// Usage: import {ApiService,ApiError} from './apiService.js'; const api=new ApiService(); try{const users=await api.getUsers();}catch(e){if(e instanceof ApiError)console.error(e.status,e.message,e.data);else console.error(e);}

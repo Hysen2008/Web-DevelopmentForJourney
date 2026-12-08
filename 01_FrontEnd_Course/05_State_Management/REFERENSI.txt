@@ -1,0 +1,42 @@
+================================================================================
+                    MODUL 5: STATE MANAGEMENT - REFERENSI
+================================================================================
+
+TANSTACK QUERY:
+  - Docs utama: https://tanstack.com/query/latest
+  - React Query Quick Start: https://tanstack.com/query/latest/docs/framework/react/quick-start
+  - useQuery: https://tanstack.com/query/latest/docs/framework/react/reference/useQuery
+  - useMutation: https://tanstack.com/query/latest/docs/framework/react/reference/useMutation
+  - Query Keys: https://tanstack.com/query/latest/docs/framework/react/guides/query-keys
+  - Invalidation: https://tanstack.com/query/latest/docs/framework/react/guides/query-invalidation
+  - Optimistic Updates: https://tanstack.com/query/latest/docs/framework/react/guides/optimistic-updates
+  - Pagination: https://tanstack.com/query/latest/docs/framework/react/guides/paginated-queries
+  - Infinite Queries: https://tanstack.com/query/latest/docs/framework/react/guides/infinite-queries
+  - Prefetching: https://tanstack.com/query/latest/docs/framework/react/guides/prefetching
+  - Devtools: https://tanstack.com/query/latest/docs/framework/react/devtools
+
+ZUSTAND:
+  - Docs utama: https://zustand.docs.pmnd.rs/
+  - Getting Started: https://zustand.docs.pmnd.rs/getting-started/introduction
+  - create store: https://zustand.docs.pmnd.rs/apis/create
+  - Selectors: https://zustand.docs.pmnd.rs/guides/selectors
+  - Persist middleware: https://zustand.docs.pmnd.rs/integrations/persisting-store-data
+  - Devtools: https://zustand.docs.pmnd.rs/middlewares/devtools
+  - Immer middleware: https://zustand.docs.pmnd.rs/middlewares/immer
+  - Slices pattern: https://zustand.docs.pmnd.rs/guides/slices-pattern
+  - TypeScript: https://zustand.docs.pmnd.rs/guides/typescript
+  - Subscribe: https://zustand.docs.pmnd.rs/apis/subscribe
+
+MOCK API:
+  - json-server: https://github.com/typicode/json-server
+
+ARTIKEL/BLOG:
+  - TkDodo - Practical React Query: https://tkdodo.eu/blog/practical-react-query
+  - TkDodo - Effective Zustand: https://tkdodo.eu/blog/working-with-zustand
+
+CATATAN:
+  - Versi yang dipakai: @tanstack/react-query v5, zustand v4/v5
+  - v5: isLoading -> isPending untuk mutation; useQuery isLoading tetap ada
+  - React Query v5 tidak butuh onSuccess di useQuery (deprecated)
+================================================================================
+(End of file)

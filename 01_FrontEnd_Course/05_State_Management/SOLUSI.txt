@@ -1,0 +1,152 @@
+================================================================================
+                    MODUL 5: STATE MANAGEMENT - SOLUSI
+================================================================================
+
+--- SOLUSI 1: products.ts + Products.tsx ---
+// src/api/products.ts
+import axios from 'axios'
+const api = axios.create({ baseURL:'http://localhost:4000' })
+export const productApi = {
+  list: (p:{category?:string;page:number;limit:number}) =>
+    api.get('/products',{params:p}).then(r=>r.data),
+  get: (id:string) => api.get(`/products/${id}`).then(r=>r.data),
+}
+export const qk = {
+  products: (f:{category?:string;page:number;limit:number}) => ['products', f] as const,
+  product: (id:string) => ['products','detail',id] as const,
+}
+
+// src/pages/Products.tsx
+import { useQuery, useQueryClient } from '@tanstack/react-query'
+import { useState } from 'react'
+import { productApi, qk } from '../api/products'
+export function Products(){
+  const qc = useQueryClient()
+  const [category,setCategory] = useState<string|undefined>()
+  const [page,setPage] = useState(1)
+  const limit = 10
+  const params = { category, page, limit }
+  const { data, isLoading, isError, refetch } = useQuery({
+    queryKey: qk.products(params),
+    queryFn: () => productApi.list(params),
+    staleTime: 30_000, gcTime: 5*60_000,
+  })
+  const prefetchNext = () => qc.prefetchQuery({
+    queryKey: qk.products({...params, page: page+1}),
+    queryFn: () => productApi.list({...params, page: page+1}),
+  })
+  if (isLoading) return <p>Loading...</p>
+  if (isError) return <button onClick={()=>refetch()}>Retry</button>
+  return (
+    <div>
+      <select onChange={e=>{setCategory(e.target.value||undefined);setPage(1)}}>
+        <option value="">All</option><option value="shoes">Shoes</option>
+      </select>
+      <ul>{data?.map((p:any)=><li key={p.id}>{p.name} - ${p.price}</li>)}</ul>
+      <button disabled={page<=1} onClick={()=>setPage(p=>p-1)}>Prev</button>
+      <button onMouseEnter={prefetchNext} onClick={()=>setPage(p=>p+1)}>Next</button>
+    </div>
+  )
+}
+
+--- SOLUSI 2: cartStore.ts + CartDrawer.tsx ---
+// src/store/cartStore.ts
+import { create } from 'zustand'
+import { persist } from 'zustand/middleware'
+interface Item { id:string; title:string; price:number; qty:number }
+interface Cart {
+  items: Item[]
+  addItem: (i:Omit<Item,'qty'>) => void
+  removeItem: (id:string) => void
+  updateQty: (id:string, qty:number) => void
+  clear: () => void
+  total: () => number
+}
+export const useCart = create<Cart>()(persist((set,get)=>({
+  items: [],
+  addItem: (i) => set(s=>{
+    const ex = s.items.find(x=>x.id===i.id)
+    return ex
+      ? { items: s.items.map(x=>x.id===i.id?{...x,qty:x.qty+1}:x) }
+      : { items: [...s.items, {...i,qty:1}] }
+  }),
+  removeItem: (id) => set(s=>({items:s.items.filter(x=>x.id!==id)})),
+  updateQty: (id,qty) => set(s=>({items:s.items.map(x=>x.id===id?{...x,qty}:x)})),
+  clear: () => set({items:[]}),
+  total: () => get().items.reduce((a,x)=>a+x.price*x.qty,0),
+}), { name:'cart-storage', partialize: s=>({items:s.items}) }))
+
+// src/components/CartDrawer.tsx
+import { useCart } from '../store/cartStore'
+import { useMutation, useQueryClient } from '@tanstack/react-query'
+import axios from 'axios'
+export function CartDrawer(){
+  const items = useCart(s=>s.items)
+  const removeItem = useCart(s=>s.removeItem)
+  const clear = useCart(s=>s.clear)
+  const total = useCart(s=>s.total())
+  const qc = useQueryClient()
+  const checkout = useMutation({
+    mutationFn: (payload:any) => axios.post('http://localhost:4000/orders',payload).then(r=>r.data),
+    onSuccess: () => { clear(); qc.invalidateQueries({queryKey:['orders']}) },
+  })
+  return (
+    <div>
+      {items.map(i=>(
+        <div key={i.id}>{i.title} x{i.qty}
+          <button onClick={()=>removeItem(i.id)}>x</button></div>
+      ))}
+      <p>Total: ${total()}</p>
+      <button onClick={()=>checkout.mutate({items,total:total()})} disabled={checkout.isPending}>
+        {checkout.isPending?'...':'Checkout'}</button>
+    </div>
+  )
+}
+// Navbar badge:
+const count = useCart(s=>s.items.reduce((a,x)=>a+x.qty,0))
+
+--- SOLUSI 3: authStore + client + optimistic ---
+// src/store/authStore.ts
+import { create } from 'zustand'
+import { persist } from 'zustand/middleware'
+interface Auth { user:any; token:string|null; login:(u:any,t:string)=>void; logout:()=>void }
+export const useAuth = create<Auth>()(persist((set)=>({
+  user:null, token:null,
+  login:(user,token)=>set({user,token}),
+  logout:()=>set({user:null,token:null}),
+}), { name:'auth-storage', partialize: s=>({token:s.token}) }))
+
+// src/api/client.ts
+import axios from 'axios'
+import { useAuth } from '../store/authStore'
+export const api = axios.create({ baseURL:'http://localhost:4000' })
+api.interceptors.request.use(cfg=>{
+  const t = useAuth.getState().token
+  if(t) cfg.headers.Authorization = `Bearer ${t}`
+  return cfg
+})
+
+// TodoList optimistic (cuplikan)
+const toggleM = useMutation({
+  mutationFn: ({id,done}:{id:string;done:boolean}) => todoApi.toggle(id,done),
+  onMutate: async ({id,done}) => {
+    await qc.cancelQueries({queryKey:qk.todos})
+    const prev = qc.getQueryData(qk.todos)
+    qc.setQueryData(qk.todos, (old:any[])=>old.map(t=>t.id===id?{...t,done}:t))
+    return {prev}
+  },
+  onError: (_e,_v,ctx:any) => {
+    qc.setQueryData(qk.todos, ctx?.prev)
+    toast.error('Gagal update todo')
+  },
+  onSettled: () => qc.invalidateQueries({queryKey:qk.todos}),
+})
+
+// Protected route
+function Protected({children}:{children:React.ReactNode}){
+  const token = useAuth(s=>s.token)
+  if(!token) return <Navigate to="/login" replace/>
+  return <>{children}</>
+}
+================================================================================
+(End of file)

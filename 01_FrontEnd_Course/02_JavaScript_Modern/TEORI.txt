@@ -1,0 +1,201 @@
+JAVASCRIPT MODERN (ES6+) - TEORI INTI
+======================================
+
+1. VARIABEL & SCOPE (ES6+)
+--------------------------
+- let/block-scoped, bisa di-reassign
+- const/block-scoped, tidak bisa reassign (objek/array masih mutabel)
+- var/function-scoped, hoisting → hindari
+
+2. ARROW FUNCTIONS
+------------------
+const fn = (a, b) => a + b;           // implicit return
+const fn2 = (a, b) => { return a+b; } // block body
+this -> lexical (tidak punya this sendiri)
+
+3. TEMPLATE LITERALS
+--------------------
+`Halo ${nama}, umur ${umur}`          // interpolation
+`Baris 1
+Baris 2`                               // multi-line
+
+4. DESTRUCTURING
+----------------
+const [a, b] = [1, 2];
+const {nama, umur} = {nama: 'A', umur: 20};
+const {n: namaBaru} = {n: 'B'};       // rename
+const [x, , z] = [1, 2, 3];           // skip
+const {a=10, b=20} = {};              // default
+
+5. SPREAD & REST
+----------------
+const arr2 = [...arr1, 4, 5];
+const obj2 = {...obj1, c: 3};
+const [first, ...rest] = [1,2,3,4];
+const sum = (...nums) => nums.reduce((a,b)=>a+b,0);
+
+6. CLASSES
+----------
+class User {
+  constructor(nama) { this.nama = nama; }
+  greet() { return `Halo ${this.nama}`; }
+  static info() { return 'User class'; }
+}
+class Admin extends User {
+  constructor(nama, level) {
+    super(nama);
+    this.level = level;
+  }
+}
+
+7. MODULES (ESM)
+----------------
+// export
+export const PI = 3.14;
+export function double(x) { return x*2; }
+export default class App {}
+
+// import
+import App, { PI, double as dbl } from './modul.js';
+import * as Mod from './modul.js';
+
+8. PROMISES
+-----------
+const p = new Promise((resolve, reject) => {
+  setTimeout(() => resolve('OK'), 1000);
+});
+p.then(v => console.log(v))
+ .catch(e => console.error(e))
+ .finally(() => console.log('Done'));
+
+Promise.all([p1, p2]).then(([r1, r2]) => ...);
+Promise.race([p1, p2]).then(r => ...);
+Promise.allSettled([p1, p2]).then(results => ...);
+
+9. ASYNC/AWAIT
+--------------
+async function fetchData() {
+  try {
+    const res = await fetch(url);
+    const data = await res.json();
+    return data;
+  } catch (e) {
+    console.error(e);
+    throw e;
+  }
+}
+
+// Parallel
+const [users, posts] = await Promise.all([
+  fetch('/users').then(r=>r.json()),
+  fetch('/posts').then(r=>r.json())
+]);
+
+10. FETCH API
+-------------
+fetch(url, {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({nama: 'A'})
+})
+.then(r => r.ok ? r.json() : Promise.reject(r.statusText))
+.then(data => ...)
+.catch(err => ...);
+
+// GET default, credentials: 'include' untuk cookie
+
+11. DOM MANIPULATION
+--------------------
+// Seleksi
+document.querySelector('.cls');        // 1 elemen
+document.querySelectorAll('.cls');     // NodeList
+document.getElementById('id');
+element.closest('.parent');
+
+// Modifikasi
+el.textContent = 'Teeks';              // aman (XSS-safe)
+el.innerHTML = '<b>HTML</b>';          // bahaya XSS
+el.setAttribute('data-id', '1');
+el.classList.add('active');
+el.classList.toggle('hide');
+el.style.color = 'red';
+
+// Buat & Sisipkan
+const div = document.createElement('div');
+div.textContent = 'Baru';
+parent.append(div);                    // akhir
+parent.prepend(div);                   // awal
+parent.before(div);                    // sebelum parent
+parent.after(div);                     // sesudah parent
+el.remove();
+
+// Traversal
+el.parentElement;
+el.children;         // HTMLCollection (live)
+el.childNodes;       // NodeList (static)
+el.nextElementSibling;
+el.previousElementSibling;
+
+12. EVENTS
+----------
+// Event Listener
+btn.addEventListener('click', handler);
+btn.removeEventListener('click', handler);
+
+// Event Object
+function handler(e) {
+  e.preventDefault();      // stop default (form submit, link)
+  e.stopPropagation();     // stop bubbling
+  e.target;                // elemen yg trigger
+  e.currentTarget;         // elemen yg listener attach
+  e.key;                   // keyboard
+  e.clientX, e.clientY;    // mouse pos
+}
+
+// Delegation (efisien untuk banyak child)
+ul.addEventListener('click', e => {
+  if (e.target.matches('li')) { ... }
+});
+
+// Common events: click, submit, input, change, keydown, keyup, 
+// focus, blur, scroll, resize, load, DOMContentLoaded
+
+13. LOCALSTORAGE / SESSIONSTORAGE
+---------------------------------
+// Sama API, beda persistence:
+// localStorage: persist hingga dihapus manual
+// sessionStorage: hilang saat tab ditutup
+
+localStorage.setItem('key', JSON.stringify(obj));
+const data = JSON.parse(localStorage.getItem('key'));
+localStorage.removeItem('key');
+localStorage.clear();
+
+// Event storage (sync antar tab)
+window.addEventListener('storage', e => {
+  console.log(e.key, e.oldValue, e.newValue);
+});
+
+14. ERROR HANDLING BEST PRACTICES
+---------------------------------
+- Selalu try/catch di async function
+- Gunakan custom error class untuk domain error
+- Log error ke monitoring (Sentry, dll)
+- User-facing message ≠ technical message
+
+class AppError extends Error {
+  constructor(message, code) {
+    super(message);
+    this.name = 'AppError';
+    this.code = code;
+  }
+}
+
+15. PERFORMANCE TIPS
+--------------------
+- Debounce/throttle event handlers (scroll, resize, input)
+- requestAnimationFrame untuk animasi
+- Passive event listeners: el.addEventListener('scroll', fn, {passive:true})
+- Event delegation > many listeners
+- Avoid layout thrashing (read/write DOM berulang)
+- Use DocumentFragment untuk batch insert

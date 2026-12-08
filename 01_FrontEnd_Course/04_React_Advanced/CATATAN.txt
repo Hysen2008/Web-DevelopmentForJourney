@@ -1,0 +1,140 @@
+CATATAN - React Advanced: Common Mistakes, Debugging, Best Practices
+====================================================================
+
+KESALAHAN UMUM CUSTOM HOOKS
+---------------------------
+1. ❌ Tidak cleanup abort controller → memory leak, race condition
+   ✅ Selalu return cleanup function di useEffect, abort fetch saat unmount
+
+2. ❌ Missing dependency di useCallback/useEffect → stale closure
+   ✅ Gunakan eslint-plugin-react-hooks, tambah semua deps yg dipakai di callback
+
+3. ❌ Cache tidak dibatasi ukuran → memory leak di SPA long-running
+   ✅ Implementasi LRU cache atau batasi max entries (mis. 50)
+
+4. ❌ Custom hook tidak return fungsi refetch → tidak bisa retry manual
+   ✅ Expose refetch, mutate, dll sesuai kebutuhan
+
+5. ❌ Hook dipanggil di conditional/loop → violasi Rules of Hooks
+   ✅ Selalu call di top level, extract logic ke hook terpisah
+
+
+KESALAHAN UMUM CONTEXT + REDUCER
+--------------------------------
+1. ❌ Context value object/array baru setiap render → re-render all consumers
+   ✅ Wrap value dengan useMemo, pisah context untuk state vs actions
+
+2. ❌ Dispatch di dependency array useEffect → infinite loop
+   ✅ Dispatch stable, tidak perlu di deps. Jika butuh, gunakan ref
+
+3. ❌ Mutasi state langsung di reducer (state.items.push)
+   ✅ Selalu return new object/array: return { ...state, items: [...] }
+
+4. ❌ Reducer terlalu kompleks → sulit test & debug
+   ✅ Pisah logic ke helper functions, gunakan Immer untuk immutable update
+
+5. ❌ Provider terlalu tinggi di tree → re-render component yg tdk butuh context
+   ✅ Split context: CartStateContext + CartActionsContext
+
+
+KESALAHAN UMUM PERFORMA
+-----------------------
+1. ❌ Memo semua komponen → overhead comparison > saved renders
+   ✅ Hanya memo komponen yang: render sering, props stable, tree besar
+
+2. ❌ useCallback tanpa deps yang benar → function baru tiap render
+   ✅ Deps harus include semua var yg dipakai di callback
+
+3. ❌ Inline arrow function di JSX props → new function tiap render
+   ✅ Extract ke useCallback atau handleEvent pattern
+
+4. ❌ Filter/map di render tanpa useMemo → recompute tiap render
+   ✅ useMemo untuk derived state yang expensive
+
+5. ❌ Virtualisasi tidak dipakai untuk list > 100 item
+   ✅ Gunakan react-window, react-virtualized, atau implementasi manual
+
+6. ❌ Tidak measure sebelum optimize → premature optimization
+   ✅ Profiler dulu, cari bottleneck, baru optimize
+
+
+DEBUGGING TIPS
+--------------
+1. React DevTools Profiler:
+   - Record session, klik component → lihat "Why did this render?"
+   - Flamegraph: cari wide bars (slow renders)
+   - Ranked: urutkan by render duration
+
+2. Console logging di render:
+   ```jsx
+   console.log('Render:', ComponentName, { props, state });
+   // Atau gunakan useEffect untuk log side-effect
+   useEffect(() => { console.log('Effect:', dep); }, [dep]);
+   ```
+
+3. Breakpoint di reducer:
+   - Tambah `debugger` di case action
+   - Inspect prevState, action, nextState
+
+4. Custom hook debugging:
+   - Return debug info: `{ data, loading, error, _debug: { cacheSize, lastFetch } }`
+   - Gunakan React DevTools "Components" tab → inspect hook values
+
+5. Context debugging:
+   - Log context value changes: `useEffect(() => console.log('Ctx:', value), [value])`
+   - Wrap Provider dengan component yang log render count
+
+
+BEST PRACTICES
+--------------
+
+Custom Hooks:
+- Nama prefix `use` (wajib untuk Rules of Hooks)
+- Single responsibility: satu hook satu tugas
+- Return object dengan nama jelas (data, loading, error, refetch)
+- Document parameter & return type (JSDoc/TypeScript)
+- Test hook terpisah dengan @testing-library/react-hooks
+
+Context + Reducer:
+- Pisah context: StateContext (hanya value) + DispatchContext (hanya dispatch)
+- Gunakan `useReducer` untuk logic kompleks, `useState` untuk simple
+- Reducer pure function: no side effects, no async
+- Initial state bisa lazy init: `useReducer(reducer, null, initFn)`
+- TypeScript: type Action = { type: 'ADD'; payload: Item } | { type: 'REMOVE'; payload: id }
+
+Performance:
+- Measure first: Profiler → identify slow components
+- Memo boundary: wrap subtree yang stable dengan React.memo
+- Key props: gunakan stable unique ID, jangan index
+- Code splitting: React.lazy + Suspense untuk route/heavy component
+- Bundle analysis: `npm run build -- --analyze` (vite-plugin-analyzer)
+- Virtual list: react-window (fixed height) atau react-virtual (variable)
+
+Patterns Lanjutan:
+- Compound components: `<Select><Select.Trigger/><Select.Options/></Select>`
+- Render props / children as function untuk flexibility
+- Hook composition: `useFetch` → `useUser` → `useAdminUser`
+- State colocation: taruh state se-dekat mungkin dengan component yg pakai
+- Optimistic updates: update UI dulu, rollback jika API gagal
+
+
+ANTI-PATTERNS YANG HARUS DIHINDARI
+----------------------------------
+❌ `const [state, setState] = useState(props.initial)` → derived state, gunakan useMemo
+❌ `useEffect(() => { setState(compute(props)) }, [props])` → sync dengan props, gunakan useMemo
+❌ Context untuk theme/locale yang jarang berubah → gunakan CSS variables atau props drilling
+❌ Redux untuk state lokal component → gunakan useState/useReducer
+❌ Memo component yang receive children sebagai prop → children selalu baru
+❌ useLayoutEffect untuk non-visual work → gunakan useEffect (non-blocking)
+
+
+CHECKLIST SEBELUM COMMIT
+------------------------
+[ ] Profiler: tidak ada unnecessary re-renders
+[ ] Console: no warnings/errors
+[ ] Custom hooks: tested independently
+[ ] Context: split state vs actions
+[ ] List > 50 items: virtualized
+[ ] Bundle size: check large dependencies
+[ ] TypeScript: no `any`, strict mode on
+[ ] Accessibility: keyboard nav, ARIA labels

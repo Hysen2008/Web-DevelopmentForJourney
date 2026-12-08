@@ -1,0 +1,107 @@
+REACT ADVANCED — TEORI
+
+========================================
+1. CUSTOM HOOKS
+========================================
+- Fungsi JS yang namanya diawali `use` dan memanggil hook lain.
+- Mengambil logika stateful agar reusable di banyak komponen.
+- Contoh: `useLocalStorage`, `useFetch`, `useToggle`.
+
+Aturan:
+  • Hanya panggil hook di level atas (bukan di loop/conditional).
+  • Hanya panggil dari React function component atau custom hook lain.
+
+Pola umum:
+  function useCustomHook(initialValue) {
+    const [state, setState] = useState(initialValue);
+    // logika side-effect, dll
+    return [state, setState, helperFn];
+  }
+
+========================================
+2. USECONTEXT
+========================================
+- Menghindari prop drilling: berbagi data global (theme, auth, locale).
+- Alur:
+  1. `const MyContext = createContext(defaultValue)`
+  2. `<MyContext.Provider value={data}>` wrap subtree.
+  3. `const value = useContext(MyContext)` di consumer.
+
+Best practice:
+  • Pisahkan context per domain (AuthContext, ThemeContext).
+  • Gunakan `useMemo` pada `value` provider untuk mencegah re-render anak yang tidak perlu.
+  • Hindari context untuk data yang sering berubah (gunakan state management lib).
+
+========================================
+3. USEREDUCER
+========================================
+- Alternatif `useState` untuk logika state kompleks (multiple sub-values, next state bergantung prev).
+- Signature: `const [state, dispatch] = useReducer(reducer, initialArg, init?)`
+- Reducer: `(state, action) => newState` — pure function, no side-effect.
+- Cocok untuk: form kompleks, wizard, state machine, undo/redo.
+
+Pattern action:
+  { type: 'INCREMENT', payload: 1 }
+  { type: 'SET_USER', payload: userObj }
+
+Lazy init (init function) untuk komputasi awal mahal.
+
+========================================
+4. USEMEMO & USECALLBACK
+========================================
+- `useMemo(() => computeExpensive(a, b), [a, b])` → memoisasi **value**.
+- `useCallback(fn, deps)` → memoisasi **function reference** (sama dengan `useMemo(() => fn, deps)`).
+
+Kapan pakai:
+  • Referensi function diteruskan ke child yang dibungkus `React.memo`.
+  • Dependency array `useEffect`, `useMemo`, `useCallback` lain.
+  • Komputasi berat (filter/sort besar, parsing).
+
+JANGAN over-use: overhead memory & GC. Profiling dulu (React DevTools Profiler).
+
+========================================
+5. ERROR BOUNDARIES
+========================================
+- Class component yang menangkap error di subtree render (bukan event handler, async, SSR).
+- Harus implement `static getDerivedStateFromError(error)` atau `componentDidCatch(error, info)`.
+- Hanya class component (belum ada hook equivalent).
+
+Minimal implementation:
+  class ErrorBoundary extends React.Component {
+    state = { hasError: false };
+    static getDerivedStateFromError() { return { hasError: true }; }
+    componentDidCatch(err, info) { logError(err, info); }
+    render() {
+      if (this.state.hasError) return <FallbackUI />;
+      return this.props.children;
+    }
+  }
+
+Placement: wrap route-level, widget tercer, atau root app.
+
+========================================
+6. CODE SPLITTING
+========================================
+- Memecah bundle JS jadi chunk kecil, load on-demand.
+- `React.lazy(() => import('./Component'))` + `<Suspense fallback={<Spinner />}>`.
+- Route-based splitting (page-level) paling umum.
+- Component-based splitting untuk fitur berat (chart, editor, modal).
+
+Best practice:
+  • `React.lazy` hanya default export.
+  • Preload chunk saat hover link (`import()` di event `onMouseEnter`).
+  • Named export → buat file re-export default.
+  • Analisis bundle: `webpack-bundle-analyzer`, `source-map-explorer`.
+
+========================================
+RINGKASAN QUICK-REF
+========================================
+| Hook/API           | Tujuan Utama                    |
+|--------------------|---------------------------------|
+| Custom Hook        | Reuse stateful logic            |
+| useContext         | Global data tanpa prop drilling |
+| useReducer         | State kompleks, predictable     |
+| useMemo            | Cache expensive computation     |
+| useCallback        | Stabilize function reference    |
+| Error Boundary     | Catch render error gracefully   |
+| React.lazy/Suspense| Load code on demand             |

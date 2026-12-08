@@ -1,0 +1,248 @@
+REACT ADVANCED — PRAKTIKUM
+Project: "TaskFlow" — Mini Task Manager dengan fitur:
+- Theme toggle (Context)
+- Task CRUD + filter (Reducer)
+- Custom hook `useLocalStorage` persist
+- Memoized stats & callbacks
+- Error Boundary di widget Chart
+- Lazy-load Chart page
+
+========================================
+STRUKTUR FOLDER
+========================================
+src/
+├── context/
+│   └── ThemeContext.jsx
+├── hooks/
+│   ├── useLocalStorage.js
+│   └── useTasks.js
+├── components/
+│   ├── TaskForm.jsx
+│   ├── TaskList.jsx
+│   ├── TaskItem.jsx
+│   ├── ThemeToggle.jsx
+│   ├── Stats.jsx
+│   └── ErrorBoundary.jsx
+├── pages/
+│   ├── Dashboard.jsx
+│   └── ChartPage.jsx (lazy)
+├── App.jsx
+└── main.jsx
+
+========================================
+STEP 1 — THEME CONTEXT
+========================================
+// context/ThemeContext.jsx
+import { createContext, useContext, useState, useMemo } from 'react';
+
+const ThemeContext = createContext();
+
+export function ThemeProvider({ children }) {
+  const [theme, setTheme] = useState(() => localStorage.getItem('theme') || 'light');
+  const toggle = () => setTheme(t => { const n = t === 'light' ? 'dark' : 'light'; localStorage.setItem('theme', n); return n; });
+
+  const value = useMemo(() => ({ theme, toggle }), [theme]);
+  return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
+}
+
+export function useTheme() {
+  const ctx = useContext(ThemeContext);
+  if (!ctx) throw new Error('useTheme must be used within ThemeProvider');
+  return ctx;
+}
+
+// components/ThemeToggle.jsx
+import { useTheme } from '../context/ThemeContext';
+export default function ThemeToggle() {
+  const { theme, toggle } = useTheme();
+  return <button onClick={toggle} className={`btn btn-${theme}`}>{theme === 'light' ? '🌙' : '☀️'}</button>;
+}
+
+========================================
+STEP 2 — CUSTOM HOOK useLocalStorage
+========================================
+// hooks/useLocalStorage.js
+import { useState, useEffect } from 'react';
+
+export function useLocalStorage(key, initial) {
+  const [value, setValue] = useState(() => {
+    try { const item = localStorage.getItem(key); return item ? JSON.parse(item) : initial; }
+    catch { return initial; }
+  });
+
+  useEffect(() => { localStorage.setItem(key, JSON.stringify(value)); }, [key, value]);
+  return [value, setValue];
+}
+
+========================================
+STEP 3 — REDUCER UNTUK TASKS
+========================================
+// hooks/useTasks.js
+import { useReducer, useCallback } from 'react';
+import { useLocalStorage } from './useLocalStorage';
+
+const initialTasks = [];
+
+function taskReducer(state, action) {
+  switch (action.type) {
+    case 'ADD': return [...state, { id: Date.now(), text: action.payload, done: false }];
+    case 'TOGGLE': return state.map(t => t.id === action.payload ? { ...t, done: !t.done } : t);
+    case 'DELETE': return state.filter(t => t.id !== action.payload);
+    case 'SET_FILTER': return state; // filter di state terpisah
+    case 'HYDRATE': return action.payload;
+    default: return state;
+  }
+}
+
+export function useTasks() {
+  const [tasks, dispatch, hydrate] = useLocalStorage('tasks', initialTasks);
+  const [filter, setFilter] = useState('all'); // all | active | done
+
+  // Wrapper dispatch untuk hydrate awal
+  const [, forceUpdate] = useReducer(x => x + 1, 0);
+  useEffect(() => { dispatch({ type: 'HYDRATE', payload: tasks }); }, []);
+
+  const add = useCallback(text => dispatch({ type: 'ADD', payload: text }), []);
+  const toggle = useCallback(id => dispatch({ type: 'TOGGLE', payload: id }), []);
+  const remove = useCallback(id => dispatch({ type: 'DELETE', payload: id }), []);
+
+  const filtered = useMemo(() =>
+    tasks.filter(t => filter === 'all' || (filter === 'active' ? !t.done : t.done)),
+    [tasks, filter]
+  );
+
+  return { tasks: filtered, filter, setFilter, add, toggle, remove, total: tasks.length, done: tasks.filter(t => t.done).length };
+}
+
+========================================
+STEP 4 — KOMPONEN UI (MEMOIZED)
+========================================
+// components/TaskForm.jsx
+import { useState } from 'react';
+export default function TaskForm({ onAdd }) {
+  const [text, setText] = useState('');
+  const handleSubmit = e => { e.preventDefault(); if (text.trim()) { onAdd(text.trim()); setText(''); } };
+  return <form onSubmit={handleSubmit}><input value={text} onChange={e => setText(e.target.value)} placeholder="Add task..." /><button type="submit">Add</button></form>;
+}
+
+// components/TaskItem.jsx
+import { memo } from 'react';
+const TaskItem = memo(function TaskItem({ task, onToggle, onDelete }) {
+  return <li className={task.done ? 'done' : ''}><input type="checkbox" checked={task.done} onChange={() => onToggle(task.id)} /><span>{task.text}</span><button onClick={() => onDelete(task.id)}>×</button></li>;
+});
+export default TaskItem;
+
+// components/TaskList.jsx
+import { memo } from 'react';
+import TaskItem from './TaskItem';
+const TaskList = memo(function TaskList({ tasks, onToggle, onDelete }) {
+  return <ul>{tasks.map(t => <TaskItem key={t.id} task={t} onToggle={onToggle} onDelete={onDelete} />)}</ul>;
+});
+export default TaskList;
+
+// components/Stats.jsx
+import { memo, useMemo } from 'react';
+const Stats = memo(function Stats({ total, done }) {
+  const percent = useMemo(() => total ? Math.round(done / total * 100) : 0, [total, done]);
+  return <div className="stats">Total: {total} | Done: {done} ({percent}%)</div>;
+});
+export default Stats;
+
+========================================
+STEP 5 — ERROR BOUNDARY
+========================================
+// components/ErrorBoundary.jsx
+import { Component } from 'react';
+export default class ErrorBoundary extends Component {
+  state = { hasError: false, error: null };
+  static getDerivedStateFromError(error) { return { hasError: true, error }; }
+  componentDidCatch(error, info) { console.error('ErrorBoundary caught:', error, info); }
+  render() {
+    if (this.state.hasError) return <div className="error-fallback">⚠️ Widget error. <button onClick={() => this.setState({ hasError: false })}>Retry</button></div>;
+    return this.props.children;
+  }
+}
+
+========================================
+STEP 6 — LAZY LOAD CHART PAGE
+========================================
+// pages/ChartPage.jsx (heavy: chart lib)
+import { useEffect, useRef } from 'react';
+export default function ChartPage() {
+  const canvasRef = useRef(null);
+  useEffect(() => {
+    import('chart.js/auto').then(({ Chart }) => {
+      new Chart(canvasRef.current, { type: 'bar', data: { labels: ['Mon','Tue','Wed','Thu','Fri'], datasets: [{ label: 'Tasks', data: [3,5,2,6,4] }] } });
+    });
+  }, []);
+  return <canvas ref={canvasRef} />;
+}
+
+// App.jsx — wiring semua
+import { ThemeProvider } from './context/ThemeContext';
+import { useTasks } from './hooks/useTasks';
+import TaskForm from './components/TaskForm';
+import TaskList from './components/TaskList';
+import Stats from './components/Stats';
+import ThemeToggle from './components/ThemeToggle';
+import ErrorBoundary from './components/ErrorBoundary';
+import { Suspense, lazy } from 'react';
+import { Routes, Route, Link } from 'react-router-dom';
+
+const ChartPage = lazy(() => import('./pages/ChartPage'));
+
+function Dashboard() {
+  const { tasks, filter, setFilter, add, toggle, remove, total, done } = useTasks();
+  return (
+    <div className="dashboard">
+      <header><h1>TaskFlow</h1><ThemeToggle /></header>
+      <TaskForm onAdd={add} />
+      <div className="filters">
+        {['all','active','done'].map(f => <button key={f} className={filter===f?'active':''} onClick={()=>setFilter(f)}>{f}</button>)}
+      </div>
+      <TaskList tasks={tasks} onToggle={toggle} onDelete={remove} />
+      <Stats total={total} done={done} />
+      <nav><Link to="/chart">📊 Chart</Link></nav>
+    </div>
+  );
+}
+
+export default function App() {
+  return (
+    <ThemeProvider>
+      <ErrorBoundary>
+        <Suspense fallback={<div>Loading chart...</div>}>
+          <Routes>
+            <Route path="/" element={<Dashboard />} />
+            <Route path="/chart" element={<ChartPage />} />
+          </Routes>
+        </Suspense>
+      </ErrorBoundary>
+    </ThemeProvider>
+  );
+}
+
+========================================
+STEP 7 — JALANKAN & VERIFIKASI
+========================================
+1. `npm create vite@latest taskflow -- --template react`
+2. `cd taskflow && npm install`
+3. Copy file di atas ke `src/`
+4. `npm run dev`
+5. Test:
+   - Toggle theme → persist refresh
+   - Add/toggle/delete task → persist refresh
+   - Filter tabs work
+   - Stats memoized (console.log di Stats render)
+   - Navigate /chart → lazy chunk load (Network tab)
+   - Error Boundary: inject error di ChartPage `throw new Error()` → fallback UI
+
+========================================
+CATATAN PENTING
+========================================
+- `useLocalStorage` handle SSR-safe init (try/catch).
+- `useTasks` memakai `useReducer` via `useLocalStorage` wrapper; dispatch stabil.
+- `useCallback` pada `add/toggle/remove` agar referensi stabil untuk `React.memo` child.
+- `React.memo` pada `TaskItem`, `TaskList`, `Stats` mencegah re-render berantai.
+- Error Boundary hanya catch render error; async error di `useEffect` ChartPage perlu `try/catch` manual.
+- Code splitting: `React.lazy` + `Suspense` di route level.

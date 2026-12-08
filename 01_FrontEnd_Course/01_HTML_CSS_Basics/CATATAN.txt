@@ -1,0 +1,65 @@
+# CATATAN - HTML5/CSS3 Basics
+
+## Konsep Kunci
+
+### Semantic HTML5
+- Gunakan tag bermakna: `<header>`, `<nav>`, `<main>`, `<section>`, `<article>`, `<aside>`, `<footer>`
+- `<section>` = grouping konten terkait (biasanya punya heading)
+- `<article>` = konten mandiri yang bisa dipindah (blog post, card produk)
+- `<div>`/`<span>` = last resort, hanya untuk styling
+- Aksesibilitas: screen reader navigiasi via landmark roles otomatis
+
+### Flexbox (1D Layout)
+- `display: flex` pada container
+- Main axis (default horizontal): `justify-content` (start/center/end/space-between/around)
+- Cross axis: `align-items` (stretch/center/start/end)
+- `flex-wrap: wrap` untuk responsif
+- Item: `flex-grow`, `flex-shrink`, `flex-basis` → shorthand `flex: 1 1 300px`
+- `gap` untuk jarak antar item (modern, support baik)
+
+### CSS Grid (2D Layout)
+- `display: grid` pada container
+- `grid-template-columns/rows`: definisi track (px, fr, %, auto, minmax())
+- `grid-template-areas`: visual layout naming
+- `grid-column/row`: span item
+- `gap` / `row-gap` / `column-gap`
+- `fr` = fraction of free space (responsive by default)
+- `minmax(min, max)` untuk fluid tracks
+
+### Responsive Design
+- **Mobile First**: base styles mobile, progressive enhancement via `min-width`
+- Breakpoints umum: 480px, 768px, 1024px, 1200px
+- Relative units: `rem` (root), `em` (parent), `%`, `vw/vh`, `ch`
+- Fluid typography: `clamp(min, preferred, max)`
+- Images: `max-width: 100%; height: auto;`
+- Container queries (modern): `@container` untuk component-based responsive
+
+### Box Model & Sizing
+- `box-sizing: border-box` global (reset CSS)
+- `width`/`height` = content box default, border-box = including padding+border
+
+## Kesalahan Umum Pemula
+
+1. **Divitis/Classitis**: Overusing `<div class="...">` instead of semantic tags
+2. **Fixed widths**: `width: 1200px` breaks mobile → gunakan `max-width` + `%`
+3. **Missing viewport meta**: `<meta name="viewport" content="width=device-width, initial-scale=1">` wajib
+4. **Pixel units everywhere**: `px` untuk font/spacing → gunakan `rem` untuk scaling
+5. **Flexbox vs Grid confusion**: Flexbox = 1D (row/col), Grid = 2D (both)
+6. **Not testing real devices**: Browser dev tools device toolbar ≠ real touch/performance
+7. **Ignoring accessibility**: Missing alt, labels, heading hierarchy, color contrast
+8. **Over-nesting**: Deep nesting = specificity wars, maintenance hell
+9. **No reset/normalize**: Browser default styles inconsistent → gunakan modern reset
+10. **Magic numbers**: `margin-top: 47px` → gunakan spacing scale/system
+11. **Media query overlap**: `@media (max-width: 768px)` + `(min-width: 768px)` = conflict di 768px
+12. **Forgetting flex-wrap**: Items overflow container on small screens
+13. **Using float for layout**: Deprecated for layout, gunakan Flexbox/Grid
+14. **Inline styles / !important**: Maintenance nightmare
+15. **No fallback fonts**: `font-family: "Custom", sans-serif;` wajib generic fallback
+
+## Best Practices Ringkas
+- Semantic HTML first, CSS later
+- Mobile-first media queries (min-width)
+- CSS Custom Properties untuk theming/spacing
+- Component-based CSS (BEM atau utility-first)
+- Test: keyboard nav, screen reader, zoom 200%, dark mode
+- Validate: W3C HTML/CSS validator

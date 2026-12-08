@@ -1,0 +1,160 @@
+================================================================================
+                    MODUL 5: STATE MANAGEMENT - TEORI
+                    (TanStack Query + Zustand)
+================================================================================
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                     SERVER STATE vs CLIENT STATE                           │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+SERVER STATE (data dari API/DB):
+  - Asinkron, bisa stale, butuh cache, loading/error state
+  - Tool: TanStack Query (React Query)
+  - Contoh: user list, produk, post, order
+
+CLIENT STATE (UI/lokal):
+  - Sinkron, deterministik, milik UI
+  - Tool: Zustand (global), useState (lokal)
+  - Contoh: theme, sidebar open, cart, selected item, modal
+
+ATURAN: Jangan simpan server data di Zustand/Redux. Pisahkan.
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                           TANSTACK QUERY                                   │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+SETUP:
+  npm i @tanstack/react-query
+  // main.tsx
+  const qc = new QueryClient()
+  <QueryClientProvider client={qc}><App/></QueryClientProvider>
+
+useQuery (READ):
+  const { data, isLoading, isError, error, refetch } = useQuery({
+    queryKey: ['users'],           // cache key (array, unik)
+    queryFn: () => fetch('/api/users').then(r=>r.json()),
+    staleTime: 60_000,            // data "fresh" selama 60s (no refetch)
+    gcTime: 5*60_000,             // cache disimpan 5min setelah unmount
+    retry: 2,
+    refetchOnWindowFocus: true,   // default true
+  })
+
+QUERY KEY = identitas cache. Variasi:
+  ['users']                       // list semua
+  ['users', id]                   // detail
+  ['users', { page, search }]     // list filtered
+  Query key harus deterministik (urutan param konsisten).
+
+useMutation (WRITE):
+  const m = useMutation({
+    mutationFn: (newUser) => fetch('/api/users',{method:'POST',body:JSON.stringify(newUser)}).then(r=>r.json()),
+    onSuccess: () => qc.invalidateQueries({ queryKey: ['users'] }),
+    onError: (err) => toast.error(err.message),
+  })
+  m.mutate({name:'Budi'})
+  // m.isPending, m.isSuccess, m.data
+
+INVALIDATION vs SETQUERYDATA:
+  - invalidateQueries: tandai stale + refetch otomatis (mudah, aman)
+  - setQueryData: update cache langsung tanpa refetch (optimistic UI)
+  Contoh optimistic:
+    onMutate: async (newTodo) => {
+      await qc.cancelQueries({queryKey:['todos']})
+      const prev = qc.getQueryData(['todos'])
+      qc.setQueryData(['todos'], old => [...old, {...newTodo, id:'temp'}])
+      return { prev }
+    },
+    onError: (e, v, ctx) => qc.setQueryData(['todos'], ctx.prev),
+    onSettled: () => qc.invalidateQueries({queryKey:['todos']}),
+
+PAGINATION / INFINITE:
+  useInfiniteQuery({ queryKey:['posts'], queryFn:({pageParam=1})=>fetch(`/api/posts?page=${pageParam}`), getNextPageParam:(last)=>last.nextPage })
+
+PREFETCH (UX):
+  qc.prefetchQuery({queryKey:['user',id], queryFn:...}) on hover
+
+DEVTOOLS:
+  <ReactQueryDevtools initialIsOpen={false}/>
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                              ZUSTAND                                       │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+SETUP: npm i zustand
+
+BASIC STORE:
+  import { create } from 'zustand'
+  const useCounter = create((set) => ({
+    count: 0,
+    inc: () => set(s => ({ count: s.count + 1 })),
+    reset: () => set({ count: 0 }),
+  }))
+  // komponen: const count = useCounter(s => s.count)
+
+SELECTOR (hindari re-render):
+  ✅ useStore(s => s.count)        // hanya re-render jika count berubah
+  ❌ const {count,inc} = useStore() // re-render tiap perubahan apapun
+
+MIDDLEWARE:
+  import { devtools, persist } from 'zustand/middleware'
+  const useAuth = create(devtools(persist(
+    (set) => ({
+      user: null,
+      token: null,
+      login: (u,t) => set({user:u,token:t}),
+      logout: () => set({user:null,token:null}),
+    }),
+    { name: 'auth-storage', partialize: s => ({token:s.token}) } // hanya persist token
+  )))
+
+SLICE PATTERN (store besar):
+  const createBearSlice = (set) => ({ bears:0, addBear:()=>set(s=>({bears:s.bears+1})) })
+  const createFishSlice = (set) => ({ fishes:0, addFish:()=>set(s=>({fishes:s.fishes+1})) })
+  const useStore = create((...a) => ({...createBearSlice(...a),...createFishSlice(...a)}))
+
+ACTIONS ASYNC:
+  fetchUser: async (id) => {
+    set({ loading:true })
+    const u = await api.getUser(id)
+    set({ user:u, loading:false })
+  }
+
+SUBSCRIBE (luar komponen):
+  useStore.subscribe(s => s.count, (count) => console.log(count))
+
+IMMER (nested update mudah):
+  import { immer } from 'zustand/middleware/immer'
+  set(s => { s.user.name = 'X' })  // mutable style, immutable result
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                  KAPAN PAKAI APA?                                           │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+  Server data (fetch/cache)        → TanStack Query
+  UI global (theme, modal, auth)   → Zustand
+  Form state                      → React Hook Form
+  URL state (filter, page)         → useSearchParams / nuqs
+  Lokal component                 → useState / useReducer
+
+ANTI-PATTERN:
+  ❌ Fetch di Zustand lalu manual cache
+  ❌ Simpan API response besar di Zustand tanpa invalidation
+  ❌ Satu store monolitik untuk semua
+
+BEST PRACTICE:
+  ✅ Query key factory: const qk = { users: ['users'], user:(id)=>['users',id] }
+  ✅ Centralize API functions di /api/*.ts
+  ✅ Zustand store per domain (authStore, cartStore, uiStore)
+  ✅ Selector granular
+  ✅ Persist hanya yang perlu (token, theme), bukan server data
+
+CHECKLIST:
+  [ ] Setup QueryClientProvider + Devtools
+  [ ] useQuery untuk list & detail dengan query key benar
+  [ ] useMutation + invalidateQueries
+  [ ] Optimistic update dengan rollback
+  [ ] Zustand store dengan selector
+  [ ] Persist middleware untuk auth/theme
+  [ ] Paham kapan server vs client state
+================================================================================
+(End of file)

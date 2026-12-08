@@ -1,0 +1,53 @@
+====================================================================
+CATATAN: STYLING MODERN (TAILWIND + SHADCN + DARK MODE)
+====================================================================
+
+--------------------------------------------------------------------
+KESALAHAN UMUM
+--------------------------------------------------------------------
+1. Content path Tailwind salah -> kelas tidak ter-generate.
+   Fix: content: ["./index.html","./src/**/*.{js,jsx,ts,tsx}"].
+2. Lupa set darkMode: "class" -> prefix dark: tidak bekerja dengan toggle.
+3. Toggle dark tidak sinkron: lupa toggle class pada document.documentElement.
+4. Menggunakan warna hardcoded (bg-gray-900) tanpa dark: -> teks tak terbaca.
+5. cn() tidak dipakai -> class conflict (twMerge tidak resolve).
+6. Shadcn komponen belum di-add -> import error.
+7. Alias "@" tidak terkonfigurasi di vite/jsconfig -> module not found.
+8. Icon lucide ukuran default terlalu besar -> set w-4 h-4 / w-5 h-5.
+9. Responsive mobile-first dibalik (pakai max-width) -> layout rusak.
+10. Lupa transition-colors -> perubahan tema terasa kaku.
+
+--------------------------------------------------------------------
+DEBUGGING TIPS
+--------------------------------------------------------------------
+- Inspect element: cek apakah class Tailwind benar-benar ada di DOM.
+- Jalankan `npx tailwindcss -i ./src/index.css -o ./out.css` untuk debug build.
+- Pastikan postcss.config.js berisi tailwindcss & autoprefixer.
+- Cek console browser untuk error import shadcn (path alias).
+- Test dark mode manual: tambah class "dark" ke <html> di DevTools.
+- Gunakan prettier-plugin-tailwindcss untuk urutan kelas konsisten.
+
+--------------------------------------------------------------------
+BEST PRACTICES
+--------------------------------------------------------------------
+- Mulai mobile-first: base style mobile, lalu sm:/md:/lg:.
+- Gunakan design tokens (CSS variables) shadcn untuk warna tema.
+- Ekstrak komponen berulang; hindari class string panjang.
+- Selalu sediakan focus ring untuk aksesibilitas (focus:ring-2).
+- Kontras warna: text-gray-900 vs bg-white; dark:text-gray-100 vs bg-gray-950.
+- Persist preferensi user (localStorage) untuk UX.
+- Gunakan cn() untuk conditional/merge classes.
+- Icon konsisten: outline style, ukuran sesuai konteks (w-4/w-5).
+- Hindari inline style; gunakan utility classes.
+- Test di 3 breakpoint minimal: 375px, 768px, 1280px.
+
+--------------------------------------------------------------------
+CHECKLIST DEPLOY
+--------------------------------------------------------------------
+[ ] npm run build sukses
+[ ] Tidak ada console error
+[ ] Dark mode toggle & persist berfungsi
+[ ] Semua shadcn component ter-import
+[ ] Responsive di mobile/tablet/desktop
+[ ] Aksesibilitas: kontras & focus ring
+====================================================================

@@ -1,0 +1,358 @@
+JAVASCRIPT MODERN - PRAKTIKUM: TODO APP DENGAN LOCALSTORAGE
+============================================================
+
+OBJECTIVE: Bangun Todo App SPA (Single Page Application) menggunakan:
+- ES6+ (modules, arrow fn, destructuring, classes)
+- DOM Manipulation & Event Delegation
+- Async/Await + Fetch API (simulasi API)
+- LocalStorage persistence
+- ES Modules structure
+
+STRUKTUR FOLDER:
+/todo-app
+  index.html
+  /js
+    main.js           // entry point
+    /modules
+      storage.js      // LocalStorage wrapper
+      api.js          // Fetch wrapper (simulasi)
+      todoModel.js    // Class Todo + state
+      ui.js           // DOM rendering & events
+      utils.js        // helpers (debounce, uuid)
+
+============================================================
+STEP 1: index.html
+============================================================
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Todo App Modern JS</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>📝 Todo App</h1>
+    <form id="todo-form">
+      <input type="text" id="todo-input" placeholder="Tambah tugas..." required>
+      <button type="submit">Tambah</button>
+    </form>
+    <div class="filters">
+      <button data-filter="all" class="active">Semua</button>
+      <button data-filter="active">Aktif</button>
+      <button data-filter="completed">Selesai</button>
+    </div>
+    <ul id="todo-list"></ul>
+    <div class="stats">
+      <span id="count">0 tugas</span>
+      <button id="clear-completed">Hapus Selesai</button>
+    </div>
+  </div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
+
+============================================================
+STEP 2: js/modules/utils.js
+============================================================
+export const generateId = () => 
+  `${Date.now()}-${Math.random().toString(36).slice(2,9)}`;
+
+export const debounce = (fn, delay) => {
+  let timer;
+  return (...args) => {
+    clearTimeout(timer);
+    timer = setTimeout(() => fn(...args), delay);
+  };
+};
+
+export const escapeHtml = (str) => 
+  str.replace(/[&<>"']/g, c => ({'&':'&','<':'<','>':'>','"':'"',"'":'''}[c]));
+
+============================================================
+STEP 3: js/modules/storage.js
+============================================================
+const STORAGE_KEY = 'todo-app-v1';
+
+export const storage = {
+  getAll() {
+    try {
+      return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+    } catch { return []; }
+  },
+
+  save(todos) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(todos));
+    window.dispatchEvent(new CustomEvent('storage-change', {detail: todos}));
+  },
+
+  add(todo) {
+    const todos = this.getAll();
+    todos.push(todo);
+    this.save(todos);
+  },
+
+  update(id, updates) {
+    const todos = this.getAll().map(t => t.id === id ? {...t, ...updates} : t);
+    this.save(todos);
+  },
+
+  delete(id) {
+    const todos = this.getAll().filter(t => t.id !== id);
+    this.save(todos);
+  },
+
+  clearCompleted() {
+    const todos = this.getAll().filter(t => !t.completed);
+    this.save(todos);
+  },
+
+  // Sync across tabs
+  onChange(callback) {
+    window.addEventListener('storage-change', e => callback(e.detail));
+  }
+};
+
+============================================================
+STEP 4: js/modules/api.js (Simulasi Fetch API)
+============================================================
+// Simulasi network delay & error handling
+const delay = (ms) => new Promise(r => setTimeout(r, ms));
+const shouldFail = () => Math.random() < 0.1; // 10% error rate
+
+export const api = {
+  async fetchTodos() {
+    await delay(300);
+    if (shouldFail()) throw new Error('Network error');
+    return storage.getAll();
+  },
+
+  async createTodo(text) {
+    await delay(200);
+    if (shouldFail()) throw new Error('Gagal membuat');
+    const todo = { id: generateId(), text, completed: false, createdAt: Date.now() };
+    storage.add(todo);
+    return todo;
+  },
+
+  async toggleTodo(id) {
+    await delay(150);
+    if (shouldFail()) throw new Error('Gagal update');
+    const todo = storage.getAll().find(t => t.id === id);
+    if (!todo) throw new Error('Not found');
+    storage.update(id, { completed: !todo.completed });
+    return {...todo, completed: !todo.completed};
+  },
+
+  async deleteTodo(id) {
+    await delay(100);
+    if (shouldFail()) throw new Error('Gagal hapus');
+    storage.delete(id);
+    return { success: true };
+  },
+
+  async clearCompleted() {
+    await delay(200);
+    storage.clearCompleted();
+    return { success: true };
+  }
+};
+
+============================================================
+STEP 5: js/modules/todoModel.js
+============================================================
+import { storage } from './storage.js';
+import { api } from './api.js';
+
+export class TodoModel {
+  constructor() {
+    this.todos = [];
+    this.filter = 'all';
+    this.listeners = new Set();
+    
+    // Load initial + sync tabs
+    this.load();
+    storage.onChange(todos => { this.todos = todos; this.notify(); });
+  }
+
+  async load() {
+    try {
+      this.todos = await api.fetchTodos();
+    } catch {
+      this.todos = storage.getAll(); // fallback offline
+    }
+    this.notify();
+  }
+
+  subscribe(fn) { this.listeners.add(fn); }
+  unsubscribe(fn) { this.listeners.delete(fn); }
+  notify() { this.listeners.forEach(fn => fn(this.getFiltered())); }
+
+  getFiltered() {
+    if (this.filter === 'active') return this.todos.filter(t => !t.completed);
+    if (this.filter === 'completed') return this.todos.filter(t => t.completed);
+    return this.todos;
+  }
+
+  setFilter(f) { this.filter = f; this.notify(); }
+
+  async add(text) {
+    const todo = await api.createTodo(text.trim());
+    this.todos.push(todo);
+    this.notify();
+  }
+
+  async toggle(id) {
+    await api.toggleTodo(id);
+    const idx = this.todos.findIndex(t => t.id === id);
+    if (idx !== -1) this.todos[idx].completed = !this.todos[idx].completed;
+    this.notify();
+  }
+
+  async remove(id) {
+    await api.deleteTodo(id);
+    this.todos = this.todos.filter(t => t.id !== id);
+    this.notify();
+  }
+
+  async clearCompleted() {
+    await api.clearCompleted();
+    this.todos = this.todos.filter(t => !t.completed);
+    this.notify();
+  }
+
+  get activeCount() { return this.todos.filter(t => !t.completed).length; }
+}
+
+============================================================
+STEP 6: js/modules/ui.js
+============================================================
+import { escapeHtml } from './utils.js';
+
+export class UI {
+  constructor(model) {
+    this.model = model;
+    this.form = document.getElementById('todo-form');
+    this.input = document.getElementById('todo-input');
+    this.list = document.getElementById('todo-list');
+    this.countEl = document.getElementById('count');
+    this.clearBtn = document.getElementById('clear-completed');
+    this.filterBtns = document.querySelectorAll('[data-filter]');
+    
+    this.bindEvents();
+    this.model.subscribe(todos => this.render(todos));
+  }
+
+  bindEvents() {
+    // Form submit
+    this.form.addEventListener('submit', e => {
+      e.preventDefault();
+      const text = this.input.value.trim();
+      if (text) { this.model.add(text); this.input.value = ''; }
+    });
+
+    // Event delegation untuk list
+    this.list.addEventListener('click', e => {
+      const li = e.target.closest('li');
+      if (!li) return;
+      const id = li.dataset.id;
+
+      if (e.target.matches('.toggle')) this.model.toggle(id);
+      else if (e.target.matches('.delete')) this.model.remove(id);
+    });
+
+    // Clear completed
+    this.clearBtn.addEventListener('click', () => this.model.clearCompleted());
+
+    // Filter buttons
+    this.filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        this.filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        this.model.setFilter(btn.dataset.filter);
+      });
+    });
+  }
+
+  render(todos) {
+    this.list.innerHTML = todos.map(todo => `
+      <li data-id="${todo.id}" class="${todo.completed ? 'completed' : ''}">
+        <label>
+          <input type="checkbox" class="toggle" ${todo.completed ? 'checked' : ''}>
+          <span class="text">${escapeHtml(todo.text)}</span>
+        </label>
+        <button class="delete" aria-label="Hapus">✕</button>
+      </li>
+    `).join('');
+
+    this.countEl.textContent = `${this.model.activeCount} ${this.model.activeCount === 1 ? 'tugas' : 'tugas'} tersisa`;
+    this.clearBtn.style.display = todos.some(t => t.completed) ? 'block' : 'none';
+  }
+}
+
+============================================================
+STEP 7: js/main.js (Entry Point)
+============================================================
+import { TodoModel } from './modules/todoModel.js';
+import { UI } from './modules/ui.js';
+
+// Inisialisasi app
+const model = new TodoModel();
+const ui = new UI(model);
+
+// Global error handler untuk unhandled promise rejection
+window.addEventListener('unhandledrejection', e => {
+  console.error('Unhandled rejection:', e.reason);
+  alert('Terjadi error: ' + e.reason.message);
+  e.preventDefault();
+});
+
+console.log('✅ Todo App loaded - ES Modules + LocalStorage + Fetch API');
+
+============================================================
+STEP 8: style.css (Minimal Styling)
+============================================================
+* { box-sizing: border-box; }
+body { font-family: system-ui, sans-serif; max-width: 500px; margin: 2rem auto; padding: 0 1rem; }
+.container { background: #fafafa; padding: 1.5rem; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+h1 { margin: 0 0 1rem; text-align: center; }
+#todo-form { display: flex; gap: 0.5rem; margin-bottom: 1rem; }
+#todo-input { flex: 1; padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px; }
+#todo-form button { padding: 0.5rem 1rem; background: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer; }
+.filters { display: flex; gap: 0.5rem; margin-bottom: 1rem; }
+.filters button { flex: 1; padding: 0.4rem; background: #eee; border: none; border-radius: 4px; cursor: pointer; }
+.filters button.active { background: #007bff; color: white; }
+#todo-list { list-style: none; padding: 0; margin: 0; }
+#todo-list li { display: flex; align-items: center; justify-content: space-between; padding: 0.75rem; border-bottom: 1px solid #eee; gap: 1rem; }
+#todo-list li:last-child { border-bottom: none; }
+#todo-list li.completed .text { text-decoration: line-through; color: #999; }
+#todo-list label { display: flex; align-items: center; gap: 0.5rem; flex: 1; cursor: pointer; }
+.delete { background: #dc3545; color: white; border: none; padding: 0.25rem 0.5rem; border-radius: 3px; cursor: pointer; font-size: 0.8rem; }
+.stats { display: flex; justify-content: space-between; align-items: center; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #eee; }
+#clear-completed { background: #6c757d; color: white; border: none; padding: 0.4rem 0.8rem; border-radius: 4px; cursor: pointer; display: none; }
+
+============================================================
+TESTING CHECKLIST
+============================================================
+□ Buka index.html di browser (pakai Live Server / http-server)
+□ Tambah todo → cek LocalStorage (DevTools Application tab)
+□ Refresh halaman → data persist
+□ Toggle checkbox → update UI + storage
+□ Hapus todo → hilang dari list + storage
+□ Filter buttons (Semua/Aktif/Selesai) berfungsi
+□ "Hapus Selesai" muncul hanya ada completed
+□ Buka 2 tab → tambah di tab 1 → muncul di tab 2 (storage event)
+□ Network tab: lihat simulasi delay & error handling
+□ Console: tidak ada error unhandled
+
+============================================================
+EKSTENSI OPSIONAL (Latihan Mandiri)
+============================================================
+1. Edit inline: double-click text → input → Enter/blur save
+2. Drag & drop reorder (HTML5 Drag API)
+3. Due date + reminder (localStorage + setTimeout)
+4. Categories/tags dengan filter multi-select
+5. PWA: manifest.json + service worker offline
+6. IndexedDB untuk data besar (idb library)
+7. Unit test dengan Vitest/Jest untuk model

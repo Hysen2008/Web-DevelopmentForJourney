@@ -1,0 +1,83 @@
+# REFERENSI - HTML5/CSS3 Official Documentation
+
+## MDN Web Docs (Mozilla Developer Network) - PRIMARY SOURCE
+
+### HTML5 Semantic Elements
+- HTML Elements Reference: https://developer.mozilla.org/en-US/docs/Web/HTML/Element
+- Semantic Elements Guide: https://developer.mozilla.org/en-US/docs/Glossary/Semantics
+- Sectioning Content: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/section
+- Article vs Section: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/article
+- Nav, Header, Footer, Aside: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/nav
+- Main Element: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/main
+
+### CSS Flexbox
+- Flexbox Guide: https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Flexible_Box_Layout
+- Basic Concepts: https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Flexible_Box_Layout/Basic_Concepts_of_Flexbox
+- Aligning Items: https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Flexible_Box_Layout/Aligning_Items_in_a_Flex_Container
+- Ordering Items: https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Flexible_Box_Layout/Ordering_Flex_Items
+- Controlling Ratios: https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Flexible_Box_Layout/Controlling_Ratios_of_Flex_Items
+- Mastering Wrapping: https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Flexible_Box_Layout/Mastering_Wrapping_of_Flex_Items
+- Flex Property: https://developer.mozilla.org/en-US/docs/Web/CSS/flex
+- Gap Property: https://developer.mozilla.org/en-US/docs/Web/CSS/gap
+
+### CSS Grid
+- Grid Layout Guide: https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Grid_Layout
+- Basic Concepts: https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Grid_Layout/Basic_Concepts_of_Grid_Layout
+- Grid Template Areas: https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Grid_Layout/Grid_Template_Areas
+- Line-based Placement: https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Grid_Layout/Line-based_Placement
+- Auto-placement: https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Grid_Layout/Auto-placement_in_Grid_Layout
+- Grid Template Columns: https://developer.mozilla.org/en-US/docs/Web/CSS/grid-template-columns
+- Minmax(): https://developer.mozilla.org/en-US/docs/Web/CSS/minmax
+- Fr Unit: https://developer.mozilla.org/en-US/docs/Web/CSS/fr
+
+### Responsive Design & Media Queries
+- Media Queries: https://developer.mozilla.org/en-US/docs/Web/CSS/Media_Queries
+- Using Media Queries: https://developer.mozilla.org/en-US/docs/Web/CSS/Media_Queries/Using_Media_Queries
+- Responsive Design: https://developer.mozilla.org/en-US/docs/Learn/CSS/CSS_layout/Responsive_Design
+- Viewport Meta Tag: https://developer.mozilla.org/en-US/docs/Web/HTML/Viewport_meta_tag
+- Container Queries: https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Container_Queries
+
+### CSS Units & Sizing
+- CSS Values & Units: https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Values_and_Units
+- Length Units: https://developer.mozilla.org/en-US/docs/Web/CSS/length
+- Viewport Units: https://developer.mozilla.org/en-US/docs/Web/CSS/Viewport_units
+- Clamp(): https://developer.mozilla.org/en-US/docs/Web/CSS/clamp
+- Box Sizing: https://developer.mozilla.org/en-US/docs/Web/CSS/box-sizing
+
+### Web Accessibility (a11y)
+- Accessibility Guide: https://developer.mozilla.org/en-US/docs/Web/Accessibility
+- ARIA: https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA
+- Semantic HTML & a11y: https://developer.mozilla.org/en-US/docs/Web/Accessibility/HTML
+- Color Contrast: https://developer.mozilla.org/en-US/docs/Web/Accessibility/Understanding_WCAG/Perceivable#color_contrast
+- Keyboard Navigation: https://developer.mozilla.org/en-US/docs/Web/Accessibility/Keyboard-navigable_JavaScript_widgets
+- Screen Readers: https://developer.mozilla.org/en-US/docs/Web/Accessibility/Understanding_WCAG/Operable#screen_readers
+- WCAG Guidelines: https://www.w3.org/WAI/WCAG21/quickref/
+
+## W3C Specifications (Authoritative)
+- HTML Living Standard: https://html.spec.whatwg.org/
+- CSS Flexbox Spec: https://www.w3.org/TR/css-flexbox-1/
+- CSS Grid Spec: https://www.w3.org/TR/css-grid-1/
+- Media Queries Level 4: https://www.w3.org/TR/mediaqueries-4/
+- CSS Values Level 4: https://www.w3.org/TR/css-values-4/
+
+## Interactive Learning & References
+- CSS-Tricks Flexbox Guide: https://css-tricks.com/snippets/css/a-guide-to-flexbox/
+- CSS-Tricks Grid Guide: https://css-tricks.com/snippets/css/complete-guide-grid/
+- Flexbox Froggy (Game): https://flexboxfroggy.com/
+- Grid Garden (Game): https://cssgridgarden.com/
+- MDN Learn HTML: https://developer.mozilla.org/en-US/docs/Learn/HTML
+- MDN Learn CSS: https://developer.mozilla.org/en-US/docs/Learn/CSS
+
+## Tools & Validators
+- W3C HTML Validator: https://validator.w3.org/
+- W3C CSS Validator: https://jigsaw.w3.org/css-validator/
+- WAVE Accessibility: https://wave.webaim.org/
+- axe DevTools: https://www.deque.com/axe/devtools/
+- Color Contrast Checker: https://webaim.org/resources/contrastchecker/
+
+## Browser Support (Can I Use)
+- Flexbox: https://caniuse.com/flexbox
+- Grid: https://caniuse.com/css-grid
+- Container Queries: https://caniuse.com/css-container-queries
+- Gap in Flexbox: https://caniuse.com/flexbox-gap
+- Clamp(): https://caniuse.com/css-clamp

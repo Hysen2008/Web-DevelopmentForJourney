@@ -1,0 +1,61 @@
+REFERENSI - React Advanced: Official Documentation & Resources
+==============================================================
+
+DOKUMENTASI RESMI REACT (react.dev)
+-----------------------------------
+Hooks Overview: https://react.dev/learn/reusing-logic-with-custom-hooks
+useState: https://react.dev/reference/react/useState
+useEffect: https://react.dev/reference/react/useEffect | Sync: https://react.dev/learn/synchronizing-with-effects
+useContext: https://react.dev/reference/react/useContext | Deep: https://react.dev/learn/passing-data-deeply-with-context
+useReducer: https://react.dev/reference/react/useReducer | Extract: https://react.dev/learn/extracting-state-logic-into-a-reducer
+useCallback: https://react.dev/reference/react/useCallback
+useMemo: https://react.dev/reference/react/useMemo
+useRef: https://react.dev/reference/react/useRef
+React.memo: https://react.dev/reference/react/memo
+Profiler: https://react.dev/reference/react/Profiler | Perf: https://react.dev/learn/optimizing-performance
+Context Best Practices: https://react.dev/learn/passing-data-deeply-with-context#context-best-practices
+Rules of Hooks: https://react.dev/rules-of-hooks
+You Might Not Need an Effect: https://react.dev/learn/you-might-not-need-an-effect
+
+PERFORMA & OPTIMASI
+-------------------
+Memoization: https://react.dev/learn/memoization
+Virtualized Lists: https://react.dev/learn/optimizing-performance#virtualize-long-lists
+Code Splitting: https://react.dev/learn/code-splitting
+Lazy + Suspense: https://react.dev/reference/react/lazy | https://react.dev/reference/react/Suspense
+Profiling: https://react.dev/learn/optimizing-performance#profiling-components-with-the-devtools-profiler
+Why Did You Render: https://github.com/welldone-software/why-did-you-render
+
+CUSTOM HOOKS & PATTERNS
+-----------------------
+Fetching Data: https://react.dev/learn/synchronizing-with-effects#fetching-data
+Custom Hook Extract: https://react.dev/learn/reusing-logic-with-custom-hooks#extracting-your-own-custom-hook-from-a-component
+useReducer vs useState: https://react.dev/learn/extracting-state-logic-into-a-reducer#comparing-usereducer-and-usestate
+Context + Reducer: https://react.dev/learn/scaling-up-with-reducer-and-context
+
+LIBRARY RECOMMENDATIONS
+-----------------------
+Data Fetching: TanStack Query (https://tanstack.com/query) | SWR (https://swr.vercel.app) | RTK Query (https://redux-toolkit.js.org/rtk-query)
+State: Redux Toolkit (https://redux-toolkit.js.org) | Zustand (https://zustand.pmnd.rs) | Jotai (https://jotai.org)
+Forms: React Hook Form (https://react-hook-form.com) | Formik (https://formik.org)
+Virtualization: @tanstack/react-virtual (https://tanstack.com/virtual) | react-window (https://react-window.vercel.app)
+Testing: @testing-library/react (https://testing-library.com) | Vitest (https://vitest.dev) | Playwright (https://playwright.dev)
+TypeScript: React TS Cheatsheet (https://react-typescript-cheatsheet.netlify.app)
+
+ARTIKEL & RFC LANJUTAN
+----------------------
+Kent C. Dodds: https://kentcdodds.com/blog | Epic React: https://epicreact.dev
+React Patterns: https://reactpatterns.com | react-in-patterns: https://github.com/krasimir/react-in-patterns
+Custom Hooks: react-use (https://github.com/streamich/react-use) | usehooks (https://github.com/uidotdev/usehooks)
+React 18: https://github.com/reactwg/react-18/discussions | Concurrent: https://react.dev/blog/2022/03/29/react-v18.html
+Suspense RFC: https://github.com/reactjs/rfcs/blob/main/text/0013-react-suspense.md
+Hooks RFC: https://github.com/reactjs/rfcs/pull/68
+
+VERIFIKASI CHECKLIST
+--------------------
+[ ] Link HTTPS valid, ke react.dev (bukan reactjs.org)
+[ ] Cover: Hooks, Context, Reducer, Performance, Profiler
+[ ] Library recommended React team/core contributors
+[ ] TypeScript reference included
+[ ] RFC links untuk deep understanding
+[ ] No legacy pre-hooks tutorials

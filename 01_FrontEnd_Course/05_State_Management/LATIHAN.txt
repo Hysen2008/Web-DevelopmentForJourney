@@ -1,0 +1,53 @@
+================================================================================
+                    MODUL 5: STATE MANAGEMENT - LATIHAN
+                    (TanStack Query + Zustand)
+================================================================================
+
+Instruksi: Kerjakan 3 soal mandiri. Gunakan React + Vite + TS.
+Mock API: json-server (db.json) di port 4000.
+
+SOAL 1 - Product Catalog dengan Server State (TanStack Query)
+  Buat halaman katalog produk:
+  - GET /products (list) + GET /products/:id (detail)
+  - useQuery dengan query key factory (qk.products, qk.product(id))
+  - Loading spinner, error state, retry button
+  - Filter kategori via query param: GET /products?category=shoes
+    queryKey: ['products', {category}]
+  - Pagination: page & limit (10 per halaman), tombol Prev/Next
+  - Prefetch halaman berikutnya on hover tombol Next
+  - staleTime 30s, gcTime 5min
+  Deliverable: src/pages/Products.tsx + src/api/products.ts
+
+SOAL 2 - Shopping Cart dengan Client State (Zustand)
+  Buat cart store (Zustand) dengan persist middleware:
+  - State: items: {id, title, price, qty}[]
+  - Actions: addItem, removeItem, updateQty, clear, total() (computed)
+  - Selector granular (hindari re-render berlebih)
+  - Persist hanya items (partialize)
+  - UI: CartDrawer component, badge jumlah item di navbar
+  - Sinkronkan dengan server: tombol "Checkout" pakai useMutation
+    POST /orders, onSuccess -> clear cart + invalidate ['orders']
+  Deliverable: src/store/cartStore.ts + src/components/CartDrawer.tsx
+
+SOAL 3 - Optimistic Update + Auth Store (gabungan)
+  a) Auth store Zustand (persist token, partialize token only):
+     - state: user, token; actions: login(u,t), logout()
+     - axios interceptor: inject Bearer token dari store
+  b) Todo toggle optimistic (lanjut praktikum):
+     - onMutate: cancel, snapshot prev, setQueryData
+     - onError: rollback ke prev
+     - onSettled: invalidate
+     - Tampilkan toast error jika gagal
+  c) Bonus: protected route - redirect ke /login jika !token
+  Deliverable: src/store/authStore.ts + src/api/client.ts + update TodoList.tsx
+
+KRITERIA PENILAIAN:
+  - Pemisahan server vs client state benar
+  - Query key konsisten & deterministik
+  - Selector Zustand granular
+  - Optimistic rollback berfungsi
+  - Tidak ada server data di Zustand
+
+JAWABAN: lihat SOLUSI.txt
+================================================================================
+(End of file)

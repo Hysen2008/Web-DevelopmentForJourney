@@ -1,0 +1,169 @@
+# SOLUSI - HTML5/CSS3 Basics
+
+## Latihan 1: Semantic HTML5 Structure
+```html
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio Saya</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <nav>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">Tentang</a></li>
+        <li><a href="#projects">Proyek</a></li>
+        <li><a href="#contact">Kontak</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home">
+      <h1>Halo, Saya Developer</h1>
+      <p>Membangun web modern & responsif</p>
+    </section>
+
+    <section id="about">
+      <h2>Tentang Saya</h2>
+      <article>
+        <h3>Background</h3>
+        <p>Fresh graduate dengan passion web development...</p>
+      </article>
+    </section>
+
+    <section id="projects">
+      <h2>Proyek Terpilih</h2>
+      <div class="project-grid">
+        <article class="project-card">
+          <h3>E-Commerce</h3>
+          <p>Fullstack MERN stack</p>
+        </article>
+        <article class="project-card">
+          <h3>Task Manager</h3>
+          <p>React + Node.js</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>Hubungi Saya</h2>
+      <form>
+        <label for="email">Email:</label>
+        <input type="email" id="email" required>
+        <label for="message">Pesan:</label>
+        <textarea id="message" required></textarea>
+        <button type="submit">Kirim</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2024 Portfolio Saya</p>
+  </footer>
+</body>
+</html>
+```
+
+## Latihan 2: Flexbox Layout
+```css
+/* styles.css */
+.nav ul {
+  display: flex;
+  justify-content: space-around;
+  list-style: none;
+  padding: 0;
+}
+
+.project-grid {
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.project-card {
+  flex: 1 1 300px;
+  max-width: 400px;
+  padding: 1.5rem;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+
+@media (max-width: 768px) {
+  .project-grid {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+```
+
+## Latihan 3: CSS Grid Layout
+```css
+.page-layout {
+  display: grid;
+  grid-template-areas:
+    "header header"
+    "sidebar main"
+    "footer footer";
+  grid-template-columns: 250px 1fr;
+  grid-template-rows: auto 1fr auto;
+  min-height: 100vh;
+}
+
+header { grid-area: header; }
+aside { grid-area: sidebar; }
+main { grid-area: main; }
+footer { grid-area: footer; }
+
+@media (max-width: 768px) {
+  .page-layout {
+    grid-template-areas:
+      "header"
+      "main"
+      "sidebar"
+      "footer";
+    grid-template-columns: 1fr;
+  }
+}
+```
+
+## Latihan 4: Responsive Media Queries
+```css
+/* Mobile First */
+.container {
+  padding: 1rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+h1 { font-size: 1.5rem; }
+h2 { font-size: 1.25rem; }
+
+/* Tablet */
+@media (min-width: 768px) {
+  .container { padding: 2rem; }
+  h1 { font-size: 2.5rem; }
+  h2 { font-size: 1.75rem; }
+}
+
+/* Desktop */
+@media (min-width: 1024px) {
+  .container { padding: 3rem; }
+  h1 { font-size: 3rem; }
+  h2 { font-size: 2rem; }
+}
+
+/* Utility */
+.img-responsive {
+  max-width: 100%;
+  height: auto;
+}
+```
+
+## Latihan 5: Complete Responsive Page
+Gabungkan semua di atas: semantic HTML + Flexbox (navbar, cards) + CSS Grid (page layout) + Media Queries (breakpoints 768px, 1024px). Test di browser dev tools device toolbar.

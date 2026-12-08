@@ -1,0 +1,2005 @@
+================================================================================
+                    MODUL 1: HTML5 & CSS3 MODERN - PRAKTIKUM
+                    (Hari 1-2 dari Roadmap)
+================================================================================
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                          SETUP PROJECT                                        │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+# 1. Buat folder project
+mkdir landing-page-html-css
+cd landing-page-html-css
+
+# 2. Buat struktur file
+touch index.html styles.css
+
+# 3. Buka di VS Code
+code .
+
+# 4. Install extension "Live Server" di VS Code untuk preview real-time
+#    Klik kanan index.html → "Open with Live Server"
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                         LANGKAH 1: HTML STRUCTURE                             │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+# Buka index.html, paste kode berikut:
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Belajar Web Development - Landing Page Modern">
+    <title>WebDev Learning | Dari Nol Hingga Pro</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- HEADER & NAVIGATION -->
+    <header class="header" role="banner">
+        <nav class="nav container" aria-label="Navigasi utama">
+            <a href="/" class="nav__logo" aria-label="Beranda WebDev Learning">
+                <svg class="nav__logo-icon" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                    <rect width="32" height="32" rx="8" fill="currentColor"/>
+                    <path d="M8 16L14 22L24 10" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span class="nav__logo-text">WebDev<span>Learning</span></span>
+            </a>
+
+            <button class="nav__toggle" aria-expanded="false" aria-controls="nav-menu" aria-label="Buka menu navigasi">
+                <span class="nav__toggle-icon" aria-hidden="true"></span>
+            </button>
+
+            <ul class="nav__menu" id="nav-menu" role="list">
+                <li><a href="#features" class="nav__link">Fitur</a></li>
+                <li><a href="#curriculum" class="nav__link">Kurikulum</a></li>
+                <li><a href="#testimonials" class="nav__link">Testimoni</a></li>
+                <li><a href="#pricing" class="nav__link">Harga</a></li>
+                <li><a href="#contact" class="nav__btn btn btn--primary">Mulai Belajar</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main>
+        <!-- HERO SECTION -->
+        <section class="hero" aria-labelledby="hero-title">
+            <div class="container hero__grid">
+                <div class="hero__content">
+                    <span class="hero__badge">🚀 Baru: Roadmap 21 Hari</span>
+                    <h1 id="hero-title" class="hero__title">
+                        Belajar Web Development<br>
+                        <span class="hero__title-highlight">Dari Nol Hingga Siap Kerja</span>
+                    </h1>
+                    <p class="hero__description">
+                        Kurikulum terstruktur 3 minggu: HTML, CSS, JavaScript, React, Node.js,
+                        Database, Deployment. Gratis, praktis, dan langsung bisa dijual jasa.
+                    </p>
+                    <div class="hero__actions">
+                        <a href="#curriculum" class="btn btn--primary btn--lg">
+                            <span>Mulai Sekarang</span>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <path d="M5 12h14M12 5l7 7-7 7"/>
+                            </svg>
+                        </a>
+                        <a href="#contact" class="btn btn--outline btn--lg">Lihat Kurikulum</a>
+                    </div>
+                    <div class="hero__stats">
+                        <div class="stat">
+                            <span class="stat__number">100%</span>
+                            <span class="stat__label">Gratis</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat__number">21</span>
+                            <span class="stat__label">Hari</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat__number">5+</span>
+                            <span class="stat__label">Project</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero__visual" aria-hidden="true">
+                    <div class="hero__card hero__card--1">
+                        <div class="hero__card-icon">🎯</div>
+                        <h3>Frontend</h3>
+                        <p>React, TypeScript, Tailwind</p>
+                    </div>
+                    <div class="hero__card hero__card--2">
+                        <div class="hero__card-icon">⚙️</div>
+                        <h3>Backend</h3>
+                        <p>Node.js, Prisma, PostgreSQL</p>
+                    </div>
+                    <div class="hero__card hero__card--3">
+                        <div class="hero__card-icon">☁️</div>
+                        <h3>Deploy</h3>
+                        <p>Vercel, Railway, Docker</p>
+                    </div>
+                    <div class="hero__code-preview">
+                        <div class="code-header">
+                            <span class="code-dot"></span>
+                            <span class="code-dot"></span>
+                            <span class="code-dot"></span>
+                            <span class="code-filename">app.tsx</span>
+                        </div>
+                        <pre class="code-content"><code><span class="code-keyword">export</span> <span class="code-keyword">default</span> <span class="code-keyword">function</span> <span class="code-function">App</span>() {
+  <span class="code-keyword">return</span> (
+    <span class="code-tag"><div</span> <span class="code-attr">className</span>=<span class="code-string">"container"</span><span class="code-tag">></span>
+      <span class="code-tag"><h1></span>Hello World!<span class="code-tag"></h1></span>
+    <span class="code-tag"></div></span>
+  );
+}</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FEATURES SECTION -->
+        <section id="features" class="features" aria-labelledby="features-title">
+            <div class="container">
+                <header class="section-header">
+                    <h2 id="features-title" class="section-title">Mengapa Pilih Roadmap Ini?</h2>
+                    <p class="section-description">
+                        Dirancang untuk pemula total, fokus praktik, hasil nyata: project live di portfolio
+                    </p>
+                </header>
+
+                <ul class="features__grid" role="list">
+                    <li class="feature-card">
+                        <div class="feature-card__icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                            </svg>
+                        </div>
+                        <h3 class="feature-card__title">Structured Learning</h3>
+                        <p class="feature-card__description">
+                            Kurikulum bertingkat: Fundamental → Advanced → Production. Tidak melompat-lompat, setiap konsep build di atas konsep sebelumnya.
+                        </p>
+                    </li>
+
+                    <li class="feature-card">
+                        <div class="feature-card__icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+                                <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+                            </svg>
+                        </div>
+                        <h3 class="feature-card__title">Hands-On Practice</h3>
+                        <p class="feature-card__description">
+                            80% coding, 20% teori. Setiap modul punya praktikum step-by-step, latihan mandiri, dan solusi. Belajar sambil bangun portfolio.
+                        </p>
+                    </li>
+
+                    <li class="feature-card">
+                        <div class="feature-card__icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                                <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+                                <line x1="12" y1="22.08" x2="12" y2="12"/>
+                            </svg>
+                        </div>
+                        <h3 class="feature-card__title">Modern Stack 2024</h3>
+                        <p class="feature-card__description">
+                            TypeScript, React 18, Tailwind CSS, Prisma, PostgreSQL, Docker, GitHub Actions. Teknologi yang dipakai perusahaan besar hari ini.
+                        </p>
+                    </li>
+
+                    <li class="feature-card">
+                        <div class="feature-card__icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                                <polyline points="22 4 12 14.01 9 11.01"/>
+                            </svg>
+                        </div>
+                        <h3 class="feature-card__title">Free Resources</h3>
+                        <p class="feature-card__description">
+                            Semua tools & platform gratis: Neon DB, Vercel, Netlify, Railway, GitHub Actions. Zero cost untuk belajar & deploy project.
+                        </p>
+                    </li>
+
+                    <li class="feature-card">
+                        <div class="feature-card__icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                                <circle cx="9" cy="7" r="4"/>
+                                <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
+                            </svg>
+                        </div>
+                        <h3 class="feature-card__title">Community Support</h3>
+                        <p class="feature-card__description">
+                            Diskusi GitHub, code review peer, template proposal klien, pricing guide. Kamu tidak belajar sendirian.
+                        </p>
+                    </li>
+
+                    <li class="feature-card">
+                        <div class="feature-card__icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+                            </svg>
+                        </div>
+                        <h3 class="feature-card__title">Job Ready</h3>
+                        <p class="feature-card__description">
+                            Project akhir: 3 fullstack apps live. Portfolio website, proposal template, contract, pricing guide. Siap apply kerja/freelance.
+                        </p>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- CURRICULUM SECTION -->
+        <section id="curriculum" class="curriculum" aria-labelledby="curriculum-title">
+            <div class="container">
+                <header class="section-header">
+                    <h2 id="curriculum-title" class="section-title">Kurikulum 21 Hari</h2>
+                    <p class="section-description">Roadmap terstruktur dari nol hingga fullstack developer</p>
+                </header>
+
+                <div class="curriculum__tabs" role="tablist" aria-label="Pilih minggu">
+                    <button role="tab" aria-selected="true" aria-controls="week1-panel" id="tab-week1" class="curriculum__tab curriculum__tab--active">Minggu 1: Frontend</button>
+                    <button role="tab" aria-selected="false" aria-controls="week2-panel" id="tab-week2" class="curriculum__tab">Minggu 2: Backend</button>
+                    <button role="tab" aria-selected="false" aria-controls="week3-panel" id="tab-week3" class="curriculum__tab">Minggu 3: Deploy</button>
+                </div>
+
+                <div role="tabpanel" id="week1-panel" aria-labelledby="tab-week1" class="curriculum__panel curriculum__panel--active">
+                    <ul class="curriculum__list" role="list">
+                        <li class="curriculum__day">
+                            <span class="curriculum__day-number">Hari 1-2</span>
+                            <div class="curriculum__day-content">
+                                <h3>HTML5 & CSS3 Modern</h3>
+                                <p>Semantic HTML, Flexbox, Grid, CSS Variables, Responsive Design, Animations</p>
+                                <ul class="curriculum__topics">
+                                    <li>Semantic tags & Accessibility</li>
+                                    <li>Box Model & CSS Variables</li>
+                                    <li>Flexbox & Grid Layout</li>
+                                    <li>Mobile-first Responsive</li>
+                                    <li>Transitions & Keyframes</li>
+                                </ul>
+                            </div>
+                        </li>
+                        <li class="curriculum__day">
+                            <span class="curriculum__day-number">Hari 3-4</span>
+                            <div class="curriculum__day-content">
+                                <h3>JavaScript Modern (ES6+)</h3>
+                                <p>Variables, Functions, DOM, Async/Await, Fetch, Modules, LocalStorage</p>
+                                <ul class="curriculum__topics">
+                                    <li>let/const, Arrow Functions</li>
+                                    <li>Destructuring, Spread/Rest</li>
+                                    <li>Promise, Async/Await, Fetch</li>
+                                    <li>ES Modules (import/export)</li>
+                                    <li>Array Methods (map, filter, reduce)</li>
+                                </ul>
+                            </div>
+                        </li>
+                        <li class="curriculum__day">
+                            <span class="curriculum__day-number">Hari 5-6</span>
+                            <div class="curriculum__day-content">
+                                <h3>React.js Fundamentals</h3>
+                                <p>Components, Props, State, Hooks, Forms, Router, Vite</p>
+                                <ul class="curriculum__topics">
+                                    <li>Function Components & JSX</li>
+                                    <li>useState, useEffect, Custom Hooks</li>
+                                    <li>Controlled Forms & Validation</li>
+                                    <li>React Router v6 (SPA)</li>
+                                    <li>Component Composition</li>
+                                </ul>
+                            </div>
+                        </li>
+                        <li class="curriculum__day">
+                            <span class="curriculum__day-number">Hari 7</span>
+                            <div class="curriculum__day-content">
+                                <h3>Build Tools & Deploy</h3>
+                                <p>Vite, ESLint, Prettier, Git, GitHub, Vercel/Netlify</p>
+                                <ul class="curriculum__topics">
+                                    <li>Vite Config & Env Variables</li>
+                                    <li>Code Quality Tools</li>
+                                    <li>Git Workflow & Conventional Commits</li>
+                                    <li>Deploy ke Vercel (Free)</li>
+                                    <li>Custom Domain Setup</li>
+                                </ul>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div role="tabpanel" id="week2-panel" aria-labelledby="tab-week2" class="curriculum__panel" hidden>
+                    <ul class="curriculum__list" role="list">
+                        <li class="curriculum__day">
+                            <span class="curriculum__day-number">Hari 8-9</span>
+                            <div class="curriculum__day-content">
+                                <h3>Node.js + Express/Fastify</h3>
+                                <p>HTTP, Routing, Middleware, Validation, Error Handling, Security</p>
+                            </div>
+                        </li>
+                        <li class="curriculum__day">
+                            <span class="curriculum__day-number">Hari 10-11</span>
+                            <div class="curriculum__day-content">
+                                <h3>Database: PostgreSQL + Prisma</h3>
+                                <p>Schema, Migration, Relations, CRUD, Query Optimization</p>
+                            </div>
+                        </li>
+                        <li class="curriculum__day">
+                            <span class="curriculum__day-number">Hari 12</span>
+                            <div class="curriculum__day-content">
+                                <h3>Authentication (JWT)</h3>
+                                <p>Register, Login, Access/Refresh Token, RBAC, Protected Routes</p>
+                            </div>
+                        </li>
+                        <li class="curriculum__day">
+                            <span class="curriculum__day-number">Hari 13-14</span>
+                            <div class="curriculum__day-content">
+                                <h3>API Design & Fullstack Integration</h3>
+                                <p>RESTful, Pagination, React Query, Error Boundaries, E2E Testing</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div role="tabpanel" id="week3-panel" aria-labelledby="tab-week3" class="curriculum__panel" hidden>
+                    <ul class="curriculum__list" role="list">
+                        <li class="curriculum__day">
+                            <span class="curriculum__day-number">Hari 15-16</span>
+                            <div class="curriculum__day-content">
+                                <h3>Docker & Cloud Platform</h3>
+                                <p>Dockerfile, docker-compose, Railway, Render, Neon, Vercel</p>
+                            </div>
+                        </li>
+                        <li class="curriculum__day">
+                            <span class="curriculum__day-number">Hari 17</span>
+                            <div class="curriculum__day-content">
+                                <h3>CI/CD GitHub Actions</h3>
+                                <p>Auto test, build, deploy, Preview deployments, Secrets</p>
+                            </div>
+                        </li>
+                        <li class="curriculum__day">
+                            <span class="curriculum__day-number">Hari 18</span>
+                            <div class="curriculum__day-content">
+                                <h3>Production Hardening</h3>
+                                <p>SSL, Security Headers, Rate Limit, Monitoring, Backup</p>
+                            </div>
+                        </li>
+                        <li class="curriculum__day">
+                            <span class="curriculum__day-number">Hari 19-21</span>
+                            <div class="curriculum__day-content">
+                                <h3>Real Projects & Business</h3>
+                                <p>3 Project Portfolio, Proposal, Contract, Pricing, Client Workflow</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- TESTIMONIALS SECTION -->
+        <section id="testimonials" class="testimonials" aria-labelledby="testimonials-title">
+            <div class="container">
+                <header class="section-header">
+                    <h2 id="testimonials-title" class="section-title">Kata Para Peserta</h2>
+                    <p class="section-description">Feedback nyata dari yang sudah mengikuti roadmap ini</p>
+                </header>
+
+                <div class="testimonials__slider" role="region" aria-label="Testimoni peserta">
+                    <div class="testimonials__track">
+                        <article class="testimonial-card">
+                            <div class="testimonial-card__stars" aria-label="Rating 5 bintang">
+                                <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            </div>
+                            <blockquote class="testimonial-card__quote">
+                                "Dalam 3 minggu saya dari nol coding sampai punya 3 project live di Vercel.
+                                Kurikulum-nya jelas, gak melompat-lompat. Sekarang sudah dapat project freelance pertama!"
+                            </blockquote>
+                            <footer class="testimonial-card__author">
+                                <div class="testimonial-card__avatar" aria-hidden="true">AR</div>
+                                <div>
+                                    <cite class="testimonial-card__name">Andi Rahmat</cite>
+                                    <p class="testimonial-card__role">Fresh Graduate → Junior Developer</p>
+                                </div>
+                            </footer>
+                        </article>
+
+                        <article class="testimonial-card">
+                            <div class="testimonial-card__stars" aria-label="Rating 5 bintang">
+                                <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            </div>
+                            <blockquote class="testimonial-card__quote">
+                                "Bagian backend & deployment-nya paling membantu. Dulu pusing deploy, sekarang paham Docker,
+                                CI/CD, sampai monitoring. Template proposal & contract-nya langsung dipakai untuk klien."
+                            </blockquote>
+                            <footer class="testimonial-card__author">
+                                <div class="testimonial-card__avatar" aria-hidden="true">SW</div>
+                                <div>
+                                    <cite class="testimonial-card__name">Siti Wulandari</cite>
+                                    <p class="testimonial-card__role">Career Switcher → Freelance Web Dev</p>
+                                </div>
+                            </footer>
+                        </article>
+
+                        <article class="testimonial-card">
+                            <div class="testimonial-card__stars" aria-label="Rating 5 bintang">
+                                <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                                <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            </div>
+                            <blockquote class="testimonial-card__quote">
+                                "TypeScript dari awal bikin terbiasa. Pas interview kerja, soal type safety jadi gampang.
+                                Gratis tapi kualitasnya bayar mahal. Recommended banget buat yang serius jadi web dev."
+                            </blockquote>
+                            <footer class="testimonial-card__author">
+                                <div class="testimonial-card__avatar" aria-hidden="true">BP</div>
+                                <div>
+                                    <cite class="testimonial-card__name">Budi Prasetyo</cite>
+                                    <p class="testimonial-card__role">Marketing → Fullstack Developer</p>
+                                </div>
+                            </footer>
+                        </article>
+                    </div>
+
+                    <div class="testimonials__controls" aria-label="Navigasi testimoni">
+                        <button class="testimonials__btn testimonials__btn--prev" aria-label="Testimoni sebelumnya">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <path d="M15 18l-6-6 6-6"/>
+                            </svg>
+                        </button>
+                        <div class="testimonials__dots" role="tablist" aria-label="Pilih testimoni">
+                            <button role="tab" aria-selected="true" aria-label="Testimoni 1" class="testimonials__dot testimonials__dot--active"></button>
+                            <button role="tab" aria-selected="false" aria-label="Testimoni 2" class="testimonials__dot"></button>
+                            <button role="tab" aria-selected="false" aria-label="Testimoni 3" class="testimonials__dot"></button>
+                        </div>
+                        <button class="testimonials__btn testimonials__btn--next" aria-label="Testimoni selanjutnya">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <path d="M9 18l6-6-6-6"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PRICING SECTION -->
+        <section id="pricing" class="pricing" aria-labelledby="pricing-title">
+            <div class="container">
+                <header class="section-header">
+                    <h2 id="pricing-title" class="section-title">Investasi Diri Anda</h2>
+                    <p class="section-description">Gratis selamanya. Tidak ada biaya tersembunyi. Tidak perlu kartu kredit.</p>
+                </header>
+
+                <div class="pricing__toggle">
+                    <span>Mingguan</span>
+                    <label class="toggle-switch" for="billing-toggle">
+                        <input type="checkbox" id="billing-toggle" role="switch" aria-label="Beralih ke bulanan">
+                        <span class="toggle-switch__slider"></span>
+                    </label>
+                    <span>Bulanan <span class="badge badge--success">Hemat 20%</span></span>
+                </div>
+
+                <ul class="pricing__grid" role="list">
+                    <li class="pricing-card">
+                        <header class="pricing-card__header">
+                            <h3 class="pricing-card__name">Starter</h3>
+                            <p class="pricing-card__desc">Untuk pemula yang ingin mencoba</p>
+                        </header>
+                        <div class="pricing-card__price">
+                            <span class="pricing-card__currency">Rp</span>
+                            <span class="pricing-card__amount">0</span>
+                            <span class="pricing-card__period">/selamanya</span>
+                        </div>
+                        <ul class="pricing-card__features" role="list">
+                            <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Akses kurikulum lengkap 21 hari</li>
+                            <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> 5+ Project portfolio</li>
+                            <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Free hosting & database</li>
+                            <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> GitHub community access</li>
+                            <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Template proposal & contract</li>
+                        </ul>
+                        <button class="btn btn--outline btn--block pricing-card__cta">Mulai Gratis</button>
+                    </li>
+
+                    <li class="pricing-card pricing-card--popular">
+                        <div class="pricing-card__badge">Populer</div>
+                        <header class="pricing-card__header">
+                            <h3 class="pricing-card__name">Pro</h3>
+                            <p class="pricing-card__desc">Untuk yang serius karir web dev</p>
+                        </header>
+                        <div class="pricing-card__price">
+                            <span class="pricing-card__currency">Rp</span>
+                            <span class="pricing-card__amount">0</span>
+                            <span class="pricing-card__period">/selamanya</span>
+                        </div>
+                        <ul class="pricing-card__features" role="list">
+                            <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Semua fitur Starter</li>
+                            <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Code review mingguan</li>
+                            <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Mentoring 1-on-1 (bulanan)</li>
+                            <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Job referral network</li>
+                            <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Lifetime updates</li>
+                        </ul>
+                        <button class="btn btn--primary btn--block pricing-card__cta">Gabung Pro</button>
+                    </li>
+
+                    <li class="pricing-card">
+                        <header class="pricing-card__header">
+                            <h3 class="pricing-card__name">Team</h3>
+                            <p class="pricing-card__desc">Untuk tim/kelompok belajar bersama</p>
+                        </header>
+                        <div class="pricing-card__price">
+                            <span class="pricing-card__currency">Rp</span>
+                            <span class="pricing-card__amount">0</span>
+                            <span class="pricing-card__period">/selamanya</span>
+                        </div>
+                        <ul class="pricing-card__features" role="list">
+                            <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Semua fitur Pro</li>
+                            <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Private Discord channel</li>
+                            <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Team progress dashboard</li>
+                            <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Custom project assignment</li>
+                            <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Priority support</li>
+                        </ul>
+                        <button class="btn btn--outline btn--block pricing-card__cta">Buat Tim</button>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- CTA SECTION -->
+        <section id="contact" class="cta" aria-labelledby="cta-title">
+            <div class="container">
+                <div class="cta__card">
+                    <h2 id="cta-title" class="cta__title">Siap Memulai Perjalanan Web Dev Anda?</h2>
+                    <p class="cta__description">
+                        Gabung ribuan learner yang sudah mulai dari nol. Roadmap gratis, komunitas support, project real.
+                    </p>
+                    <form class="cta__form" action="#"
+                          onsubmit="event.preventDefault(); alert('Terima kasih! Cek email untuk link akses. (Demo only)')">
+                        <div class="form-group">
+                            <label for="email-cta" class="visually-hidden">Email Anda</label>
+                            <input type="email" id="email-cta" name="email" placeholder="Masukkan email Anda"
+                                   required autocomplete="email" class="form-input">
+                        </div>
+                        <button type="submit" class="btn btn--primary btn--lg">Mulai Belajar Gratis →</button>
+                        <p class="cta__disclaimer">Tidak ada spam. Unsubscribe kapan saja. <a href="#">Privacy Policy</a></p>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer" role="contentinfo">
+        <div class="container">
+            <div class="footer__grid">
+                <div class="footer__brand">
+                    <a href="/" class="footer__logo" aria-label="Beranda WebDev Learning">
+                        <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                            <rect width="32" height="32" rx="8" fill="currentColor"/>
+                            <path d="M8 16L14 22L24 10" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <span>WebDev<span>Learning</span></span>
+                    </a>
+                    <p class="footer__tagline">Belajar web development dari nol hingga siap kerja. Gratis, terstruktur, praktis.</p>
+                    <div class="footer__social" role="list" aria-label="Media sosial">
+                        <a href="#" class="footer__social-link" aria-label="GitHub">
+                            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.536-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+                        </a>
+                        <a href="#" class="footer__social-link" aria-label="Twitter">
+                            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"/></svg>
+                        </a>
+                        <a href="#" class="footer__social-link" aria-label="LinkedIn">
+                            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2zM4 6a2 2 0 100-4 2 2 0 000 4z"/></svg>
+                        </a>
+                        <a href="#" class="footer__social-link" aria-label="YouTube">
+                            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.54 6.42a2.78 2.78 0 00-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 00-1.94 2A29 29 0 001 11.75a29 29 0 00.46 5.33A2.78 2.78 0 003.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 001.94-2 29 29 0 00.46-5.33 29 29 0 00-.46-5.33zM10 15.5l6-3.5-6-3.5v7z"/></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <nav class="footer__nav" aria-label="Navigasi footer">
+                    <div class="footer__nav-col">
+                        <h4>Kurikulum</h4>
+                        <ul role="list">
+                            <li><a href="#features">Fitur</a></li>
+                            <li><a href="#curriculum">Roadmap 21 Hari</a></li>
+                            <li><a href="#">Frontend Course</a></li>
+                            <li><a href="#">Backend Course</a></li>
+                            <li><a href="#">Deployment Course</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer__nav-col">
+                        <h4>Resources</h4>
+                        <ul role="list">
+                            <li><a href="#">Free Database (Neon)</a></li>
+                            <li><a href="#">Free Hosting (Vercel)</a></li>
+                            <li><a href="#">GitHub Templates</a></li>
+                            <li><a href="#">VS Code Setup</a></li>
+                            <li><a href="#">Cheatsheets</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer__nav-col">
+                        <h4>Komunitas</h4>
+                        <ul role="list">
+                            <li><a href="#">GitHub Discussions</a></li>
+                            <li><a href="#">Code Review</a></li>
+                            <li><a href="#">Project Showcase</a></li>
+                            <li><a href="#">Job Board</a></li>
+                            <li><a href="#">Mentorship</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer__nav-col">
+                        <h4>Legal</h4>
+                        <ul role="list">
+                            <li><a href="#">Privacy Policy</a></li>
+                            <li><a href="#">Terms of Service</a></li>
+                            <li><a href="#">Cookie Policy</a></li>
+                            <li><a href="#">Accessibility</a></li>
+                        </ul>
+                    </div>
+                </nav>
+            </div>
+
+            <div class="footer__bottom">
+                <p class="footer__copyright">&copy; 2024 WebDev Learning. Dibangun dengan ❤️ untuk komunitas developer Indonesia.</p>
+                <p class="footer__made">Made with HTML, CSS, & JavaScript • Deployed on Vercel • Open Source</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript untuk interaktivitas sederhana -->
+    <script>
+        // Mobile menu toggle
+        const navToggle = document.querySelector('.nav__toggle');
+        const navMenu = document.querySelector('.nav__menu');
+
+        navToggle.addEventListener('click', () => {
+            const isExpanded = navToggle.getAttribute('aria-expanded') === 'true';
+            navToggle.setAttribute('aria-expanded', !isExpanded);
+            navMenu.classList.toggle('nav__menu--open');
+        });
+
+        // Close menu on link click
+        document.querySelectorAll('.nav__link').forEach(link => {
+            link.addEventListener('click', () => {
+                navToggle.setAttribute('aria-expanded', 'false');
+                navMenu.classList.remove('nav__menu--open');
+            });
+        });
+
+        // Curriculum tabs
+        const tabs = document.querySelectorAll('.curriculum__tab');
+        const panels = document.querySelectorAll('.curriculum__panel');
+
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                tabs.forEach(t => t.classList.remove('curriculum__tab--active'));
+                panels.forEach(p => p.hidden = true);
+
+                tab.classList.add('curriculum__tab--active');
+                const panelId = tab.getAttribute('aria-controls');
+                document.getElementById(panelId).hidden = false;
+            });
+        });
+
+        // Testimonials slider (simple)
+        const testimonialTrack = document.querySelector('.testimonials__track');
+        const testimonialDots = document.querySelectorAll('.testimonials__dot');
+        let currentTestimonial = 0;
+
+        function showTestimonial(index) {
+            testimonialTrack.style.transform = `translateX(-${index * 100}%)`;
+            testimonialDots.forEach((dot, i) => {
+                dot.setAttribute('aria-selected', i === index);
+                dot.classList.toggle('testimonials__dot--active', i === index);
+            });
+            currentTestimonial = index;
+        }
+
+        document.querySelector('.testimonials__btn--next').addEventListener('click', () => {
+            showTestimonial((currentTestimonial + 1) % testimonialDots.length);
+        });
+
+        document.querySelector('.testimonials__btn--prev').addEventListener('click', () => {
+            showTestimonial((currentTestimonial - 1 + testimonialDots.length) % testimonialDots.length);
+        });
+
+        testimonialDots.forEach((dot, i) => {
+            dot.addEventListener('click', () => showTestimonial(i));
+        });
+
+        // Auto-slide testimonials
+        setInterval(() => {
+            showTestimonial((currentTestimonial + 1) % testimonialDots.length);
+        }, 5000);
+    </script>
+</body>
+</html>
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│                         LANGKAH 2: CSS STYLES                                 │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+# Buka styles.css, paste kode berikut:
+
+/* ==========================================================================
+   RESET & BASE
+   ========================================================================== */
+
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    /* Colors - Light Mode */
+    --color-primary: #2563eb;
+    --color-primary-hover: #1d4ed8;
+    --color-primary-light: #dbeafe;
+    --color-secondary: #64748b;
+    --color-success: #059669;
+    --color-success-light: #d1fae5;
+    --color-error: #dc2626;
+    --color-error-light: #fee2e2;
+    --color-warning: #d97706;
+    --color-warning-light: #fef3c7;
+
+    --color-bg: #ffffff;
+    --color-bg-secondary: #f8fafc;
+    --color-bg-tertiary: #f1f5f9;
+    --color-text: #0f172a;
+    --color-text-secondary: #334155;
+    --color-text-muted: #64748b;
+    --color-border: #e2e8f0;
+    --color-border-focus: #2563eb;
+
+    /* Spacing (8px base) */
+    --space-1: 0.25rem;   /* 4px */
+    --space-2: 0.5rem;    /* 8px */
+    --space-3: 0.75rem;   /* 12px */
+    --space-4: 1rem;      /* 16px */
+    --space-5: 1.25rem;   /* 20px */
+    --space-6: 1.5rem;    /* 24px */
+    --space-8: 2rem;      /* 32px */
+    --space-10: 2.5rem;   /* 40px */
+    --space-12: 3rem;     /* 48px */
+    --space-16: 4rem;     /* 64px */
+    --space-20: 5rem;     /* 80px */
+    --space-24: 6rem;     /* 96px */
+
+    /* Typography */
+    --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, 'Fira Code', monospace;
+
+    --text-xs: 0.75rem;    /* 12px */
+    --text-sm: 0.875rem;   /* 14px */
+    --text-base: 1rem;     /* 16px */
+    --text-lg: 1.125rem;   /* 18px */
+    --text-xl: 1.25rem;    /* 20px */
+    --text-2xl: 1.5rem;    /* 24px */
+    --text-3xl: 1.875rem;  /* 30px */
+    --text-4xl: 2.25rem;   /* 36px */
+    --text-5xl: 3rem;      /* 48px */
+    --text-6xl: 3.75rem;   /* 60px */
+
+    --font-normal: 400;
+    --font-medium: 500;
+    --font-semibold: 600;
+    --font-bold: 700;
+
+    --leading-tight: 1.1;
+    --leading-normal: 1.5;
+    --leading-relaxed: 1.625;
+
+    /* Border Radius */
+    --radius-sm: 0.25rem;
+    --radius-md: 0.375rem;
+    --radius-lg: 0.5rem;
+    --radius-xl: 0.75rem;
+    --radius-2xl: 1rem;
+    --radius-full: 9999px;
+
+    /* Shadows */
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+    --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+    --shadow-2xl: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+
+    /* Transitions */
+    --transition-fast: 150ms ease;
+    --transition-normal: 250ms ease;
+    --transition-slow: 350ms ease;
+
+    /* Z-index */
+    --z-dropdown: 100;
+    --z-sticky: 200;
+    --z-fixed: 300;
+    --z-modal-backdrop: 400;
+    --z-modal: 500;
+    --z-popover: 600;
+    --z-tooltip: 700;
+
+    /* Container */
+    --container-max: 1280px;
+    --container-padding: 1.5rem;
+
+    /* Header height */
+    --header-height: 72px;
+}
+
+/* Dark Mode */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --color-primary: #3b82f6;
+        --color-primary-hover: #60a5fa;
+        --color-primary-light: #1e3a5f;
+        --color-secondary: #94a3b8;
+        --color-success: #10b981;
+        --color-success-light: #064e3b;
+        --color-error: #ef4444;
+        --color-error-light: #7f1d1d;
+        --color-warning: #f59e0b;
+        --color-warning-light: #78350f;
+
+        --color-bg: #0f172a;
+        --color-bg-secondary: #1e293b;
+        --color-bg-tertiary: #334155;
+        --color-text: #f8fafc;
+        --color-text-secondary: #e2e8f0;
+        --color-text-muted: #94a3b8;
+        --color-border: #334155;
+        --color-border-focus: #3b82f6;
+    }
+}
+
+html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+body {
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    line-height: var(--leading-normal);
+    color: var(--color-text);
+    background-color: var(--color-bg);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+img, picture, video, canvas, svg {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+input, button, textarea, select {
+    font: inherit;
+    color: inherit;
+}
+
+a {
+    color: var(--color-primary);
+    text-decoration: none;
+    transition: color var(--transition-fast);
+}
+
+a:hover {
+    color: var(--color-primary-hover);
+}
+
+ul, ol {
+    list-style: none;
+}
+
+/* Focus visible untuk accessibility */
+:focus-visible {
+    outline: 2px solid var(--color-border-focus);
+    outline-offset: 2px;
+}
+
+/* Visually hidden - untuk screen readers */
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Container */
+.container {
+    width: 100%;
+    max-width: var(--container-max);
+    margin: 0 auto;
+    padding: 0 var(--container-padding);
+}
+
+/* ==========================================================================
+   TYPOGRAPHY UTILITIES
+   ========================================================================== */
+
+h1, h2, h3, h4, h5, h6 {
+    font-weight: var(--font-bold);
+    line-height: var(--leading-tight);
+    color: var(--color-text);
+}
+
+h1 { font-size: clamp(var(--text-3xl), 5vw, var(--text-5xl)); }
+h2 { font-size: clamp(var(--text-2xl), 4vw, var(--text-4xl)); }
+h3 { font-size: clamp(var(--text-xl), 3vw, var(--text-3xl)); }
+h4 { font-size: clamp(var(--text-lg), 2.5vw, var(--text-2xl)); }
+
+.section-title { text-align: center; }
+.section-description {
+    text-align: center;
+    color: var(--color-text-muted);
+    font-size: var(--text-lg);
+    max-width: 60ch;
+    margin: var(--space-3) auto 0;
+}
+
+/* ==========================================================================
+   BUTTONS
+   ========================================================================== */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    padding: var(--space-3) var(--space-6);
+    font-size: var(--text-sm);
+    font-weight: var(--font-medium);
+    border-radius: var(--radius-lg);
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    white-space: nowrap;
+    text-decoration: none;
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.btn--primary {
+    background-color: var(--color-primary);
+    color: white;
+    border-color: var(--color-primary);
+}
+
+.btn--primary:hover:not(:disabled) {
+    background-color: var(--color-primary-hover);
+    border-color: var(--color-primary-hover);
+    color: white;
+}
+
+.btn--outline {
+    background-color: transparent;
+    color: var(--color-primary);
+    border-color: var(--color-primary);
+}
+
+.btn--outline:hover:not(:disabled) {
+    background-color: var(--color-primary-light);
+    color: var(--color-primary-hover);
+}
+
+.btn--secondary {
+    background-color: var(--color-bg-tertiary);
+    color: var(--color-text);
+    border-color: var(--color-border);
+}
+
+.btn--secondary:hover:not(:disabled) {
+    background-color: var(--color-border);
+}
+
+.btn--ghost {
+    background-color: transparent;
+    color: var(--color-text-secondary);
+    border-color: transparent;
+}
+
+.btn--ghost:hover:not(:disabled) {
+    background-color: var(--color-bg-tertiary);
+}
+
+.btn--lg {
+    padding: var(--space-4) var(--space-8);
+    font-size: var(--text-base);
+}
+
+.btn--sm {
+    padding: var(--space-2) var(--space-4);
+    font-size: var(--text-xs);
+}
+
+.btn--block {
+    width: 100%;
+}
+
+.btn svg {
+    width: 1.25em;
+    height: 1.25em;
+    flex-shrink: 0;
+}
+
+/* ==========================================================================
+   HEADER & NAVIGATION
+   ========================================================================== */
+
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: var(--header-height);
+    background-color: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--color-border);
+    z-index: var(--z-fixed);
+}
+
+@media (prefers-color-scheme: dark) {
+    .header {
+        background-color: rgba(15, 23, 42, 0.9);
+    }
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 100%;
+    gap: var(--space-4);
+}
+
+.nav__logo {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--text-xl);
+    font-weight: var(--font-bold);
+    color: var(--color-text);
+    text-decoration: none;
+    flex-shrink: 0;
+}
+
+.nav__logo:hover { color: var(--color-primary); }
+
+.nav__logo-icon {
+    width: 36px;
+    height: 36px;
+    color: var(--color-primary);
+}
+
+.nav__logo-text span { color: var(--color-primary); }
+
+.nav__menu {
+    display: flex;
+    align-items: center;
+    gap: var(--space-6);
+}
+
+.nav__link {
+    font-size: var(--text-sm);
+    font-weight: var(--font-medium);
+    color: var(--color-text-secondary);
+    padding: var(--space-1) 0;
+    position: relative;
+}
+
+.nav__link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--color-primary);
+    transition: width var(--transition-normal);
+}
+
+.nav__link:hover {
+    color: var(--color-primary);
+}
+
+.nav__link:hover::after { width: 100%; }
+
+.nav__btn { margin-left: var(--space-2); }
+
+.nav__toggle {
+    display: none;
+    width: 44px;
+    height: 44px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    position: relative;
+}
+
+.nav__toggle-icon,
+.nav__toggle-icon::before,
+.nav__toggle-icon::after {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background-color: var(--color-text);
+    border-radius: 2px;
+    transition: all var(--transition-normal);
+    position: absolute;
+    left: 10px;
+}
+
+.nav__toggle-icon { top: 50%; transform: translateY(-50%); }
+.nav__toggle-icon::before { content: ''; top: -7px; }
+.nav__toggle-icon::after { content: ''; bottom: -7px; }
+
+.nav__toggle[aria-expanded="true"] .nav__toggle-icon { background: transparent; }
+.nav__toggle[aria-expanded="true"] .nav__toggle-icon::before {
+    top: 0; transform: rotate(45deg);
+}
+.nav__toggle[aria-expanded="true"] .nav__toggle-icon::after {
+    bottom: 0; transform: rotate(-45deg);
+}
+
+/* ==========================================================================
+   HERO SECTION
+   ========================================================================== */
+
+.hero {
+    padding: calc(var(--header-height) + var(--space-16)) 0 var(--space-20);
+}
+
+.hero__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-12);
+    align-items: center;
+}
+
+.hero__badge {
+    display: inline-block;
+    padding: var(--space-1) var(--space-3);
+    font-size: var(--text-xs);
+    font-weight: var(--font-medium);
+    color: var(--color-primary);
+    background-color: var(--color-primary-light);
+    border-radius: var(--radius-full);
+    margin-bottom: var(--space-4);
+    animation: fadeInUp var(--transition-slow) ease-out;
+}
+
+.hero__title {
+    font-size: clamp(var(--text-3xl), 5vw, var(--text-5xl));
+    line-height: 1.1;
+    margin-bottom: var(--space-4);
+}
+
+.hero__title-highlight {
+    color: var(--color-primary);
+    background: linear-gradient(135deg, var(--color-primary), #7c3aed);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.hero__description {
+    font-size: var(--text-lg);
+    color: var(--color-text-muted);
+    line-height: var(--leading-relaxed);
+    margin-bottom: var(--space-6);
+    max-width: 55ch;
+}
+
+.hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-bottom: var(--space-8);
+}
+
+.hero__stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-8);
+    padding-top: var(--space-6);
+    border-top: 1px solid var(--color-border);
+}
+
+.stat {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+}
+
+.stat__number {
+    font-size: var(--text-2xl);
+    font-weight: var(--font-bold);
+    color: var(--color-text);
+    line-height: 1;
+}
+
+.stat__label {
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.hero__visual { position: relative; }
+
+.hero__card {
+    position: absolute;
+    padding: var(--space-4);
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-lg);
+    min-width: 180px;
+    animation: fadeInUp var(--transition-slow) ease-out backwards;
+}
+
+.hero__card--1 { top: -20px; left: -20px; animation-delay: 100ms; }
+.hero__card--2 { top: 40%; right: -30px; animation-delay: 200ms; }
+.hero__card--3 { bottom: -20px; left: 20%; animation-delay: 300ms; }
+
+.hero__card-icon {
+    font-size: var(--text-2xl);
+    margin-bottom: var(--space-2);
+}
+
+.hero__card h3 { font-size: var(--text-base); margin-bottom: var(--space-1); }
+.hero__card p { font-size: var(--text-xs); color: var(--color-text-muted); }
+
+.hero__code-preview {
+    background: #1e1e1e;
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    box-shadow: var(--shadow-2xl);
+    max-width: 480px;
+    margin: 0 auto;
+}
+
+.code-header {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-3) var(--space-4);
+    background: #2d2d2d;
+    border-bottom: 1px solid #3d3d3d;
+}
+
+.code-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #ff5f57;
+}
+
+.code-dot:nth-child(2) { background: #ffbd2e; }
+.code-dot:nth-child(3) { background: #28ca42; }
+
+.code-filename {
+    font-size: var(--text-xs);
+    color: #999;
+    font-family: var(--font-mono);
+    margin-left: auto;
+}
+
+.code-content {
+    padding: var(--space-4);
+    overflow-x: auto;
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    line-height: 1.6;
+    color: #d4d4d4;
+}
+
+.code-keyword { color: #c586c0; }
+.code-function { color: #dcdcaa; }
+.code-tag { color: #569cd6; }
+.code-attr { color: #9cdcfe; }
+.code-string { color: #ce9178; }
+
+/* ==========================================================================
+   FEATURES SECTION
+   ========================================================================== */
+
+.features { padding: var(--space-20) 0; background: var(--color-bg-secondary); }
+
+.features__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+    margin-top: var(--space-10);
+}
+
+.feature-card {
+    padding: var(--space-6);
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    transition: all var(--transition-normal);
+}
+
+.feature-card:hover {
+    border-color: var(--color-primary);
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-4px);
+}
+
+.feature-card__icon {
+    display: inline-flex;
+    width: 48px;
+    height: 48px;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-primary-light);
+    color: var(--color-primary);
+    border-radius: var(--radius-lg);
+    margin-bottom: var(--space-4);
+}
+
+.feature-card__icon svg { width: 24px; height: 24px; }
+
+.feature-card__title { font-size: var(--text-lg); margin-bottom: var(--space-2); }
+
+.feature-card__description {
+    color: var(--color-text-muted);
+    line-height: var(--leading-relaxed);
+}
+
+/* ==========================================================================
+   CURRICULUM SECTION
+   ========================================================================== */
+
+.curriculum { padding: var(--space-20) 0; }
+
+.curriculum__tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    justify-content: center;
+    margin-top: var(--space-8);
+    margin-bottom: var(--space-10);
+}
+
+.curriculum__tab {
+    padding: var(--space-3) var(--space-6);
+    font-size: var(--text-sm);
+    font-weight: var(--font-medium);
+    color: var(--color-text-muted);
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-full);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.curriculum__tab:hover {
+    color: var(--color-primary);
+    border-color: var(--color-primary);
+}
+
+.curriculum__tab--active {
+    color: white;
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+}
+
+.curriculum__panel { animation: fadeInUp var(--transition-normal) ease-out; }
+
+.curriculum__list { display: flex; flex-direction: column; gap: var(--space-4); }
+
+.curriculum__day {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: var(--space-4) var(--space-6);
+    padding: var(--space-5);
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    transition: all var(--transition-fast);
+}
+
+.curriculum__day:hover { border-color: var(--color-primary-light); }
+
+.curriculum__day-number {
+    font-size: var(--text-sm);
+    font-weight: var(--font-semibold);
+    color: var(--color-primary);
+    background: var(--color-primary-light);
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-md);
+    align-self: start;
+    white-space: nowrap;
+}
+
+.curriculum__day-content h3 { font-size: var(--text-base); margin-bottom: var(--space-1); }
+.curriculum__day-content > p { color: var(--color-text-muted); font-size: var(--text-sm); margin-bottom: var(--space-3); }
+
+.curriculum__topics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+}
+
+.curriculum__topics li {
+    font-size: var(--text-xs);
+    color: var(--color-text-secondary);
+    background: var(--color-bg-tertiary);
+    padding: var(--space-1) var(--space-3);
+    border-radius: var(--radius-full);
+}
+
+/* ==========================================================================
+   TESTIMONIALS SECTION
+   ========================================================================== */
+
+.testimonials { padding: var(--space-20) 0; background: var(--color-bg-secondary); }
+
+.testimonials__slider { overflow: hidden; margin-top: var(--space-10); }
+
+.testimonials__track {
+    display: flex;
+    transition: transform var(--transition-slow) ease-out;
+    width: 300%;
+}
+
+.testimonial-card {
+    flex: 0 0 33.333%;
+    padding: var(--space-6);
+    display: flex;
+    flex-direction: column;
+}
+
+.testimonial-card__stars {
+    display: flex;
+    gap: var(--space-1);
+    color: #fbbf24;
+    margin-bottom: var(--space-4);
+}
+
+.testimonial-card__stars svg { width: 20px; height: 20px; }
+
+.testimonial-card__quote {
+    font-size: var(--text-lg);
+    line-height: var(--leading-relaxed);
+    color: var(--color-text-secondary);
+    margin-bottom: var(--space-6);
+    flex: 1;
+}
+
+.testimonial-card__author {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+}
+
+.testimonial-card__avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: var(--radius-full);
+    background: linear-gradient(135deg, var(--color-primary), #7c3aed);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: var(--font-bold);
+    font-size: var(--text-sm);
+    flex-shrink: 0;
+}
+
+.testimonial-card__name { font-style: normal; font-weight: var(--font-semibold); }
+.testimonial-card__role { font-size: var(--text-sm); color: var(--color-text-muted); }
+
+.testimonials__controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-4);
+    margin-top: var(--space-8);
+}
+
+.testimonials__btn {
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-full);
+    color: var(--color-text-secondary);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.testimonials__btn:hover {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    color: white;
+}
+
+.testimonials__btn svg { width: 20px; height: 20px; }
+
+.testimonials__dots {
+    display: flex;
+    gap: var(--space-2);
+}
+
+.testimonials__dot {
+    width: 10px;
+    height: 10px;
+    border-radius: var(--radius-full);
+    background: var(--color-border);
+    border: none;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.testimonials__dot:hover { background: var(--color-primary); }
+
+.testimonials__dot--active {
+    background: var(--color-primary);
+    width: 28px;
+    border-radius: var(--radius-full);
+}
+
+/* ==========================================================================
+   PRICING SECTION
+   ========================================================================== */
+
+.pricing { padding: var(--space-20) 0; }
+
+.pricing__toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-4);
+    margin-top: var(--space-8);
+    margin-bottom: var(--space-12);
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+}
+
+.toggle-switch {
+    position: relative;
+    width: 52px;
+    height: 28px;
+}
+
+.toggle-switch input { display: none; }
+
+.toggle-switch__slider {
+    position: absolute;
+    inset: 0;
+    background: var(--color-border);
+    border-radius: var(--radius-full);
+    cursor: pointer;
+    transition: background var(--transition-fast);
+}
+
+.toggle-switch__slider::before {
+    content: '';
+    position: absolute;
+    width: 22px;
+    height: 22px;
+    left: 3px;
+    top: 3px;
+    background: white;
+    border-radius: var(--radius-full);
+    box-shadow: var(--shadow-sm);
+    transition: transform var(--transition-fast);
+}
+
+.toggle-switch input:checked + .toggle-switch__slider { background: var(--color-primary); }
+.toggle-switch input:checked + .toggle-switch__slider::before { transform: translateX(24px); }
+
+.badge {
+    display: inline-block;
+    padding: var(--space-1) var(--space-2);
+    font-size: var(--text-xs);
+    font-weight: var(--font-medium);
+    border-radius: var(--radius-full);
+}
+
+.badge--success {
+    background: var(--color-success-light);
+    color: var(--color-success);
+}
+
+.pricing__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+    align-items: start;
+}
+
+.pricing-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: var(--space-8);
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-2xl);
+    transition: all var(--transition-normal);
+}
+
+.pricing-card:hover {
+    border-color: var(--color-primary-light);
+    box-shadow: var(--shadow-xl);
+}
+
+.pricing-card--popular {
+    border-color: var(--color-primary);
+    box-shadow: var(--shadow-xl);
+}
+
+.pricing-card--popular .pricing-card__badge {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--color-primary);
+    color: white;
+    padding: var(--space-1) var(--space-4);
+    border-radius: var(--radius-full);
+    font-size: var(--text-xs);
+    font-weight: var(--font-semibold);
+}
+
+.pricing-card__header { text-align: center; margin-bottom: var(--space-6); }
+
+.pricing-card__name { font-size: var(--text-xl); margin-bottom: var(--space-1); }
+.pricing-card__desc { color: var(--color-text-muted); font-size: var(--text-sm); }
+
+.pricing-card__price {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: var(--space-1);
+    margin-bottom: var(--space-6);
+    padding-bottom: var(--space-6);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.pricing-card__currency { font-size: var(--text-xl); font-weight: var(--font-semibold); color: var(--color-text-muted); }
+.pricing-card__amount { font-size: var(--text-5xl); font-weight: var(--font-bold); color: var(--color-text); line-height: 1; }
+.pricing-card__period { font-size: var(--text-sm); color: var(--color-text-muted); margin-top: var(--space-2); }
+
+.pricing-card__features {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    margin-bottom: var(--space-6);
+    flex: 1;
+}
+
+.pricing-card__features li {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+    font-size: var(--text-sm);
+    color: var(--color-text-secondary);
+}
+
+.pricing-card__features svg {
+    width: 20px;
+    height: 20px;
+    color: var(--color-success);
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.pricing-card__cta { margin-top: auto; }
+
+/* ==========================================================================
+   CTA SECTION
+   ========================================================================== */
+
+.cta { padding: var(--space-20) 0; background: var(--color-bg-secondary); }
+
+.cta__card {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: var(--space-12);
+    text-align: center;
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-2xl);
+    box-shadow: var(--shadow-xl);
+}
+
+.cta__title { margin-bottom: var(--space-4); }
+.cta__description { color: var(--color-text-muted); margin-bottom: var(--space-8); }
+
+.cta__form { display: flex; flex-direction: column; gap: var(--space-4); }
+
+.form-group { text-align: left; }
+
+.form-input {
+    width: 100%;
+    padding: var(--space-3) var(--space-4);
+    font-size: var(--text-base);
+    color: var(--color-text);
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    transition: all var(--transition-fast);
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: var(--color-border-focus);
+    box-shadow: 0 0 0 3px var(--color-primary-light);
+}
+
+.form-input::placeholder { color: var(--color-text-muted); }
+
+.cta__disclaimer {
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+    margin-top: var(--space-3);
+}
+
+.cta__disclaimer a { color: var(--color-primary); text-decoration: underline; }
+
+/* ==========================================================================
+   FOOTER
+   ========================================================================== */
+
+.footer {
+    padding: var(--space-16) 0 var(--space-8);
+    background: var(--color-bg-secondary);
+    border-top: 1px solid var(--color-border);
+}
+
+.footer__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-10);
+    margin-bottom: var(--space-12);
+}
+
+.footer__logo {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--text-xl);
+    font-weight: var(--font-bold);
+    color: var(--color-text);
+    margin-bottom: var(--space-3);
+}
+
+.footer__logo svg { width: 32px; height: 32px; color: var(--color-primary); }
+.footer__logo span span { color: var(--color-primary); }
+
+.footer__tagline {
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+    line-height: var(--leading-relaxed);
+    max-width: 300px;
+    margin-bottom: var(--space-4);
+}
+
+.footer__social {
+    display: flex;
+    gap: var(--space-3);
+}
+
+.footer__social-link {
+    display: flex;
+    width: 40px;
+    height: 40px;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-text-muted);
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-full);
+    transition: all var(--transition-fast);
+}
+
+.footer__social-link:hover {
+    color: var(--color-primary);
+    border-color: var(--color-primary);
+    background: var(--color-primary-light);
+}
+
+.footer__social-link svg { width: 20px; height: 20px; }
+
+.footer__nav {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-8);
+}
+
+.footer__nav-col h4 {
+    font-size: var(--text-sm);
+    font-weight: var(--font-semibold);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-3);
+}
+
+.footer__nav-col ul { display: flex; flex-direction: column; gap: var(--space-2); }
+
+.footer__nav-col a {
+    font-size: var(--text-sm);
+    color: var(--color-text-secondary);
+    transition: color var(--transition-fast);
+}
+
+.footer__nav-col a:hover { color: var(--color-primary); }
+
+.footer__bottom {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-2);
+    padding-top: var(--space-8);
+    border-top: 1px solid var(--color-border);
+    text-align: center;
+}
+
+.footer__copyright { font-size: var(--text-sm); color: var(--color-text-muted); }
+.footer__made { font-size: var(--text-xs); color: var(--color-text-muted); }
+
+/* ==========================================================================
+   ANIMATIONS
+   ========================================================================== */
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.animate-fade-in-up {
+    animation: fadeInUp var(--transition-slow) ease-out forwards;
+}
+
+/* ==========================================================================
+   RESPONSIVE
+   ========================================================================== */
+
+@media (min-width: 640px) {
+    .features__grid { grid-template-columns: repeat(2, 1fr); }
+    .pricing__grid { grid-template-columns: repeat(2, 1fr); }
+    .footer__nav { grid-template-columns: repeat(4, 1fr); }
+    .cta__form { flex-direction: row; }
+    .cta__form .btn { flex-shrink: 0; }
+}
+
+@media (min-width: 768px) {
+    .hero__grid { grid-template-columns: 1fr 1fr; }
+    .hero__content { padding-right: var(--space-8); }
+    .features__grid { grid-template-columns: repeat(3, 1fr); }
+    .pricing__grid { grid-template-columns: repeat(3, 1fr); }
+    .pricing-card--popular { transform: scale(1.02); z-index: 1; }
+}
+
+@media (min-width: 1024px) {
+    .nav__menu { gap: var(--space-8); }
+    .nav__toggle { display: none; }
+    .nav__menu { position: static; flex-direction: row; background: none; padding: 0; }
+}
+
+@media (max-width: 1023px) {
+    .nav__toggle { display: block; z-index: var(--z-modal); }
+
+    .nav__menu {
+        position: fixed;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        width: 280px;
+        max-width: 85vw;
+        flex-direction: column;
+        align-items: stretch;
+        padding: calc(var(--header-height) + var(--space-6)) var(--space-6) var(--space-6);
+        background: var(--color-bg);
+        border-left: 1px solid var(--color-border);
+        box-shadow: var(--shadow-2xl);
+        transform: translateX(100%);
+        transition: transform var(--transition-normal) ease-out;
+        gap: var(--space-4);
+        overflow-y: auto;
+    }
+
+    .nav__menu--open { transform: translateX(0); }
+
+    .nav__link { font-size: var(--text-base); padding: var(--space-2) 0; }
+    .nav__btn { margin-left: 0; margin-top: var(--space-4); width: 100%; }
+}
+
+@media (max-width: 767px) {
+    .hero { padding-top: calc(var(--header-height) + var(--space-10)); padding-bottom: var(--space-12); }
+    .hero__card--1 { top: -10px; left: -10px; }
+    .hero__card--2 { top: 35%; right: -15px; }
+    .hero__card--3 { bottom: -10px; left: 15%; }
+    .hero__stats { gap: var(--space-4); }
+    .stat__number { font-size: var(--text-xl); }
+    .features { padding: var(--space-12) 0; }
+    .curriculum { padding: var(--space-12) 0; }
+    .testimonials { padding: var(--space-12) 0; }
+    .pricing { padding: var(--space-12) 0; }
+    .cta { padding: var(--space-12) 0; }
+    .cta__card { padding: var(--space-6); }
+}
+
+/* ==========================================================================
+   PRINT STYLES
+   ========================================================================== */
+
+@media print {
+    .header, .hero__actions, .hero__visual, .cta, .footer__social { display: none !important; }
+    .hero { padding-top: 0; }
+    body { font-size: 12pt; line-height: 1.5; }
+    a { text-decoration: none; color: inherit; }
+    .container { max-width: none; padding: 0; }
+    .section-title { page-break-after: avoid; }
+}
+
+/* ==========================================================================
+   PRAKTIKUM SELESAI - CEK HASIL
+   ==========================================================================
+
+SETELAH MENYIMPAN FILE:
+1. Buka terminal di folder project
+2. Jalankan: npx serve .   (atau gunakan Live Server di VS Code)
+3. Buka browser di http://localhost:3000
+
+CEKLIST HASIL:
+[ ] Header fixed dengan logo & navigasi
+[ ] Mobile menu hamburger berfungsi (klik toggle buka/tutup)
+[ ] Hero section: badge, title, description, 2 button, 3 stat
+[ ] Hero visual: 3 floating cards + code preview
+[ ] Features: 6 cards grid responsive (1 col mobile, 2 tablet, 3 desktop)
+[ ] Curriculum: 3 tabs (Minggu 1/2/3) dengan konten berbeda
+[ ] Testimonials: 3 card slider dengan dots & arrow navigation
+[ ] Pricing: 3 cards (Starter, Pro-popular, Team) dengan toggle bulanan
+[ ] CTA: Form email dengan validasi
+[ ] Footer: Brand, 4 kolom navigasi, social links, copyright
+[ ] Dark mode otomatis mengikuti system preference
+[ ] Semua animasi smooth (hover, transition, keyframes)
+[ ] Accessibility: semantic HTML, aria labels, focus visible, reduced motion
+
+LANJUTKAN KE:
+→ LATIHAN.txt (soal latihan mandiri)
+→ SOLUSI.txt (jawaban latihan)
+→ CATATAN.txt (tips & common mistakes)
+→ REFERENSI.txt (link dokumentasi & video)

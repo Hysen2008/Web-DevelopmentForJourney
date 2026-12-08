@@ -1,0 +1,70 @@
+LATIHAN - React Advanced: Custom Hooks, Context/Reducer, Performance
+====================================================================
+
+SOAL 1: Custom Hook - Data Fetching & Caching
+----------------------------------------------
+Buat custom hook `useFetch(url, options)` yang:
+- Menerima URL dan options (method, headers, body)
+- Mengembalikan { data, loading, error, refetch }
+- Implementasi caching sederhana (simpan hasil di Map keyed by URL)
+- Handle abort controller untuk cleanup saat unmount
+- Bonus: tambahkan parameter `immediate` (default true) untuk kontrol auto-fetch
+
+Gunakan hook tersebut di komponen `UserProfile` untuk fetch data user dari
+`https://jsonplaceholder.typicode.com/users/1`.
+
+
+SOAL 2: useContext + useReducer - State Management Global
+----------------------------------------------------------
+Buat state management untuk keranjang belanja (shopping cart) dengan:
+- Context: `CartContext` (provider + custom hook `useCart`)
+- Reducer: handle action ADD_ITEM, REMOVE_ITEM, UPDATE_QUANTITY, CLEAR_CART
+- State: { items: [], totalItems: 0, totalPrice: 0 }
+- Item: { id, name, price, quantity }
+
+Komponen yang diperlukan:
+1. `CartProvider` - wrap aplikasi
+2. `ProductList` - tampilkan produk + tombol "Tambah ke Keranjang"
+3. `CartSidebar` - tampilkan item cart, quantity controls, total harga
+4. `CartIcon` - badge jumlah item di header
+
+Gunakan `useMemo` untuk menghitung totalItems & totalPrice di reducer.
+
+
+SOAL 3: Optimasi Performa - Memo, Callback, Virtualization
+-----------------------------------------------------------
+Diberikan komponen `HeavyList` yang merender 10.000 item:
+
+```jsx
+function HeavyList({ items, onItemClick, filter }) {
+  return (
+    <ul>
+      {items
+        .filter(item => item.name.includes(filter))
+        .map(item => (
+          <li key={item.id} onClick={() => onItemClick(item.id)}>
+            {item.name} - {item.description}
+          </li>
+        ))}
+    </ul>
+  );
+}
+```
+
+Optimasi yang diperlukan:
+1. Gunakan `React.memo` pada komponen `ListItem` (extract dari inline li)
+2. Gunakan `useCallback` untuk `onItemClick` di parent
+3. Gunakan `useMemo` untuk filtered items
+4. Implementasi virtualisasi sederhana: hanya render item yang visible
+   (window height 600px, item height 50px = 12 item visible)
+5. Tambahkan `React.Profiler` untuk measure render time
+
+Buat komponen `OptimizedHeavyList` yang implementasi semua optimasi di atas.
+Bandungkan performa sebelum/sesudah dengan Profiler API.
+
+
+PETUNJUK PENGERJAAN:
+- Buat file terpisah untuk setiap soal (Soal1.jsx, Soal2.jsx, Soal3.jsx)
+- Gunakan Vite + React untuk menjalankan
+- Test di browser, periksa console untuk error
+- Catat waktu render di Profiler (ms) untuk Soal 3

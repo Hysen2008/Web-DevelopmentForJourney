@@ -1,0 +1,75 @@
+LATIHAN - REACT FUNDAMENTALS
+=============================
+
+Topik: Components, Hooks (useState/useEffect), Controlled Forms, React Router v6
+Estimasi: 60-90 menit
+
+
+SOAL 1: KOMPONEN DAN HOOKS DASAR
+---------------------------------
+Buat aplikasi "Todo List" sederhana dengan fitur:
+- Menampilkan daftar todo (array of objects: {id, text, completed})
+- Input field + button "Tambah" untuk menambah todo baru
+- Checkbox di setiap item untuk toggle completed
+- Button "Hapus" di setiap item
+- Gunakan useState untuk state todos
+- Gunakan useEffect untuk menyimpan ke localStorage saat todos berubah
+- Tampilkan jumlah todo aktif (belum completed) di header
+
+Ketentuan:
+- Pisahkan komponen: TodoApp (parent), TodoForm, TodoList, TodoItem
+- Props: passing data & callbacks (onAdd, onToggle, onDelete)
+- Key prop wajib di list rendering
+- Styling minimal (inline style atau CSS class)
+
+
+SOAL 2: CONTROLLED FORM VALIDASI
+---------------------------------
+Buat form "Registrasi User" dengan field:
+- Nama Lengkap (required, min 3 karakter)
+- Email (required, format valid)
+- Password (required, min 8 karakter, minimal 1 angka)
+- Konfirmasi Password (harus sama dengan Password)
+- Dropdown "Role" (options: User, Admin, Moderator)
+- Checkbox "Syarat & Ketentuan" (required)
+
+Fitur:
+- Controlled components (value + onChange di state)
+- Validasi real-time: tampilkan error message di bawah field yang invalid
+- Disable button "Daftar" saat ada error atau field kosong
+- Saat submit valid: tampilkan alert data JSON, lalu reset form
+- Gunakan useState untuk formData & errors object
+- Helper function validateField(name, value) untuk validasi per field
+
+
+SOAL 3: REACT ROUTER - MULTI HALAMAN
+-------------------------------------
+Buat SPA dengan 4 halaman menggunakan React Router v6:
+1. "/" (Home) - Hero section + navigasi ke halaman lain
+2. "/produk" (Produk) - Daftar 6 produk (card: gambar, nama, harga, button "Detail")
+3. "/produk/:id" (Detail Produk) - Dynamic route, tampilkan detail produk berdasarkan ID
+4. "/keranjang" (Keranjang) - Daftar item yang ditambahkan, total harga, button "Checkout"
+
+Fitur routing:
+- Navbar persisten di semua halaman (Link ke Home, Produk, Keranjang)
+- Active link highlighting (NavLink + style/className aktif)
+- Button "Tambah ke Keranjang" di halaman Detail -> navigate ke /keranjang
+- State keranjang diletakkan di App.jsx (lifted state) atau Context API
+- 404 page untuk route tidak dikenal
+- useParams() untuk ambil ID di Detail Produk
+- useNavigate() untuk redirect programmatic
+
+Data produk dummy (hardcode di App atau file terpisah):
+const products = [
+  {id: 1, name: "Laptop", price: 12000000, image: "..."},
+  {id: 2, name: "Mouse", price: 250000, image: "..."},
+  // ... tambah 4 produk lain
+];
+
+
+CATATAN PENGERJAAN:
+- Gunakan Vite + React (npm create vite@latest latihan-react -- --template react)
+- Setiap soal buat folder terpisah di src/ (soal1/, soal2/, soal3/)
+- Import komponen di App.jsx sesuai soal yang diuji
+- Test di browser: npm run dev
+- Commit ke Git per soal selesai

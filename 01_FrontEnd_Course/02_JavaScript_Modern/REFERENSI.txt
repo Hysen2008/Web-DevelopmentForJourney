@@ -1,0 +1,138 @@
+REFERENSI RESMI MDN JAVASCRIPT
+===============================
+
+ES6+ CORE LANGUAGE
+------------------
+• JavaScript Guide: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide
+• Grammar & Types: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Grammar_and_types
+• Functions: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Functions
+• Expressions & Operators: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Expressions_and_Operators
+• Loops & Iteration: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Loops_and_iteration
+• Working with Objects: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Working_with_Objects
+• Using Promises: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises
+• Modules: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules
+• Classes: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Classes
+• Iterators & Generators: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Iterators_and_Generators
+
+ES6+ KEY FEATURES
+-----------------
+• Arrow Functions: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Arrow_functions
+• Destructuring: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Destructuring_assignment
+• Spread/Rest: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Spread_syntax
+• Template Literals: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Template_literals
+• Default Params: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Default_parameters
+• let/const: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/let
+• Classes: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes
+• Private Fields: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes/Private_class_fields
+• Static Members: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes/static
+• Modules (import/export): https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/import
+• Dynamic Import: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/import#dynamic_imports
+• Promise: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise
+• Promise.all/allSettled/race/any: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/all
+• async/await: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/async_function
+• Optional Chaining (?.): https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Optional_chaining
+• Nullish Coalescing (??): https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Nullish_coalescing
+• Logical Assignment (??=,||=,&&=): https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Logical_assignment
+• BigInt: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/BigInt
+• Symbol: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Symbol
+• Map/Set: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Map
+• WeakMap/WeakSet: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/WeakMap
+• Array Methods: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array
+• Object Methods: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object
+• String Methods: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String
+• Number Methods: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number
+
+DOM API
+-------
+• Document: https://developer.mozilla.org/en-US/docs/Web/API/Document
+• Element: https://developer.mozilla.org/en-US/docs/Web/API/Element
+• Node/NodeList: https://developer.mozilla.org/en-US/docs/Web/API/Node
+• EventTarget: https://developer.mozilla.org/en-US/docs/Web/API/EventTarget
+• Event: https://developer.mozilla.org/en-US/docs/Web/API/Event
+• addEventListener: https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener
+• querySelector/querySelectorAll: https://developer.mozilla.org/en-US/docs/Web/API/Document/querySelector
+• createElement/createDocumentFragment: https://developer.mozilla.org/en-US/docs/Web/API/Document/createElement
+• append/prepend/before/after/replaceWith/remove: https://developer.mozilla.org/en-US/docs/Web/API/ParentNode/append
+• innerHTML/textContent: https://developer.mozilla.org/en-US/docs/Web/API/Element/innerHTML
+• classList: https://developer.mozilla.org/en-US/docs/Web/API/Element/classList
+• dataset: https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/dataset
+• style/getComputedStyle: https://developer.mozilla.org/en-US/docs/Web/API/HTMLElement/style
+• Event Delegation: https://developer.mozilla.org/en-US/docs/Learn/JavaScript/Building_blocks/Events#event_delegation
+• Form Validation: https://developer.mozilla.org/en-US/docs/Learn/Forms/Form_validation
+• Constraint Validation API: https://developer.mozilla.org/en-US/docs/Web/API/Constraint_validation
+• MutationObserver: https://developer.mozilla.org/en-US/docs/Web/API/MutationObserver
+• IntersectionObserver: https://developer.mozilla.org/en-US/docs/Web/API/IntersectionObserver
+• ResizeObserver: https://developer.mozilla.org/en-US/docs/Web/API/ResizeObserver
+• requestAnimationFrame: https://developer.mozilla.org/en-US/docs/Web/API/window/requestAnimationFrame
+• requestIdleCallback: https://developer.mozilla.org/en-US/docs/Web/API/Window/requestIdleCallback
+
+FETCH API & NETWORK
+-------------------
+• Fetch API: https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API
+• fetch(): https://developer.mozilla.org/en-US/docs/Web/API/fetch
+• Request/Response/Headers: https://developer.mozilla.org/en-US/docs/Web/API/Request
+• FormData/URLSearchParams: https://developer.mozilla.org/en-US/docs/Web/API/FormData
+• AbortController/AbortSignal: https://developer.mozilla.org/en-US/docs/Web/API/AbortController
+• CORS: https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS
+• HTTP Caching: https://developer.mozilla.org/en-US/docs/Web/HTTP/Caching
+• Service Workers: https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API
+• Cache API: https://developer.mozilla.org/en-US/docs/Web/API/Cache
+• Streams API: https://developer.mozilla.org/en-US/docs/Web/API/Streams_API
+• ReadableStream: https://developer.mozilla.org/en-US/docs/Web/API/ReadableStream
+
+ASYNC & ERROR HANDLING
+----------------------
+• try/catch/finally: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/try...catch
+• throw: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/throw
+• Error Types: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Error
+• Promise.catch/finally: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/catch
+• Unhandled Rejection: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/rejection_handling
+
+STORAGE
+-------
+• localStorage/sessionStorage: https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage
+• IndexedDB: https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API
+• Cookies: https://developer.mozilla.org/en-US/docs/Web/HTTP/Cookies
+
+WEB WORKERS & PERFORMANCE
+-------------------------
+• Web Workers: https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API
+• Performance API: https://developer.mozilla.org/en-US/docs/Web/API/Performance
+• Navigation/Resource/User Timing: https://developer.mozilla.org/en-US/docs/Web/API/Navigation_timing_API
+
+SECURITY
+--------
+• CSP: https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP
+• XSS/CSRF: https://developer.mozilla.org/en-US/docs/Glossary/XSS
+• Subresource Integrity: https://developer.mozilla.org/en-US/docs/Web/Security/Subresource_Integrity
+• Permissions Policy: https://developer.mozilla.org/en-US/docs/Web/HTTP/Permissions_Policy
+
+SPECIFICATIONS & TOOLS
+----------------------
+• ECMA-262 Spec: https://tc39.es/ecma262/
+• TC39 Proposals: https://github.com/tc39/proposals
+• Browser Compat: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference#browser_compatibility
+• Can I Use: https://caniuse.com/
+• TypeScript: https://www.typescriptlang.org/docs/
+• JSDoc: https://jsdoc.app/
+
+TESTING & TOOLING
+-----------------
+• Vitest: https://vitest.dev/ | Jest: https://jestjs.io/
+• Playwright: https://playwright.dev/ | Cypress: https://www.cypress.io/
+• MSW: https://mswjs.io/ | Testing Library: https://testing-library.com/
+• ESLint: https://eslint.org/ | Prettier: https://prettier.io/
+• Vite: https://vitejs.dev/ | Webpack: https://webpack.js.org/ | Rollup: https://rollupjs.org/
+
+FREE HOSTING
+------------
+• GitHub Pages: https://pages.github.com/ | Netlify: https://www.netlify.com/
+• Vercel: https://vercel.com/ | Cloudflare Pages: https://pages.cloudflare.com/
+• Firebase: https://firebase.google.com/docs/hosting | Render: https://render.com/
+
+LEARNING RESOURCES
+------------------
+• MDN Learn JS: https://developer.mozilla.org/en-US/docs/Learn/JavaScript
+• JavaScript.info: https://javascript.info/
+• Eloquent JavaScript: https://eloquentjavascript.net/
+• You Don't Know JS: https://github.com/getify/You-Dont-Know-JS

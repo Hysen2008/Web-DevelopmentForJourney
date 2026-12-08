@@ -1,0 +1,174 @@
+CATATAN - REACT FUNDAMENTALS
+=============================
+
+KESALAHAN UMUM
+--------------
+
+1. KEY PROP HILANG DI LIST RENDERING
+   ❌ {items.map(item => <Item {...item} />)}
+   ✅ {items.map(item => <Item key={item.id} {...item} />)}
+   - Key harus unik & stabil (id dari data, bukan index)
+   - Index sebagai key menyebabkan bug saat list di-sort/filter
+
+2. MUTASI STATE LANGSUNG (TIDAK IMUTABEL)
+   ❌ todos.push(newTodo); setTodos(todos);
+   ✅ setTodos([...todos, newTodo]);
+   ❌ todo.completed = true; setTodos(todos);
+   ✅ setTodos(todos.map(t => t.id === id ? {...t, completed: true} : t));
+   - React membandingkan referensi object/array untuk trigger re-render
+
+3. USEFFECT TANPA DEPENDENCY ARRAY YANG BENAR
+   ❌ useEffect(() => { fetchData(); }); // jalan tiap render
+   ❌ useEffect(() => { fetchData(); }, []); // tapi pakai variabel luar
+   ✅ useEffect(() => { fetchData(); }, [dependency1, dependency2]);
+   - Semua variabel yang dipakai di dalam effect harus ada di dependency array
+   - Gunakan eslint-plugin-react-hooks untuk deteksi otomatis
+
+4. CONTROLLED FORM: VALUE TANPA ONCHANGE ATAU SEBALIKNYA
+   ❌ <input value={name} /> // tidak bisa diketik
+   ✅ <input value={name} onChange={e => setName(e.target.value)} />
+   - Uncontrolled: pakai defaultValue, ref untuk ambil nilai saat submit
+
+5. ASYNC SETSTATE DI LOOP/EVENT HANDLER
+   ❌ for (let i=0; i<3; i++) setCount(c => c+1); // hasil: +1 bukan +3
+   ✅ setCount(c => c + 3); // atau gunakan functional update
+   - Batch update di React 18+ otomatis, tapi tetap gunakan functional form
+
+6. REACT ROUTER: NESTED ROUTES TANPA <OUTLET />
+   - Parent route harus render <Outlet /> agar child route tampil
+   - Route index ("/") vs path kosong ("") beda perilaku
+
+7. NAVLINK ACTIVE STYLE: MENGGUNAKAN STRING CLASSNAME STATIS
+   ❌ <NavLink className="active" ...>
+   ✅ <NavLink className={({ isActive }) => isActive ? 'active' : ''} ...>
+   - v6 pakai function untuk dynamic className/style
+
+
+DEBUGGING TIPS
+--------------
+
+1. REACT DEVTOOLS (BROWSER EXTENSION)
+   - Inspect component tree, props, state, hooks
+   - Highlight updates (Settings > Highlight updates when components render)
+   - Profiler untuk detect unnecessary re-renders
+
+2. CONSOLE.LOG DI USEFFECT UNTUK TRACK RENDER
+   useEffect(() => {
+     console.log('Render:', { todos, count });
+   }, [todos, count]);
+
+3. CONDITIONAL BREAKPOINT DI DEVTOOLS
+   - Klik kanan line number > Add conditional breakpoint
+   - Berguna untuk pause saat state bernilai tertentu
+
+4. CHECK DEPENDENCY ARRAY WARNING
+   - ESLint warning "React Hook useEffect has a missing dependency"
+   - Jangan disable // eslint-disable-next-line, fix dependency-nya
+
+5. WHY DID YOU RENDER (LIBRARY)
+   - npm i @welldone-software/why-did-you-render
+   - Detect component re-render tanpa props berubah
+
+6. NETWORK TAB UNTUK FETCH DI USEFFECT
+   - Cek apakah request dobel (StrictMode double mount di dev)
+   - Gunakan AbortController untuk cleanup
+
+7. LOCALSTORAGE PARSING ERROR
+   - Selalu wrap JSON.parse di try-catch
+   - Fallback ke array/objek kosong jika corrupt
+
+
+BEST PRACTICES
+--------------
+
+1. KOMPONEN KECIL & SINGLE RESPONSIBILITY
+   - Pisah presentational (UI) & container (logic/state)
+   - Reusable: Button, Input, Card, Modal
+
+2. FUNCTIONAL UPDATE SETSTATE
+   setCount(prev => prev + 1);
+   - Hindari race condition, aman untuk async/batch
+
+3. CUSTOM HOOKS UNTUK LOGIKA REUSABLE
+   // useLocalStorage(key, initialValue)
+   // useForm(initialValues, validateFn)
+   // useFetch(url)
+   - Ekstrak logic dari komponen, testable terpisah
+
+4. PROP TYPES / TYPESCRIPT
+   - Dokumentasi implicit, catch bug compile-time
+   - Interface untuk props kompleks
+
+5. MEMOISASI: React.memo, useMemo, useCallback
+   - React.memo(Component) - skip re-render jika props sama
+   - useMemo(() => computeExpensive(a, b), [a, b]) - cache nilai
+   - useCallback(fn, deps) - stabilisasi fungsi untuk child memo
+   - Jangan over-engineering: profile dulu baru optimasi
+
+6. LIFT STATE UP / CONTEXT API
+   - State shared > 2 level: pakai Context + useReducer
+   - Context split: AuthContext, CartContext, ThemeContext (hindari re-render semua)
+
+7. ERROR BOUNDARY UNTUK CATCH RENDER ERROR
+   class ErrorBoundary extends Component {
+     state = { hasError: false };
+     static getDerivedStateFromError() { return { hasError: true }; }
+     render() { return this.state.hasError ? <Fallback /> : this.props.children; }
+   }
+   - Wrap section kritis, tidak bisa catch event handler/async
+
+8. CLEANUP DI USEFFECT (RETURN FUNCTION)
+   useEffect(() => {
+     const subscription = subscribe(id, handleChange);
+     return () => subscription.unsubscribe();
+   }, [id]);
+   - AbortController untuk fetch, clearTimeout/Interval, event listener remove
+
+9. FILE STRUCTURE RECOMMENDED
+   src/
+   ├─ components/     # reusable UI (Button, Input, Card)
+   ├─ pages/          # route-level (Home, Produk, Detail)
+   ├─ hooks/          # custom hooks (useLocalStorage, useForm)
+   ├─ context/        # Context providers (CartProvider, AuthProvider)
+   ├─ utils/          # helper functions (formatCurrency, validate)
+   ├─ data/           # static data, mock API
+   └─ styles/         # global CSS, variables
+
+10. NAMING CONVENTION
+    - Component: PascalCase (TodoItem.jsx)
+    - Hook: camelCase dengan prefix use (useTodos.js)
+    - Util: camelCase (formatDate.js)
+    - Boolean prop: prefix is/has/can (isActive, hasError)
+    - Event handler: prefix handle (handleSubmit, handleClick)
+
+
+PERFORMANCE CHECKLIST
+---------------------
+☐ List pakai key yang stabil (id, bukan index)
+☐ Event handler di memo pakai useCallback
+☐ Computed value berat pakai useMemo
+☐ Child component yang pure pakai React.memo
+☐ Context dipisah per domain (hindari 1 context besar)
+☐ Lazy load route: const Page = lazy(() => import('./pages/Page'))
+☐ Image pakai loading="lazy", width/height explicit
+☐ Bundle analyzer: npm run build && npx vite-bundle-analyzer
+
+
+MIGRASI DARI CLASS KE FUNCTION COMPONENT
+----------------------------------------
+this.state → useState
+this.setState({x:1}) → setX(1) atau setState(prev => ({...prev, x:1}))
+componentDidMount → useEffect(() => {}, [])
+componentDidUpdate → useEffect(() => {}, [deps])
+componentWillUnmount → useEffect(() => () => {}, [])
+this.refs → useRef
+forceUpdate → key prop pada parent (anti-pattern, hindari)
+
+
+RESOURCES UNTUK BELAJAR LANJUTAN
+--------------------------------
+- React.dev (official docs) - "Learn React" & "Reference"
+- Epic React (Kent C. Dodds) - paid, tapi gold standard
+- React Patterns (reactpatterns.com) - pola desain umum
+- useHooks.com - custom hooks collection
+- React TypeScript Cheatsheet - untuk TS users

@@ -1,0 +1,73 @@
+LATIHAN JAVASCRIPT MODERN (ES6+, DOM, FETCH API)
+====================================================
+
+SOAL 1: ES6+ FEATURES & ASYNC PATTERNS
+--------------------------------------
+Buat modul manajemen todo list dengan ketentuan:
+- Gunakan class ES6 dengan constructor, getter/setter, static method
+- Implementasi: add(), remove(), toggleComplete(), filterByStatus()
+- Gunakan arrow functions, destructuring, spread operator, template literals
+- Simpan data ke localStorage (persist antar reload)
+- Export sebagai ES module (export default)
+
+Kriteria penilaian:
+✓ Class syntax benar dengan encapsulation
+✓ localStorage terintegrasi (save/load otomatis)
+✓ Arrow function & destructuring digunakan
+✓ Modular (export/import)
+✓ Kode bersih, readable, comment minimal
+
+
+SOAL 2: DOM MANIPULATION & EVENT DELEGATION
+-------------------------------------------
+Buat halaman interaktif "Dynamic Table Editor" dengan:
+- Tabel HTML dengan header: ID, Nama, Email, Role, Aksi
+- Form tambah/edit data (modal atau inline)
+- Event delegation di tbody untuk handle click "Edit" & "Hapus"
+- Validasi form: email format, required field, unique email
+- Debounce input search (300ms) untuk filter tabel real-time
+- Sorting kolom saat header diklik (toggle asc/desc)
+- Data disimpan di array di memori (tidak perlu backend)
+
+Kriteria penilaian:
+✓ Event delegation (bukan event listener per baris)
+✓ Debounce search berfungsi
+✓ Sorting toggle per kolom
+✓ Validasi form lengkap
+✓ Kode terstruktur, separation of concerns
+
+
+SOAL 3: FETCH API & ERROR HANDLING
+----------------------------------
+Buat service layer untuk konsumsi REST API (JSONPlaceholder):
+BASE_URL = "https://jsonplaceholder.typicode.com"
+
+Implementasi class ApiService dengan method:
+- getUsers() → GET /users
+- getUserPosts(userId) → GET /posts?userId={id}
+- createPost(data) → POST /posts
+- updatePost(id, data) → PUT /posts/{id}
+- deletePost(id) → DELETE /posts/{id}
+
+Requirements:
+- Wrapper fetch dengan timeout (10 detik) menggunakan AbortController
+- Retry logic: 3x attempt dengan exponential backoff (1s, 2s, 4s)
+- Custom error class: ApiError extends Error { status, data, message }
+- Interceptor: log request/response ke console (dev only)
+- Return typed response (interface/type untuk User, Post)
+
+Kriteria penilaian:
+✓ Timeout & AbortController berfungsi
+✓ Retry dengan exponential backoff
+✓ Custom error class dengan properti lengkap
+✓ Interceptor logging
+✓ Type safety (JSDoc/TypeScript interface)
+✓ Error handling comprehensive (network, HTTP error, timeout)
+
+
+CATATAN PENGERJAAN:
+- Kerjakan per soal, test manual di browser console
+- Gunakan Live Server (VS Code) untuk soal 2
+- Soal 3 test dengan network throttling (DevTools → Network → Slow 3G)
+- Commit per soal ke git dengan message jelas
+- Batas waktu per soal: ~45 menit

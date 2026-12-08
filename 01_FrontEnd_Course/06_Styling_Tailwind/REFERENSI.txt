@@ -1,0 +1,53 @@
+====================================================================
+REFERENSI: TAILWIND CSS + SHADCN/UI + LUCIDE ICONS
+====================================================================
+
+--------------------------------------------------------------------
+TAILWIND CSS
+--------------------------------------------------------------------
+- Dokumentasi utama: https://tailwindcss.com/docs
+- Installation (Vite): https://tailwindcss.com/docs/guides/vite
+- Responsive Design: https://tailwindcss.com/docs/responsive-design
+- Dark Mode: https://tailwindcss.com/docs/dark-mode
+- Reusing Styles (cn/clsx): https://tailwindcss.com/docs/reusing-styles
+- Configuration: https://tailwindcss.com/docs/configuration
+- Prettier plugin: https://github.com/tailwindlabs/prettier-plugin-tailwindcss
+
+--------------------------------------------------------------------
+SHADCN/UI
+--------------------------------------------------------------------
+- Dokumentasi utama: https://ui.shadcn.com
+- Installation: https://ui.shadcn.com/docs/installation
+- Components: https://ui.shadcn.com/docs/components
+- Button: https://ui.shadcn.com/docs/components/button
+- Card: https://ui.shadcn.com/docs/components/card
+- Input: https://ui.shadcn.com/docs/components/input
+- Dialog: https://ui.shadcn.com/docs/components/dialog
+- Badge: https://ui.shadcn.com/docs/components/badge
+- Theming (CSS variables): https://ui.shadcn.com/docs/theming
+- Dark mode: https://ui.shadcn.com/docs/dark-mode
+
+--------------------------------------------------------------------
+LUCIDE ICONS
+--------------------------------------------------------------------
+- Dokumentasi: https://lucide.dev
+- React guide: https://lucide.dev/guide/packages/lucide-react
+- Icons search: https://lucide.dev/icons
+- GitHub: https://github.com/lucide-icons/lucide
+
+--------------------------------------------------------------------
+UTILITAS
+--------------------------------------------------------------------
+- clsx: https://github.com/lukeed/clsx
+- tailwind-merge: https://github.com/dcastil/tailwind-merge
+- Vite: https://vitejs.dev/guide/
+- React: https://react.dev
+
+--------------------------------------------------------------------
+TIPS BELAJAR
+--------------------------------------------------------------------
+- Baca docs Tailwind by example, bukan hafalan.
+- Coba copy-paste komponen shadcn lalu modifikasi.
+- Gunakan DevTools untuk eksperimen kelas cepat.
+- Simpan snippet favorit di catatan pribadi.
+====================================================================

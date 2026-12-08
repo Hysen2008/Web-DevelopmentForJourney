@@ -1,0 +1,471 @@
+SOLUSI - REACT FUNDAMENTALS
+============================
+
+SOAL 1: TODO LIST
+-----------------
+
+// src/soal1/TodoApp.jsx
+import { useState, useEffect } from 'react';
+import TodoForm from './TodoForm';
+import TodoList from './TodoList';
+
+export default function TodoApp() {
+  const [todos, setTodos] = useState(() => {
+    const saved = localStorage.getItem('todos');
+    return saved ? JSON.parse(saved) : [];
+  });
+
+  useEffect(() => {
+    localStorage.setItem('todos', JSON.stringify(todos));
+  }, [todos]);
+
+  const addTodo = (text) => {
+    setTodos([...todos, { id: Date.now(), text, completed: false }]);
+  };
+
+  const toggleTodo = (id) => {
+    setTodos(todos.map(t => t.id === id ? { ...t, completed: !t.completed } : t));
+  };
+
+  const deleteTodo = (id) => {
+    setTodos(todos.filter(t => t.id !== id));
+  };
+
+  const activeCount = todos.filter(t => !t.completed).length;
+
+  return (
+    <div style={{ maxWidth: 400, margin: '2rem auto', fontFamily: 'system-ui' }}>
+      <h1>Todo List <span style={{fontSize: '1rem', color: '#666'}}>({activeCount} aktif)</span></h1>
+      <TodoForm onAdd={addTodo} />
+      <TodoList todos={todos} onToggle={toggleTodo} onDelete={deleteTodo} />
+    </div>
+  );
+}
+
+// src/soal1/TodoForm.jsx
+import { useState } from 'react';
+
+export default function TodoForm({ onAdd }) {
+  const [text, setText] = useState('');
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    if (!text.trim()) return;
+    onAdd(text.trim());
+    setText('');
+  };
+
+  return (
+    <form onSubmit={handleSubmit} style={{ display: 'flex', gap: '0.5rem', marginBottom: '1rem' }}>
+      <input
+        value={text}
+        onChange={e => setText(e.target.value)}
+        placeholder="Tambah todo..."
+        style={{ flex: 1, padding: '0.5rem' }}
+      />
+      <button type="submit" style={{ padding: '0.5rem 1rem' }}>Tambah</button>
+    </form>
+  );
+}
+
+// src/soal1/TodoList.jsx
+import TodoItem from './TodoItem';
+
+export default function TodoList({ todos, onToggle, onDelete }) {
+  if (todos.length === 0) return <p style={{color: '#999', textAlign: 'center'}}>Belum ada todo</p>;
+
+  return (
+    <ul style={{ listStyle: 'none', padding: 0 }}>
+      {todos.map(todo => (
+        <TodoItem key={todo.id} todo={todo} onToggle={onToggle} onDelete={onDelete} />
+      ))}
+    </ul>
+  );
+}
+
+// src/soal1/TodoItem.jsx
+export default function TodoItem({ todo, onToggle, onDelete }) {
+  return (
+    <li style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', padding: '0.5rem', borderBottom: '1px solid #eee' }}>
+      <input
+        type="checkbox"
+        checked={todo.completed}
+        onChange={() => onToggle(todo.id)}
+      />
+      <span style={{ flex: 1, textDecoration: todo.completed ? 'line-through' : 'none', color: todo.completed ? '#999' : '#333' }}>
+        {todo.text}
+      </span>
+      <button onClick={() => onDelete(todo.id)} style={{ color: 'red', background: 'none', border: 'none', cursor: 'pointer' }}>Hapus</button>
+    </li>
+  );
+}
+
+
+SOAL 2: FORM REGISTRASI VALIDASI
+---------------------------------
+
+// src/soal2/RegisterForm.jsx
+import { useState } from 'react';
+
+const initialFormData = {
+  nama: '',
+  email: '',
+  password: '',
+  confirmPassword: '',
+  role: 'User',
+  terms: false,
+};
+
+const initialErrors = {
+  nama: '',
+  email: '',
+  password: '',
+  confirmPassword: '',
+  role: '',
+  terms: '',
+};
+
+const roles = ['User', 'Admin', 'Moderator'];
+
+export default function RegisterForm() {
+  const [formData, setFormData] = useState(initialFormData);
+  const [errors, setErrors] = useState(initialErrors);
+  const [touched, setTouched] = useState({});
+
+  const validateField = (name, value) => {
+    switch (name) {
+      case 'nama':
+        if (!value.trim()) return 'Nama wajib diisi';
+        if (value.trim().length < 3) return 'Minimal 3 karakter';
+        return '';
+      case 'email':
+        if (!value.trim()) return 'Email wajib diisi';
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) return 'Format email tidak valid';
+        return '';
+      case 'password':
+        if (!value) return 'Password wajib diisi';
+        if (value.length < 8) return 'Minimal 8 karakter';
+        if (!/\d/.test(value)) return 'Harus mengandung minimal 1 angka';
+        return '';
+      case 'confirmPassword':
+        if (!value) return 'Konfirmasi password wajib diisi';
+        if (value !== formData.password) return 'Password tidak cocok';
+        return '';
+      case 'terms':
+        if (!value) return 'Harus menyetujui syarat & ketentuan';
+        return '';
+      default:
+        return '';
+    }
+  };
+
+  const handleChange = (e) => {
+    const { name, value, type, checked } = e.target;
+    const newValue = type === 'checkbox' ? checked : value;
+    setFormData(prev => ({ ...prev, [name]: newValue }));
+    setErrors(prev => ({ ...prev, [name]: validateField(name, newValue) }));
+  };
+
+  const handleBlur = (e) => {
+    setTouched(prev => ({ ...prev, [e.target.name]: true }));
+  };
+
+  const isValid = () => {
+    const newErrors = {};
+    let valid = true;
+    Object.keys(formData).forEach(key => {
+      const err = validateField(key, formData[key]);
+      if (err) { newErrors[key] = err; valid = false; }
+    });
+    setErrors(newErrors);
+    return valid;
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    if (!isValid()) return;
+    alert(JSON.stringify(formData, null, 2));
+    setFormData(initialFormData);
+    setErrors(initialErrors);
+    setTouched({});
+  };
+
+  const getInputProps = (name, type = 'text') => ({
+    name,
+    type,
+    value: formData[name],
+    onChange: handleChange,
+    onBlur: handleBlur,
+    style: { width: '100%', padding: '0.5rem', marginBottom: '0.25rem' },
+  });
+
+  return (
+    <div style={{ maxWidth: 400, margin: '2rem auto', fontFamily: 'system-ui' }}>
+      <h2>Registrasi User</h2>
+      <form onSubmit={handleSubmit} noValidate>
+        <div>
+          <label style={{ display: 'block', marginBottom: '0.25rem' }}>Nama Lengkap</label>
+          <input {...getInputProps('nama')} />
+          {touched.nama && errors.nama && <span style={{ color: 'red', fontSize: '0.875rem' }}>{errors.nama}</span>}
+        </div>
+
+        <div>
+          <label style={{ display: 'block', marginBottom: '0.25rem' }}>Email</label>
+          <input {...getInputProps('email', 'email')} />
+          {touched.email && errors.email && <span style={{ color: 'red', fontSize: '0.875rem' }}>{errors.email}</span>}
+        </div>
+
+        <div>
+          <label style={{ display: 'block', marginBottom: '0.25rem' }}>Password</label>
+          <input {...getInputProps('password', 'password')} />
+          {touched.password && errors.password && <span style={{ color: 'red', fontSize: '0.875rem' }}>{errors.password}</span>}
+        </div>
+
+        <div>
+          <label style={{ display: 'block', marginBottom: '0.25rem' }}>Konfirmasi Password</label>
+          <input {...getInputProps('confirmPassword', 'password')} />
+          {touched.confirmPassword && errors.confirmPassword && <span style={{ color: 'red', fontSize: '0.875rem' }}>{errors.confirmPassword}</span>}
+        </div>
+
+        <div>
+          <label style={{ display: 'block', marginBottom: '0.25rem' }}>Role</label>
+          <select {...getInputProps('role')} style={{ width: '100%', padding: '0.5rem' }}>
+            {roles.map(r => <option key={r} value={r}>{r}</option>)}
+          </select>
+        </div>
+
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginTop: '0.5rem' }}>
+          <input type="checkbox" {...getInputProps('terms')} style={{ width: 'auto' }} />
+          <label>Saya menyetujui Syarat & Ketentuan</label>
+        </div>
+        {touched.terms && errors.terms && <span style={{ color: 'red', fontSize: '0.875rem' }}>{errors.terms}</span>}
+
+        <button
+          type="submit"
+          disabled={Object.values(errors).some(e => e) || Object.values(formData).some(v => !v)}
+          style={{ marginTop: '1rem', width: '100%', padding: '0.75rem', background: '#007bff', color: 'white', border: 'none', borderRadius: '4px', cursor: 'pointer', opacity: Object.values(errors).some(e => e) || Object.values(formData).some(v => !v) ? 0.6 : 1 }}
+        >
+          Daftar
+        </button>
+      </form>
+    </div>
+  );
+}
+
+
+SOAL 3: REACT ROUTER MULTI HALAMAN
+-----------------------------------
+
+// src/soal3/main.jsx
+import React from 'react';
+import ReactDOM from 'react-dom/client';
+import { BrowserRouter } from 'react-router-dom';
+import App from './App';
+import './index.css';
+
+ReactDOM.createRoot(document.getElementById('root')).render(
+  <React.StrictMode>
+    <BrowserRouter>
+      <App />
+    </BrowserRouter>
+  </React.StrictMode>
+);
+
+// src/soal3/App.jsx
+import { Routes, Route, Link, NavLink, Outlet } from 'react-router-dom';
+import { useState } from 'react';
+import Home from './pages/Home';
+import Produk from './pages/Produk';
+import DetailProduk from './pages/DetailProduk';
+import Keranjang from './pages/Keranjang';
+import NotFound from './pages/NotFound';
+
+const products = [
+  { id: 1, name: 'Laptop Gaming', price: 15000000, image: 'https://via.placeholder.com/300x200?text=Laptop' },
+  { id: 2, name: 'Mouse Wireless', price: 350000, image: 'https://via.placeholder.com/300x200?text=Mouse' },
+  { id: 3, name: 'Keyboard Mechanical', price: 1200000, image: 'https://via.placeholder.com/300x200?text=Keyboard' },
+  { id: 4, name: 'Monitor 27"', price: 3500000, image: 'https://via.placeholder.com/300x200?text=Monitor' },
+  { id: 5, name: 'Headset Gaming', price: 800000, image: 'https://via.placeholder.com/300x200?text=Headset' },
+  { id: 6, name: 'Webcam HD', price: 600000, image: 'https://via.placeholder.com/300x200?text=Webcam' },
+];
+
+const navStyle = ({ isActive }) => ({
+  padding: '0.5rem 1rem',
+  color: isActive ? '#007bff' : '#333',
+  fontWeight: isActive ? 'bold' : 'normal',
+  textDecoration: 'none',
+});
+
+export default function App() {
+  const [cart, setCart] = useState([]);
+
+  const addToCart = (product) => {
+    setCart(prev => {
+      const existing = prev.find(item => item.id === product.id);
+      if (existing) return prev.map(item => item.id === product.id ? { ...item, qty: item.qty + 1 } : item);
+      return [...prev, { ...product, qty: 1 }];
+    });
+  };
+
+  const removeFromCart = (id) => {
+    setCart(prev => prev.filter(item => item.id !== id));
+  };
+
+  const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+  return (
+    <div style={{ fontFamily: 'system-ui', minHeight: '100vh' }}>
+      <nav style={{ display: 'flex', gap: '1rem', padding: '1rem', background: '#f8f9fa', borderBottom: '1px solid #dee2e6' }}>
+        <NavLink to="/" style={navStyle}>Home</NavLink>
+        <NavLink to="/produk" style={navStyle}>Produk</NavLink>
+        <NavLink to="/keranjang" style={({ isActive }) => ({ ...navStyle({ isActive }), position: 'relative' })}>
+          Keranjang ({cart.length})
+        </NavLink>
+      </nav>
+
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/produk" element={<Produk products={products} onAddToCart={addToCart} />} />
+        <Route path="/produk/:id" element={<DetailProduk products={products} onAddToCart={addToCart} />} />
+        <Route path="/keranjang" element={<Keranjang cart={cart} onRemove={removeFromCart} total={total} />} />
+        <Route path="*" element={<NotFound />} />
+      </Routes>
+    </div>
+  );
+}
+
+// src/soal3/pages/Home.jsx
+import { Link } from 'react-router-dom';
+
+export default function Home() {
+  return (
+    <div style={{ maxWidth: 800, margin: '3rem auto', padding: '0 1rem', textAlign: 'center' }}>
+      <h1>Selamat Datang di Toko Online</h1>
+      <p style={{ fontSize: '1.2rem', color: '#666', marginBottom: '2rem' }}>
+        Temukan produk terbaik dengan harga terjangkau. Kualitas terjamin, pengiriman cepat.
+      </p>
+      <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center' }}>
+        <Link to="/produk" style={{ padding: '0.75rem 2rem', background: '#007bff', color: 'white', borderRadius: '4px', textDecoration: 'none' }}>Lihat Produk</Link>
+        <Link to="/keranjang" style={{ padding: '0.75rem 2rem', background: '#28a745', color: 'white', borderRadius: '4px', textDecoration: 'none' }}>Keranjang</Link>
+      </div>
+    </div>
+  );
+}
+
+// src/soal3/pages/Produk.jsx
+import { Link } from 'react-router-dom';
+
+export default function Produk({ products, onAddToCart }) {
+  return (
+    <div style={{ maxWidth: 1000, margin: '2rem auto', padding: '0 1rem' }}>
+      <h1>Daftar Produk</h1>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(250px, 1fr))', gap: '1.5rem', marginTop: '1.5rem' }}>
+        {products.map(product => (
+          <div key={product.id} style={{ border: '1px solid #dee2e6', borderRadius: '8px', overflow: 'hidden', background: 'white' }}>
+            <img src={product.image} alt={product.name} style={{ width: '100%', height: '200px', objectFit: 'cover' }} />
+            <div style={{ padding: '1rem' }}>
+              <h3 style={{ margin: '0 0 0.5rem' }}>{product.name}</h3>
+              <p style={{ color: '#007bff', fontWeight: 'bold', fontSize: '1.1rem', margin: '0 0 1rem' }}>
+                Rp {product.price.toLocaleString('id-ID')}
+              </p>
+              <Link to={`/produk/${product.id}`} style={{ display: 'inline-block', padding: '0.5rem 1rem', background: '#007bff', color: 'white', borderRadius: '4px', textDecoration: 'none', marginRight: '0.5rem' }}>Detail</Link>
+              <button onClick={() => onAddToCart(product)} style={{ padding: '0.5rem 1rem', background: '#28a745', color: 'white', border: 'none', borderRadius: '4px', cursor: 'pointer' }}>Beli</button>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+// src/soal3/pages/DetailProduk.jsx
+import { useParams, useNavigate, Link } from 'react-router-dom';
+
+export default function DetailProduk({ products, onAddToCart }) {
+  const { id } = useParams();
+  const navigate = useNavigate();
+  const product = products.find(p => p.id === parseInt(id));
+
+  if (!product) return <div style={{ padding: '2rem', textAlign: 'center' }}>Produk tidak ditemukan <Link to="/produk" style={{ color: '#007bff' }}>Kembali</Link></div>;
+
+  const handleBuy = () => {
+    onAddToCart(product);
+    navigate('/keranjang');
+  };
+
+  return (
+    <div style={{ maxWidth: 800, margin: '2rem auto', padding: '0 1rem' }}>
+      <Link to="/produk" style={{ display: 'inline-block', marginBottom: '1rem', color: '#007bff' }}>&larr; Kembali ke Produk</Link>
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '2rem', alignItems: 'start' }}>
+        <img src={product.image} alt={product.name} style={{ width: '100%', borderRadius: '8px' }} />
+        <div>
+          <h1>{product.name}</h1>
+          <p style={{ fontSize: '1.5rem', color: '#007bff', fontWeight: 'bold' }}>Rp {product.price.toLocaleString('id-ID')}</p>
+          <p style={{ color: '#666', marginTop: '1rem' }}>Deskripsi lengkap produk {product.name}. Kualitas terjamin, garansi resmi, pengiriman cepat ke seluruh Indonesia.</p>
+          <button onClick={handleBuy} style={{ marginTop: '1.5rem', padding: '1rem 2rem', background: '#28a745', color: 'white', border: 'none', borderRadius: '4px', fontSize: '1rem', cursor: 'pointer', width: '100%' }}>Tambah ke Keranjang & Checkout</button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// src/soal3/pages/Keranjang.jsx
+import { Link } from 'react-router-dom';
+
+export default function Keranjang({ cart, onRemove, total }) {
+  if (cart.length === 0) {
+    return (
+      <div style={{ maxWidth: 600, margin: '3rem auto', padding: '0 1rem', textAlign: 'center' }}>
+        <h1>Keranjang Kosong</h1>
+        <p style={{ color: '#666' }}>Belum ada produk di keranjang.</p>
+        <Link to="/produk" style={{ display: 'inline-block', marginTop: '1rem', padding: '0.75rem 2rem', background: '#007bff', color: 'white', borderRadius: '4px', textDecoration: 'none' }}>Belanja Sekarang</Link>
+      </div>
+    );
+  }
+
+  return (
+    <div style={{ maxWidth: 800, margin: '2rem auto', padding: '0 1rem' }}>
+      <h1>Keranjang Belanja</h1>
+      <div style={{ marginTop: '1rem' }}>
+        {cart.map(item => (
+          <div key={item.id} style={{ display: 'flex', gap: '1rem', padding: '1rem', borderBottom: '1px solid #dee2e6', alignItems: 'center' }}>
+            <img src={item.image} alt={item.name} style={{ width: 80, height: 80, objectFit: 'cover', borderRadius: '4px' }} />
+            <div style={{ flex: 1 }}>
+              <h3 style={{ margin: '0 0 0.25rem' }}>{item.name}</h3>
+              <p style={{ color: '#007bff', fontWeight: 'bold', margin: 0 }}>Rp {item.price.toLocaleString('id-ID')}</p>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginTop: '0.5rem' }}>
+                <span>Qty: {item.qty}</span>
+                <button onClick={() => onRemove(item.id)} style={{ padding: '0.25rem 0.5rem', background: '#dc3545', color: 'white', border: 'none', borderRadius: '4px', cursor: 'pointer' }}>Hapus</button>
+              </div>
+            </div>
+            <p style={{ fontWeight: 'bold', fontSize: '1.1rem', minWidth: 120, textAlign: 'right' }}>
+              Rp {(item.price * item.qty).toLocaleString('id-ID')}
+            </p>
+          </div>
+        ))}
+      </div>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: '1.5rem', paddingTop: '1rem', borderTop: '2px solid #dee2e6' }}>
+        <div>
+          <p style={{ margin: 0, color: '#666' }}>Total</p>
+          <p style={{ margin: 0, fontSize: '1.5rem', fontWeight: 'bold', color: '#007bff' }}>Rp {total.toLocaleString('id-ID')}</p>
+        </div>
+        <Link to="/produk" style={{ padding: '0.75rem 2rem', background: '#007bff', color: 'white', borderRadius: '4px', textDecoration: 'none', marginRight: '1rem' }}>Lanjut Belanja</Link>
+        <button style={{ padding: '0.75rem 2rem', background: '#28a745', color: 'white', border: 'none', borderRadius: '4px', fontSize: '1rem', cursor: 'pointer' }}>Checkout</button>
+      </div>
+    </div>
+  );
+}
+
+// src/soal3/pages/NotFound.jsx
+import { Link } from 'react-router-dom';
+
+export default function NotFound() {
+  return (
+    <div style={{ maxWidth: 400, margin: '4rem auto', padding: '0 1rem', textAlign: 'center' }}>
+      <h1 style={{ fontSize: '6rem', margin: 0, color: '#dee2e6' }}>404</h1>
+      <h2>Halaman Tidak Ditemukan</h2>
+      <p style={{ color: '#666' }}>Maaf, halaman yang Anda cari tidak ada.</p>
+      <Link to="/" style={{ display: 'inline-block', marginTop: '1.5rem', padding: '0.75rem 2rem', background: '#007bff', color: 'white', borderRadius: '4px', textDecoration: 'none' }}>Kembali ke Home</Link>
+    </div>
+  );
+}

@@ -1,0 +1,54 @@
+================================================================================
+                    MODUL 5: STATE MANAGEMENT - CATATAN
+================================================================================
+
+KESALAHAN UMUM:
+  1. Simpan data API (server state) di Zustand/Redux -> stale, no cache, manual refetch
+  2. Query key tidak konsisten (['users'] vs ['user']) -> cache miss
+  3. Query key object urutan param berubah -> cache miss (deterministik!)
+  4. Tidak cancelQueries sebelum setQueryData optimistic -> race condition
+  5. Lupa rollback di onError -> UI nyangkut state salah
+  6. Zustand: destructure seluruh store -> re-render berlebih
+     ❌ const {count,inc}=useStore()   ✅ useStore(s=>s.count)
+  7. Persist semua state termasuk server data / loading flags
+  8. staleTime 0 (default) -> refetch terus tiap mount/focus
+  9. Mutation tidak invalidate -> data tidak update
+  10. gcTime < staleTime -> cache hilang terlalu cepat
+
+DEBUGGING TIPS:
+  - React Query Devtools: lihat cache, stale/fresh, observer count
+  - Zustand Devtools middleware + Redux DevTools extension
+  - Console: qc.getQueryData(key), qc.getQueryState(key)
+  - Network tab: cek request duplikat (staleTime terlalu rendah)
+  - React Profiler: cek re-render berlebih (selector salah)
+  - Test optimistic: matikan network di DevTools -> lihat rollback
+
+BEST PRACTICE PEMISAHAN SERVER vs CLIENT STATE:
+  SERVER STATE (TanStack Query):
+    - Data dari API/DB, asinkron, bisa stale
+    - Butuh cache, loading/error, retry, refetch
+    - Contoh: products, users, orders, posts
+  CLIENT STATE (Zustand):
+    - UI/lokal, sinkron, deterministik
+    - Contoh: theme, sidebar, modal, cart, selectedId, auth token
+  ATURAN EMAS:
+    - Jangan duplikasi server data di client store
+    - Auth token boleh di Zustand (client), tapi user profile fetch via Query
+    - Filter/pagination bisa di URL (useSearchParams) agar shareable
+    - Cart = client state, tapi checkout = mutation (server)
+  ARSITEKTUR:
+    /api/*.ts        -> fungsi fetch (dipakai Query)
+    /lib/queryKeys.ts -> key factory
+    /store/*Store.ts  -> Zustand per domain
+    /hooks/use*.ts   -> custom hooks gabung query+store
+
+CHECKLIST REVIEW:
+  [ ] QueryClientProvider + Devtools terpasang
+  [ ] staleTime & gcTime diset sesuai kebutuhan
+  [ ] Mutation invalidate query key yang benar
+  [ ] Optimistic: cancel -> snapshot -> set -> rollback -> invalidate
+  [ ] Zustand selector granular
+  [ ] Persist partialize hanya yang perlu
+  [ ] Tidak ada server data di Zustand
+================================================================================
+(End of file)

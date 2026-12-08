@@ -1,0 +1,125 @@
+CATATAN: KESALAHAN UMUM, DEBUGGING TIPS & BEST PRACTICES
+=========================================================
+
+KESALAHAN UMUM (COMMON MISTAKES)
+--------------------------------
+
+ES6+ & MODULES:
+✗ Lupa "type=module" di script tag → SyntaxError import/export
+✗ Import tanpa ekstensi .js di browser native ES modules
+✗ Arrow function di class method → this tidak bound ke instance
+✗ Destructuring tanpa default value → error kalau property undefined
+✗ Spread operator shallow copy → nested object masih reference sama
+✗ const array/object → tetap bisa mutate isinya (bukan immutable)
+✗ Optional chaining (?.) lupa → TypeError kalau akses nested null
+✗ Nullish coalescing (??) vs OR (||) → beda behavior untuk 0, '', false
+
+DOM & EVENTS:
+✗ addEventListener di loop → memory leak, gunakan event delegation
+✗ innerHTML dengan user input → XSS vulnerability (gunakan textContent)
+✗ querySelectorAll → NodeList bukan Array, butuh Array.from() atau [...]
+✗ Event handler async tanpa try/catch → unhandled promise rejection
+✗ Form submit tanpa preventDefault() → page reload
+✗ this di event handler regular function → this = element, bukan class
+✗ removeEventListener dengan anonymous function → tidak bisa remove
+✗ Event bubbling tidak distop → parent handler ikut jalan
+
+FETCH & ASYNC:
+✗ Tidak handle HTTP error (4xx, 5xx) → fetch tidak reject, cek response.ok
+✗ Tidak set timeout → request hang selamanya
+✗ Tidak handle network error (offline, CORS) → catch tidak ketemu
+✗ Paralel request tanpa Promise.allSettled → satu gagal, semua gagal
+✗ Sequential await di loop → lambat, gunakan Promise.all + map
+✗ JSON.parse tanpa try/catch → crash kalau response bukan JSON
+✗ AbortController tidak cleanup → memory leak di component unmount
+✗ Retry tanpa backoff → hammer server, trigger rate limit
+
+DEBUGGING TIPS
+--------------
+
+CONSOLE & DEVTOOLS:
+• console.table(data) → lihat array object rapi
+• console.group('label') / console.groupEnd() → grouping log
+• console.time('label') / console.timeEnd('label') → measure perf
+• debugger statement → breakpoint programatik
+• Chrome DevTools → Network tab: filter "fetch/xhr", lihat timing, payload
+• React/Vue DevTools → inspect component state/props
+• Sources tab → snippet untuk test kode cepat
+• Console → copy(obj) → copy object ke clipboard
+
+ASYNC DEBUGGING:
+• Async stack traces aktif di Chrome (Settings → Enable async stack traces)
+• await di console top-level (Chrome 89+) → test await langsung
+• Promise.allSettled → debug partial failure
+• Network throttling → test slow network, timeout, retry
+• Preserve log → lihat log sebelum reload/navigate
+
+COMMON BUGS & FIXES:
+• "Cannot read property of undefined" → optional chaining (?.), default params
+• "Cannot set property of null" → cek element exists sebelum manipulasi
+• "Maximum call stack exceeded" → infinite recursion, missing base case
+• "Unhandled promise rejection" → selalu .catch() atau try/catch await
+• CORS error → proxy server, atau server set Access-Control-Allow-Origin
+• "401 Unauthorized" → token expired, handle refresh token logic
+• Memory leak → removeEventListener, clearTimeout, AbortController.abort()
+
+BEST PRACTICES
+--------------
+
+CODE STRUCTURE:
+✓ Single responsibility: 1 file = 1 class/module fungsi spesifik
+✓ Separation of concerns: UI logic terpisah dari business logic & data layer
+✓ Composition over inheritance: gunakan mixins/composition, hindari deep inheritance
+✓ Pure functions: deterministic, no side effects, mudah test
+✓ Immutability: gunakan spread, map, filter, reduce → hindari mutation
+✓ Type safety: JSDoc @typedef atau TypeScript untuk API contract
+
+ES6+ PATTERNS:
+✓ Default parameters: function foo(a = 1, b = 2) {}
+✓ Destructuring: const { a, b = 'default' } = obj
+✓ Rest/spread: const [first, ...rest] = arr; const merged = {...a, ...b}
+✓ Template literals: `Hello ${name}, ${2+2}`
+✓ Optional chaining: user?.address?.city ?? 'Unknown'
+✓ Nullish coalescing: value ?? 'fallback' (hanya null/undefined)
+✓ Dynamic import: const mod = await import('./module.js')
+
+DOM PERFORMANCE:
+✓ Event delegation: 1 listener di parent, cek e.target.matches()
+✓ DocumentFragment untuk batch DOM insert
+✓ requestAnimationFrame untuk animasi smooth
+✓ IntersectionObserver untuk lazy load / infinite scroll
+✓ Debounce/throttle input, scroll, resize handler
+✓ CSS containment (contain: layout paint) untuk isolate subtree
+
+FETCH & ERROR HANDLING:
+✓ Wrapper fetch dengan timeout (AbortController)
+✓ Retry dengan exponential backoff + jitter
+✓ Custom error class dengan status, data, message
+✓ Interceptor pattern untuk logging, auth header, transform response
+✓ Typed response (TypeScript interface / JSDoc @typedef)
+✓ Centralized error handling: toast notification, logging service
+✓ Idempotency key untuk POST/PUT retry aman
+
+TESTING & QUALITY:
+✓ Unit test pure functions (Jest/Vitest)
+✓ Integration test API service (MSW mock service worker)
+✓ E2E test critical path (Playwright/Cypress)
+✓ ESLint + Prettier + Husky pre-commit
+✓ TypeScript strict mode untuk catch bug compile-time
+
+SECURITY:
+✓ Sanitize user input sebelum innerHTML (DOMPurify)
+✓ CSP header untuk prevent XSS
+✓ HTTPS only, Secure/HttpOnly cookie untuk auth
+✓ Validasi di client & server (never trust client)
+✓ Rate limiting & exponential backoff di client
+
+PERFORMANCE CHECKLIST:
+□ Minify & gzip/brotli production build
+□ Code splitting (dynamic import)
+□ Tree shaking (ES modules, sideEffects: false)
+□ Cache headers (Cache-Control, ETag)
+□ Service Worker untuk offline caching
+□ Web Workers untuk heavy computation
+□ Lazy load images (loading="lazy")
+□ Preconnect/prefetch critical resources

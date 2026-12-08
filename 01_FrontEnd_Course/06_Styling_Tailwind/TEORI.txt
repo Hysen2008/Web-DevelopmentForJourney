@@ -1,0 +1,136 @@
+====================================================================
+TEORI: TAILWIND CSS UTILITY-FIRST + RESPONSIVE + DARK MODE + SHADCN/UI
+====================================================================
+Target: memahami paradigma utility-first, responsive, dark mode, integrasi Shadcn/UI + Lucide.
+
+--------------------------------------------------------------------
+1. TAILWIND CSS DASAR
+--------------------------------------------------------------------
+Utility-first = kelas kecil yang langsung diterapkan ke elemen, bukan CSS custom.
+Contoh: <button class="bg-blue-500 text-white px-4 py-2 rounded-lg">Klik</button>
+
+Instalasi (Vite + React):
+  npm create vite@latest app -- --template react
+  cd app
+  npm install -D tailwindcss postcss autoprefixer
+  npx tailwindcss init -p
+
+tailwind.config.js:
+  export default {
+    content: ["./index.html", "./src/**/*.{js,jsx,ts,tsx}"],
+    darkMode: "class", // atau "media"
+    theme: { extend: {} },
+    plugins: [],
+  }
+
+src/index.css:
+  @tailwind base;
+  @tailwind components;
+  @tailwind utilities;
+
+--------------------------------------------------------------------
+2. RESPONSIVE DESIGN (Mobile-first)
+--------------------------------------------------------------------
+Breakpoint default: sm 640px, md 768px, lg 1024px, xl 1280px, 2xl 1536px.
+Prefix diterapkan dari breakpoint ke atas (mobile-first).
+Contoh:
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+    ...
+  </div>
+  <h1 class="text-2xl md:text-4xl font-bold">Judul</h1>
+
+Tips:
+- Mulai dari layout mobile, lalu tambah prefix untuk layar besar.
+- Gunakan container max-w-7xl mx-auto px-4 untuk wrapper.
+
+--------------------------------------------------------------------
+3. DARK MODE
+--------------------------------------------------------------------
+Strategi "class": toggle class "dark" pada <html> atau <body>.
+  <html class="dark">
+  // atau via JS:
+  document.documentElement.classList.toggle("dark");
+
+Kelas dark: prefix "dark:".
+  <div class="bg-white dark:bg-gray-900 text-gray-900 dark:text-white">
+    Konten
+  </div>
+
+Contoh toggle sederhana (React):
+  const [dark, setDark] = useState(false);
+  useEffect(() => {
+    document.documentElement.classList.toggle("dark", dark);
+  }, [dark]);
+
+Strategi "media": otomatis ikut prefers-color-scheme, tanpa toggle manual.
+
+--------------------------------------------------------------------
+4. KOMPONEN & POLA UMUM
+--------------------------------------------------------------------
+Card:
+  <div class="rounded-xl border bg-white p-6 shadow-sm dark:bg-gray-800">
+    <h3 class="text-lg font-semibold">Judul</h3>
+    <p class="text-sm text-gray-500">Deskripsi</p>
+  </div>
+
+Button variants:
+  <button class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-md transition">
+    Primary
+  </button>
+  <button class="border border-gray-300 hover:bg-gray-100 px-4 py-2 rounded-md dark:border-gray-600 dark:hover:bg-gray-700">
+    Outline
+  </button>
+
+Flex center:
+  <div class="flex items-center justify-center min-h-screen">
+
+--------------------------------------------------------------------
+5. SHADCN/UI
+--------------------------------------------------------------------
+Shadcn/UI bukan library npm biasa; komponen disalin ke proyek (src/components/ui).
+Prasyarat: Tailwind + CSS variables + clsx + tailwind-merge + lucide-react.
+
+Inisialisasi:
+  npx shadcn@latest init
+  // pilih style, base color, css variables: yes
+
+Tambah komponen:
+  npx shadcn@latest add button card input dialog
+
+Penggunaan:
+  import { Button } from "@/components/ui/button";
+  import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+  <Button variant="destructive">Hapus</Button>
+
+Keuntungan: kode komponen milik kita, mudah kustomisasi, konsisten dengan design tokens.
+
+--------------------------------------------------------------------
+6. LUCIDE ICONS
+--------------------------------------------------------------------
+  npm install lucide-react
+  import { Search, Moon, Sun, Menu } from "lucide-react";
+  <Search className="w-5 h-5 text-gray-500" />
+
+Icon menerima className Tailwind (size, color, stroke-width).
+
+--------------------------------------------------------------------
+7. BEST PRACTICE
+--------------------------------------------------------------------
+- Gunakan clsx / cn() untuk conditional classes:
+    import { cn } from "@/lib/utils";
+    <div className={cn("p-4", isActive && "bg-blue-500")} />
+- Hindari string class panjang berulang; ekstrak ke komponen.
+- Gunakan design tokens (CSS variables) untuk warna tema.
+- Validasi dengan prettier-plugin-tailwindcss (sorting kelas otomatis).
+- Aksesibilitas: kontras warna, focus ring (focus:ring-2 focus:ring-blue-500).
+
+--------------------------------------------------------------------
+8. CHECKLIST
+--------------------------------------------------------------------
+[ ] Tailwind terpasang & content path benar
+[ ] darkMode: "class" di config
+[ ] shadcn init + komponen yang dibutuhkan
+[ ] lucide-react terpasang
+[ ] cn() helper tersedia
+[ ] Pretier sort plugin aktif
+====================================================================

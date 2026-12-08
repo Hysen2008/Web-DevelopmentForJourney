@@ -1,0 +1,61 @@
+====================================================================
+LATIHAN: TAILWIND CSS + RESPONSIVE + DARK MODE + SHADCN/UI + LUCIDE
+====================================================================
+Kerjakan 3 soal berikut. Setiap soal membangun fitur baru di atas
+proyek "Dashboard Produk" dari PRAKTIKUM.txt.
+
+--------------------------------------------------------------------
+SOAL 1: KOMPONEN KARTU PROFIL (Tailwind + Responsive + Dark Mode)
+--------------------------------------------------------------------
+Buat komponen ProfileCard.jsx yang:
+- Menerima props: name, role, avatar (url), bio, socials (array link).
+- Layout: avatar bulat di kiri, teks di kanan (flex). Di mobile stack vertikal.
+- Dark mode: bg putih/hitam, teks abu/putih sesuai tema.
+- Minimal 2 breakpoint (sm, md). Gunakan kelas Tailwind saja.
+- Tombol "Follow" dengan variant outline (shadcn Button).
+- Icon social dari lucide (Github, Linkedin, Twitter) ukuran w-4 h-4.
+
+Contoh pemakaian:
+  <ProfileCard
+    name="Budi Santoso"
+    role="Frontend Dev"
+    avatar="https://i.pravatar.cc/100"
+    bio="Suka React & Tailwind."
+    socials={[{icon:"github", href:"#"}, {icon:"linkedin", href:"#"}]}
+  />
+
+--------------------------------------------------------------------
+SOAL 2: TOGGLE DARK MODE PERSISTEN + SHADCN DIALOG KONFIRMASI
+--------------------------------------------------------------------
+Modifikasi App.jsx agar:
+1. Dark mode disimpan ke localStorage ("theme").
+   - Saat load: baca localStorage, set state awal.
+   - Saat toggle: simpan ke localStorage.
+2. Tambah tombol "Reset Tema" yang membuka Dialog (shadcn) konfirmasi.
+   - Dialog berisi: "Kembalikan ke tema terang?" + tombol Batal & Konfirmasi.
+   - Jika konfirmasi: set dark=false dan hapus localStorage.
+3. Gunakan cn() untuk className dinamis pada container utama.
+
+--------------------------------------------------------------------
+SOAL 3: FILTER & SEARCH PRODUK (Shadcn Input + Badge + Lucide)
+--------------------------------------------------------------------
+Di ProductGrid.jsx tambahkan:
+1. Search bar (shadcn Input) dengan icon Search (lucide) di kiri input.
+   Filter produk by nama (case-insensitive).
+2. Filter kategori: baris Badge clickable (All, Elektronik, Audio, Aksesoris).
+   Badge aktif: variant default; non-aktif: variant outline.
+3. Tampilkan pesan "Tidak ada produk" (centered, gray) jika hasil kosong.
+4. Grid tetap responsif (1/2/3/4 kolom). Gunakan cn() jika perlu.
+
+Data produk tetap dari PRAKTIKUM (4 item). State filter di parent (App) atau
+di ProductGrid; bebas, jelaskan pilihan.
+
+--------------------------------------------------------------------
+KRITERIA PENILAIAN
+--------------------------------------------------------------------
+- Kode berjalan tanpa error di npm run dev.
+- Responsif di mobile/tablet/desktop.
+- Dark mode konsisten di semua komponen.
+- Menggunakan shadcn components & lucide icons dengan benar.
+- cn() digunakan untuk conditional classes.
+====================================================================
