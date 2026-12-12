@@ -1,0 +1,13 @@
+header {
+    text-align: center;
+}
+
+body {
+    background-color: rgb(179, 197, 212);
+}
+
+.form fieldset{
+    width: 300px ;
+    margin: 35px auto;
+    text-align: center;
+}
